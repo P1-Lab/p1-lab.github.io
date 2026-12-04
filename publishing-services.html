@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Publishing &amp; Development — P1Lab</title>
+  <meta name="description" content="P1Lab helps authors develop, edit, design and publish books—from a finished manuscript to a work in progress or a book idea ready to take shape.">
+  <meta name="theme-color" content="#f4f1e9">
+  <style>
+    :root{
+      --paper:#f4f1e9;
+      --ink:#20211f;
+      --muted:#66665f;
+      --rule:#c9c5ba;
+      --panel:#e9e5dc;
+      --serif:Georgia,'Times New Roman',serif;
+      --sans:Inter,Arial,Helvetica,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:20px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:inherit}
+    .container{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+
+    .site-header{min-height:78px;border-bottom:1px solid var(--rule);display:flex;align-items:center;background:var(--paper)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:14px 0}
+    .brand{font-family:var(--serif);font-size:34px;line-height:1;text-decoration:none;white-space:nowrap}
+    .brand small{font-family:var(--sans);display:inline-block;margin-left:14px;font-size:9px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);vertical-align:middle}
+    .nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+    .nav a{font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#454640}
+    .nav a:hover,.text-link:hover{opacity:.65}
+
+    .hero{position:relative;min-height:455px;display:flex;align-items:center;background:#282a28;color:#fff;isolation:isolate;overflow:hidden}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:url('publishing-services.png');background-size:cover;background-position:center 48%;transform:scale(1.015)}
+    .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,14,13,.89) 0%,rgba(12,14,13,.72) 43%,rgba(12,14,13,.2) 100%)}
+    .hero-inner{padding:66px 0 70px}
+    .eyebrow,.section-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 17px;color:var(--muted)}
+    .hero .eyebrow{color:#e3e0d8}
+    .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(43px,5.2vw,68px);letter-spacing:-.035em;line-height:1.03;max-width:760px;margin:0 0 23px}
+    .hero-lead{font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);line-height:1.48;max-width:680px;margin:0 0 14px}
+    .hero-note{font-size:12px;line-height:1.65;max-width:640px;color:#e3e0d8;margin:0}
+    .hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:26px}
+    .button-link{display:inline-flex;align-items:center;gap:14px;text-transform:uppercase;text-decoration:none;letter-spacing:.15em;font-size:10px;border:1px solid rgba(255,255,255,.75);padding:13px 17px;color:#fff}
+    .button-link:after{content:'→';font-size:16px;letter-spacing:0}
+    .button-link:hover{background:rgba(255,255,255,.12)}
+    .quiet-link{font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#eeeae1;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.5)}
+
+    .proof-band{border-bottom:1px solid var(--rule);padding:23px 0;background:#eeebe3}
+    .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .proof-item{display:flex;align-items:baseline;gap:10px;min-width:0}
+    .proof-item strong{font-family:var(--serif);font-size:30px;font-weight:400;white-space:nowrap}
+    .proof-item span{font-size:11px;line-height:1.4;color:#55564f}
+
+    .section{padding:72px 0;border-bottom:1px solid var(--rule)}
+    .section-heading{display:grid;grid-template-columns:1fr .9fr;gap:9%;align-items:end;margin-bottom:31px}
+    .section h2,.closing h2{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;font-size:clamp(37px,4.2vw,55px);line-height:1.04;margin:0}
+    .section-heading>p{font-size:14px;line-height:1.7;color:#4c4d47;max-width:500px;margin:0 0 4px}
+
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+    .service-card{border-top:1px solid var(--rule);padding:18px 17px 0 0;min-width:0}
+    .service-card .number{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .service-card h3{font-family:var(--serif);font-size:29px;font-weight:400;line-height:1.1;letter-spacing:-.025em;margin:14px 0 11px}
+    .service-card p{font-size:13px;line-height:1.65;color:#4c4d47;margin:0 0 12px}
+    .service-card ul{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(120,115,105,.3)}
+    .service-card li{font-size:12px;line-height:1.55;padding:0 0 6px 15px;position:relative;color:#454640}
+    .service-card li:before{content:'—';position:absolute;left:0;color:#77786f}
+
+    .subjects{padding:51px 0 55px;border-bottom:1px solid var(--rule)}
+    .subjects-inner{display:grid;grid-template-columns:.75fr 1.25fr;gap:8%;align-items:start}
+    .subjects h2{font-family:var(--serif);font-size:clamp(31px,3.4vw,43px);font-weight:400;line-height:1.07;letter-spacing:-.03em;margin:0}
+    .subject-list{display:flex;flex-wrap:wrap;gap:9px}
+    .subject-list span{border:1px solid var(--rule);padding:9px 12px;font-size:11px;letter-spacing:.035em;color:#454640}
+    .subjects-note{font-size:12px;line-height:1.65;color:#55564f;margin:17px 0 0;max-width:650px}
+
+    .feature{padding:69px 0;border-bottom:1px solid var(--rule);background:#eae6dd}
+    .feature-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:8%;align-items:center}
+    .feature-copy h2{font-family:var(--serif);font-size:clamp(36px,4vw,51px);font-weight:400;line-height:1.05;letter-spacing:-.035em;margin:0 0 18px}
+    .feature-copy p{font-family:var(--serif);font-size:18px;line-height:1.58;color:#41423c;margin:0 0 13px}
+    .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+    .feature-list article{border-top:1px solid #c4bfb4;padding-top:12px}
+    .feature-list h3{font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.15;margin:0 0 7px}
+    .feature-list p{font-size:12px;line-height:1.6;color:#4c4d47;margin:0}
+
+    .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .process-step{border-top:1px solid var(--rule);padding-top:15px}
+    .process-step span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .process-step h3{font-family:var(--serif);font-size:25px;font-weight:400;line-height:1.12;margin:12px 0 8px}
+    .process-step p{font-size:13px;line-height:1.65;color:#4c4d47;margin:0;max-width:320px}
+
+    .note-band{padding:34px 0;border-bottom:1px solid var(--rule)}
+    .note-inner{display:grid;grid-template-columns:.7fr 1.3fr;gap:8%;align-items:start}
+    .note-inner strong{font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.2}
+    .note-inner p{font-size:13px;line-height:1.7;color:#4c4d47;margin:0;max-width:700px}
+
+    .closing{background:#eae6dd;padding:68px 0}
+    .closing-inner{display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center}
+    .closing h2{margin-bottom:14px}
+    .closing p{font-size:14px;color:#4c4d47;max-width:660px;margin:0}
+    .contact-link{display:inline-block;border-bottom:1px solid #65665e;padding:12px 0;text-decoration:none;font-size:11px;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}
+
+    .footer{padding:27px 0 32px}
+    .footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:25px}
+    .footer-brand{font-family:var(--serif);font-size:29px}
+    .footer-sub{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+    .footer-meta{text-align:right;font-size:10px;line-height:1.9;letter-spacing:.06em;color:#55564f}
+    .footer-meta a{text-decoration:none}
+
+    @media(max-width:850px){
+      .container{width:min(100% - 38px,700px)}
+      .header-inner{align-items:flex-start;flex-direction:column;gap:15px}
+      .nav{gap:13px 20px}
+      .hero{min-height:430px}
+      .hero:after{background:linear-gradient(90deg,rgba(12,14,13,.91),rgba(12,14,13,.62) 78%,rgba(12,14,13,.3))}
+      .section-heading,.feature-grid,.subjects-inner,.note-inner{grid-template-columns:1fr;gap:22px}
+      .service-grid{grid-template-columns:1fr 1fr;row-gap:28px}
+      .closing-inner{grid-template-columns:1fr;gap:18px}
+    }
+    @media(max-width:600px){
+      .container{width:calc(100% - 30px)}
+      .brand{font-size:30px}
+      .brand small{display:block;margin:8px 0 0}
+      .nav a{font-size:9px}
+      .hero{min-height:470px}
+      .hero:before{background-position:56% center}
+      .hero-inner{padding:55px 0}
+      .hero h1{font-size:clamp(38px,10vw,48px)}
+      .proof-grid{grid-template-columns:1fr;gap:11px}
+      .proof-item strong{font-size:27px}
+      .section{padding:57px 0}
+      .section h2,.closing h2,.feature-copy h2{font-size:39px}
+      .service-grid,.process-grid{grid-template-columns:1fr;gap:25px}
+      .service-card h3{font-size:27px}
+      .subjects{padding:45px 0}
+      .feature{padding:57px 0}
+      .feature-list{grid-template-columns:1fr 1fr;gap:16px}
+      .note-inner strong{font-size:22px}
+      .closing{padding:55px 0}
+      .footer-inner{flex-direction:column}
+      .footer-meta{text-align:left}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://p1lab.net/">P1Lab <small>Independent Research &amp; Publishing</small></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#start">Start here</a>
+        <a href="#subjects">Books</a>
+        <a href="#approach">Our process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="P1Lab book publishing services">
+      <div class="container hero-inner">
+        <p class="eyebrow">P1Lab / Book development &amp; publishing</p>
+        <h1>Ready to publish your book?</h1>
+        <p class="hero-lead">Bring us your manuscript, your work in progress, or the book you have been thinking about. We help turn it into a professionally edited, designed and published work.</p>
+        <p class="hero-note">For memoir, biography, history, business, specialist nonfiction, illustrated books and fiction. You do not have to arrive with a finished manuscript.</p>
+        <div class="hero-actions">
+          <a class="button-link" href="mailto:publisher@p1lab.net?subject=Book%20Project%20Inquiry">Discuss your book</a>
+          <a class="quiet-link" href="#start">See how we can help</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-band" aria-label="P1Lab publishing experience">
+      <div class="container proof-grid">
+        <div class="proof-item"><strong>31</strong><span>published titles across P1Lab's publishing work</span></div>
+        <div class="proof-item"><strong>10</strong><span>titles reaching Ingram category Top 10 positions</span></div>
+        <div class="proof-item"><strong>30+</strong><span>additional book formatting and production projects</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Wherever you are in the process</p>
+            <h2>There is a way<br>to move it forward.</h2>
+          </div>
+          <p>Some authors have a finished manuscript. Others are partway through, or have a well-developed subject and need help shaping it into a book. We begin with what you have and define the work required.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="number">01 / Manuscript complete</span>
+            <h3>Get your book published.</h3>
+            <p>Your manuscript is written. We provide the editorial and production work needed to bring it to print and digital publication.</p>
+            <ul>
+              <li>Editorial assessment and editing</li>
+              <li>Cover and interior design</li>
+              <li>ISBN and print-ready files</li>
+              <li>E-book and distribution setup</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <span class="number">02 / Manuscript in progress</span>
+            <h3>Finish the book you started.</h3>
+            <p>You have a draft, chapters, notes, research or interviews. We help organize the material, strengthen the manuscript and carry it through to publication.</p>
+            <ul>
+              <li>Developmental editing and structure</li>
+              <li>Research and interviews</li>
+              <li>Collaborative or original writing</li>
+              <li>Editing, design and publication</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <span class="number">03 / Book idea ready to develop</span>
+            <h3>Make a plan for the book.</h3>
+            <p>You know what you want to write, but need an experienced publishing partner to work out the subject, scope, structure and path to a finished manuscript.</p>
+            <ul>
+              <li>Book concept and editorial plan</li>
+              <li>Interviews and source development</li>
+              <li>Research and manuscript development</li>
+              <li>Production and publishing proposal</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="subjects" id="subjects">
+      <div class="container subjects-inner">
+        <div>
+          <p class="section-label">Books and subjects</p>
+          <h2>Different lives.<br>Different kinds of books.</h2>
+        </div>
+        <div>
+          <div class="subject-list" aria-label="Types of books">
+            <span>Memoir &amp; personal history</span>
+            <span>Biography</span>
+            <span>Military &amp; service history</span>
+            <span>Business &amp; professional books</span>
+            <span>Specialist nonfiction</span>
+            <span>History &amp; place</span>
+            <span>Illustrated books</span>
+            <span>Fiction</span>
+          </div>
+          <p class="subjects-note">Every project is considered on its own merits. We look at the manuscript or proposed subject, the work required, the intended reader and the right production approach before recommending a scope.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" aria-label="P1Lab publishing capabilities">
+      <div class="container feature-grid">
+        <div class="feature-copy">
+          <p class="section-label">Editorial and production under one roof</p>
+          <h2>A publishing partner.<br>Not just a printer.</h2>
+          <p>Work directly with an experienced publishing team from the first editorial conversation through the finished book. The scope is clear, the responsibilities are defined and the production is managed as one project.</p>
+        </div>
+        <div class="feature-list">
+          <article><h3>Editorial</h3><p>Structure, research, interviews, writing, developmental editing and copyediting.</p></article>
+          <article><h3>Book design</h3><p>Cover design, typography, interior layout, image selection and page composition.</p></article>
+          <article><h3>Publishing</h3><p>ISBN, print specifications, production files, print coordination and distribution setup.</p></article>
+          <article><h3>Related media</h3><p>Audiobook production, photography, video and podcast work where appropriate to the project.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">A straightforward process</p>
+            <h2>Start with the book.<br>Know what comes next.</h2>
+          </div>
+          <p>We do not ask you to choose services from a complicated menu. We review the project, identify what it needs and provide a written proposal with the scope, deliverables, schedule and fee.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step"><span>01 / Tell us about it</span><h3>Share the manuscript or idea.</h3><p>Send a summary, sample chapters or the material you have already assembled. We discuss the intended book and its reader.</p></article>
+          <article class="process-step"><span>02 / Define the work</span><h3>Receive a clear proposal.</h3><p>We establish the editorial and production requirements, responsibilities, schedule and project fee before work begins.</p></article>
+          <article class="process-step"><span>03 / Make the book</span><h3>Develop, produce, publish.</h3><p>We carry out the agreed work, guide approvals and prepare the finished book for print and digital distribution.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="note-band">
+      <div class="container note-inner">
+        <strong>You do not need to know how to publish a book. That's our part.</strong>
+        <p>Projects are individually scoped. Your proposal sets out the services included, the production schedule, printing and other third-party costs, and the payment milestones. No promise of sales or bestseller status—just a clearly defined professional publishing engagement.</p>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="container closing-inner">
+        <div>
+          <p class="section-label">Start a conversation</p>
+          <h2>What book are you ready to publish?</h2>
+          <p>Tell us whether you have a finished manuscript, a work in progress or a book idea ready to develop. Include a short description and where you are in the process. We'll help determine the next step.</p>
+        </div>
+        <a class="contact-link" href="mailto:publisher@p1lab.net?subject=Book%20Project%20Inquiry">publisher@p1lab.net →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">P1Lab</div>
+        <div class="footer-sub">Independent Research &amp; Publishing</div>
+      </div>
+      <div class="footer-meta">West Palm Beach, Florida<br><a href="https://p1lab.net/">p1lab.net</a> &nbsp;·&nbsp; <a href="mailto:publisher@p1lab.net">publisher@p1lab.net</a><br>© 2026 P1Lab. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
