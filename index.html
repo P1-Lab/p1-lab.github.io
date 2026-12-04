@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>P1Lab — Independent Research &amp; Publishing</title>
-  <meta name="description" content="P1Lab develops independent publications, including The Field Guide, forthcoming Winter 2027, and undertakes selected commissioned research, editorial development, and publishing projects.">
-  <meta name="theme-color" content="#26382e">
+  <meta name="description" content="P1Lab is an independent research and publishing house producing original publications, documentary books and illustrated technical monographs, alongside professional editorial, book design and publishing services.">
+  <meta name="theme-color" content="#f3f0e8">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,25 +14,26 @@
 
   <style>
     :root {
-      --green: #26382e;
-      --green-deep: #1b2922;
-      --green-mid: #42574a;
-      --bone: #f5f2ea;
-      --bone-dark: #e9e4d8;
-      --ink: #242820;
-      --muted: #66695f;
-      --rule: #d5d0c4;
-      --white: #fbfaf6;
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Inter", Arial, sans-serif;
-      --max-width: 1200px;
+      --bone: #f3f0e8;
+      --paper: #f8f6f0;
+      --ink: #252721;
+      --green: #39483d;
+      --green-dark: #28372e;
+      --muted: #696b62;
+      --rule: #cbc6b9;
+      --panel: #e9e5db;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', Arial, Helvetica, sans-serif;
+      --width: 1200px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 100px;
+      scroll-padding-top: 24px;
     }
 
     body {
@@ -40,1093 +41,1589 @@
       background: var(--bone);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 14px;
-      line-height: 1.8;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
     }
 
-    img { display: block; max-width: 100%; }
+    img {
+      display: block;
+      max-width: 100%;
+    }
 
     a {
       color: inherit;
-      text-underline-offset: 4px;
-    }
-
-    a:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 5px;
     }
 
     .container {
-      width: min(var(--max-width), calc(100% - 72px));
+      width: min(var(--width), calc(100% - 72px));
       margin-inline: auto;
     }
 
-    .masthead {
-      position: relative;
-      min-height: 650px;
-      overflow: hidden;
-      color: var(--white);
-      background: #20332f url("hero17.jpg") center 72% / cover no-repeat;
-      isolation: isolate;
-    }
-
-    .masthead::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(90deg, rgba(12,28,31,.76) 0%, rgba(12,28,31,.48) 48%, rgba(12,28,31,.08) 100%),
-                  linear-gradient(0deg, rgba(12,28,31,.28), transparent 45%);
-    }
-
-    .masthead-top {
-      min-height: 94px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      border-bottom: 1px solid rgba(255,255,255,.32);
-    }
-
-    .brand {
-      display: inline-flex;
-      flex-direction: column;
-      color: var(--white);
-      text-decoration: none;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-family: var(--serif);
-      font-size: 39px;
-      font-weight: 500;
-      letter-spacing: .035em;
-    }
-
-    .brand-description {
-      margin-top: 9px;
-      color: #e3e8df;
-      font-size: 9px;
-      letter-spacing: .19em;
-      text-transform: uppercase;
-    }
-
-    .main-nav {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: clamp(15px, 2.5vw, 32px);
-    }
-
-    .main-nav a {
-      color: #f5f3ec;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: .09em;
-      text-decoration: none;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .main-nav a:hover { color: #d4dfd2; }
-
-    .masthead-title {
-      padding: 76px 0 86px;
-    }
-
-    .eyebrow {
+    .eyebrow,
+    .section-label {
       margin: 0 0 17px;
       color: var(--muted);
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: .19em;
       line-height: 1.5;
       text-transform: uppercase;
     }
 
-    .masthead-title .eyebrow { color: #d5dfd2; }
-
-    .masthead-title h1 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(76px, 10vw, 132px);
-      font-weight: 400;
-      letter-spacing: -.045em;
-      line-height: .83;
-    }
-
-    .masthead-title .tagline {
-      margin: 20px 0 0;
-      font-family: var(--serif);
-      font-size: clamp(29px, 4vw, 52px);
-      font-style: italic;
-      line-height: 1.08;
-    }
-
-    .masthead-title .intro {
-      max-width: 620px;
-      margin: 30px 0 0;
-      color: #f0f1e9;
-      font-size: 15px;
-      line-height: 1.85;
-      text-shadow: 0 1px 12px rgba(0,0,0,.25);
-    }
-
-    .masthead-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px 30px;
-      margin-top: 31px;
-    }
-
-    .masthead-links a {
-      display: inline-block;
-      padding: 12px 18px;
-      border: 1px solid rgba(255,255,255,.8);
-      color: var(--white);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .11em;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: background .18s ease, color .18s ease;
-    }
-
-    .masthead-links a:hover { background: var(--white); color: var(--green-deep); }
-
-    .home-features {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      background: var(--green-deep);
-    }
-
-    .home-feature {
-      position: relative;
-      min-height: 270px;
-      overflow: hidden;
-      color: white;
-      background: #26382e;
-      text-decoration: none;
-      isolation: isolate;
-    }
-
-    .home-feature + .home-feature { border-left: 1px solid rgba(255,255,255,.55); }
-
-    .home-feature img {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .5s ease;
-    }
-
-    .home-feature::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(90deg, rgba(13,27,24,.82), rgba(13,27,24,.35));
-    }
-
-    .home-feature:hover img { transform: scale(1.04); }
-
-    .home-feature-copy { padding: 34px clamp(22px, 3.2vw, 52px); }
-
-    .home-feature .eyebrow { color: #e2e8dc; margin-bottom: 17px; }
-
-    .home-feature h2 {
-      max-width: 390px;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(30px, 3vw, 43px);
-      font-weight: 400;
-      line-height: 1.04;
-    }
-
-    .home-feature .feature-link {
-      display: inline-block;
-      margin-top: 23px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .home-feature .feature-link::after { content: "  →"; font-size: 15px; }
-
-    /* Scheduled editorial property: The Field Guide */
-    .field-guide-feature {
-      background: var(--bone-dark);
-      border-bottom: 1px solid var(--rule);
-      padding: 54px 0 58px;
-    }
-
-    .field-guide-feature-inner {
-      display: grid;
-      grid-template-columns: 1.12fr .88fr;
-      gap: clamp(32px, 5vw, 66px);
-      align-items: center;
-    }
-
-    .field-guide-feature-image {
-      display: block;
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .field-guide-feature-label {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .19em;
-      text-transform: uppercase;
-    }
-
-    .field-guide-feature h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(48px, 5.5vw, 76px);
-      font-weight: 400;
-      letter-spacing: -.04em;
-      line-height: .92;
-    }
-
-    .field-guide-feature-tagline {
-      margin: 16px 0 22px;
-      font-family: var(--serif);
-      font-size: clamp(22px, 2.5vw, 31px);
-      font-style: italic;
-      line-height: 1.2;
-    }
-
-    .field-guide-feature-copy p {
-      max-width: 610px;
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-
-    .field-guide-feature-status {
-      display: inline-block;
-      margin-top: 5px;
-      color: var(--ink);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-
-    .section { padding: 82px 0; }
-
-    .section-title {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(42px, 5.4vw, 66px);
-      font-weight: 400;
-      letter-spacing: -.025em;
-      line-height: 1.02;
-    }
-
-    .section-intro {
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.95;
-    }
-
     .text-link {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 23px;
+      gap: 12px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid currentColor;
       font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .11em;
+      font-weight: 500;
+      letter-spacing: .14em;
       text-decoration: none;
       text-transform: uppercase;
+      transition: opacity .2s ease;
     }
 
     .text-link::after {
       content: "→";
       font-size: 16px;
-      transition: transform .18s ease;
+      line-height: 1;
     }
 
-    .text-link:hover::after { transform: translateX(4px); }
+    .text-link:hover {
+      opacity: .62;
+    }
 
-    .commissioned { border-bottom: 1px solid var(--rule); }
+    /* HEADER */
+
+    .masthead {
+      position: relative;
+      z-index: 2;
+      background: var(--bone);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      min-height: 91px;
+      padding: 17px 0;
+    }
+
+    .brand {
+      flex: 0 0 auto;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 38px;
+      line-height: .9;
+      text-decoration: none;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 9px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px 23px;
+    }
+
+    .main-nav a {
+      color: #484a43;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: opacity .2s ease;
+    }
+
+    .main-nav a:hover {
+      opacity: .55;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 530px;
+      overflow: hidden;
+      isolation: isolate;
+      background: #303b32;
+      color: #fff;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background-image: url("hero17.jpg");
+      background-position: center 48%;
+      background-size: cover;
+      content: "";
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(20, 27, 22, .88) 0%,
+        rgba(20, 27, 22, .69) 48%,
+        rgba(20, 27, 22, .16) 100%
+      );
+      content: "";
+    }
+
+    .hero-inner {
+      padding: 83px 0 90px;
+    }
+
+    .hero .eyebrow {
+      color: #e0dfd5;
+    }
+
+    .hero h1 {
+      max-width: 790px;
+      margin: 0 0 24px;
+      font-family: var(--serif);
+      font-size: clamp(55px, 7vw, 88px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+
+    .hero-lead {
+      max-width: 680px;
+      margin: 0;
+      color: #f1eee5;
+      font-family: var(--serif);
+      font-size: clamp(21px, 2.1vw, 26px);
+      line-height: 1.45;
+    }
+
+    .hero-note {
+      max-width: 650px;
+      margin: 18px 0 0;
+      color: #dedfd7;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      padding: 13px 17px;
+      border: 1px solid rgba(255,255,255,.75);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s ease;
+    }
+
+    .hero-link::after {
+      content: "→";
+      font-size: 17px;
+    }
+
+    .hero-link:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    /* THE FIELD GUIDE */
+
+    .field-guide-feature {
+      padding: 82px 0 86px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .field-guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 8%;
+      align-items: center;
+    }
+
+    .field-guide-copy {
+      min-width: 0;
+    }
+
+    .field-guide-feature-label {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .field-guide-copy h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(49px, 6vw, 72px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+
+    .field-guide-tagline {
+      margin: 13px 0 22px;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 25px;
+      font-style: italic;
+    }
+
+    .field-guide-description {
+      max-width: 510px;
+      margin: 0 0 17px;
+      color: #4e5049;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .field-guide-status {
+      margin: 23px 0 22px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .field-guide-image {
+      min-height: 410px;
+      background: #dedbd1;
+      overflow: hidden;
+    }
+
+    .field-guide-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 410px;
+      object-fit: cover;
+    }
+
+    /* PUBLISHING SERVICES */
+
+    .publishing-services {
+      position: relative;
+      padding: 79px 0 83px;
+      overflow: hidden;
+      background: var(--green);
+      color: #f7f4eb;
+    }
+
+    .publishing-services::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,.08));
+      content: "";
+      pointer-events: none;
+    }
+
+    .publishing-services-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .publishing-heading {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 9%;
+      align-items: end;
+      margin-bottom: 43px;
+    }
+
+    .publishing-services .section-label {
+      color: #d0d3c8;
+    }
+
+    .publishing-heading h2 {
+      max-width: 650px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(43px, 5vw, 65px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.02;
+    }
+
+    .publishing-heading h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .publishing-heading h2 a:hover {
+      opacity: .75;
+    }
+
+    .publishing-heading > p {
+      max-width: 500px;
+      margin: 0 0 5px;
+      color: #e4e4da;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .inline-link {
+      display: inline-block;
+      margin-left: 5px;
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .publishing-paths {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 27px;
+      padding: 29px 0 31px;
+      border-top: 1px solid rgba(255,255,255,.35);
+      border-bottom: 1px solid rgba(255,255,255,.35);
+    }
+
+    .publishing-path {
+      min-width: 0;
+      padding-right: 20px;
+    }
+
+    .publishing-path:not(:last-child) {
+      border-right: 1px solid rgba(255,255,255,.22);
+    }
+
+    .publishing-path .number {
+      color: #c9d0c4;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .publishing-path h3 {
+      margin: 14px 0 10px;
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+    }
+
+    .publishing-path p {
+      max-width: 330px;
+      margin: 0;
+      color: #e1e3d9;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .publishing-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding-top: 30px;
+    }
+
+    .publishing-bottom p {
+      max-width: 570px;
+      margin: 0;
+      color: #e1e3d9;
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.45;
+    }
+
+    .publishing-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 19px;
+      border: 1px solid rgba(255,255,255,.8);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s ease;
+    }
+
+    .publishing-cta::after {
+      content: "→";
+      font-size: 17px;
+    }
+
+    .publishing-cta:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    /* PUBLISHING CREDENTIALS */
+
+    .record-band {
+      padding: 28px 0;
+      background: #eae7de;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .record-band-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .record-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .record-stat strong {
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 37px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .record-stat span {
+      max-width: 210px;
+      color: #55574f;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    /* GENERAL SECTION */
+
+    .section {
+      padding: 77px 0;
+      border-bottom: 1px solid var(--rule);
+    }
 
     .section-heading {
       display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      gap: 70px;
-      align-items: start;
-      margin-bottom: 42px;
+      grid-template-columns: 1fr .9fr;
+      gap: 9%;
+      align-items: end;
+      margin-bottom: 38px;
     }
 
-    .section-heading .section-intro { margin: 3px 0 0; }
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(40px, 4.7vw, 59px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.03;
+    }
 
-    .project-grid {
+    .section-heading > p {
+      max-width: 510px;
+      margin: 0 0 4px;
+      color: #505149;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    /* FORTHCOMING PUBLICATIONS */
+
+    .forthcoming {
+      background: var(--paper);
+    }
+
+    .forthcoming-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px;
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
     }
 
-    .project {
-      padding: 27px 25px 30px 0;
+    .forthcoming-item {
       min-width: 0;
+      padding: 25px 0 32px;
     }
 
-    .project + .project {
-      padding-left: 25px;
+    .forthcoming-item + .forthcoming-item {
+      padding-left: 34px;
       border-left: 1px solid var(--rule);
     }
 
-    .project h3 {
-      margin: 0 0 12px;
-      font-family: var(--serif);
-      font-size: 29px;
-      font-weight: 500;
-      line-height: 1.15;
-    }
+    .forthcoming-image {
+  width: 100%;
+  height: 310px;
+  margin-bottom: 23px;
+  background: var(--panel);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-    .project p {
-      margin: 0;
+.forthcoming-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+    .work-status {
+      margin: 0 0 15px;
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
-    .project .project-note {
-      display: block;
-      margin-top: 14px;
-      color: var(--ink);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .08em;
+      font-size: 9px;
+      letter-spacing: .14em;
+      line-height: 1.6;
       text-transform: uppercase;
     }
 
-    .publishing {
-      background: var(--bone-dark);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(40px, 7vw, 90px);
-      align-items: center;
-    }
-
-    .field-image {
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .field-image a { display: block; }
-
-    .field-image img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
-
-    .field-copy h2 {
-      margin: 0;
+    .forthcoming-item h3,
+    .programme-item h3 {
+      margin: 0 0 6px;
       font-family: var(--serif);
-      font-size: clamp(46px, 6vw, 72px);
+      font-size: 33px;
       font-weight: 400;
-      letter-spacing: -.03em;
-      line-height: .98;
+      letter-spacing: -.025em;
+      line-height: 1.1;
     }
 
-    .field-tagline {
-      margin: 18px 0 22px;
+    .work-subtitle {
+      margin: 0 0 16px;
+      color: var(--green);
       font-family: var(--serif);
-      font-size: 27px;
-      line-height: 1.25;
-    }
-
-    .field-copy > p:not(.eyebrow):not(.field-tagline) {
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.95;
-    }
-
-    .field-proof {
-      display: flex;
-      align-items: baseline;
-      gap: 15px;
-      margin-top: 24px;
-      padding-top: 19px;
-      border-top: 1px solid #cbc5b8;
-    }
-
-    .field-proof strong {
-      font-family: var(--serif);
-      font-size: 37px;
-      font-weight: 500;
-    }
-
-    .field-proof span {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
-    .field-records {
-      padding: 82px 0 76px;
-      background: var(--green);
-      color: var(--white);
-      border-bottom: 1px solid rgba(255,255,255,.18);
-    }
-
-    .field-records-inner {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      column-gap: 76px;
-      row-gap: 48px;
-    }
-
-    .field-records .eyebrow { color: #cbd5c8; }
-
-    .field-records-heading h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(48px, 6vw, 76px);
-      font-weight: 400;
-      letter-spacing: -.035em;
-      line-height: .94;
-    }
-
-    .field-records-tagline {
-      max-width: 390px;
-      margin: 23px 0 0;
-      color: #e0e5dc;
-      font-family: var(--serif);
-      font-size: clamp(23px, 2.5vw, 31px);
+      font-size: 18px;
       font-style: italic;
-      line-height: 1.25;
-    }
-
-    .field-records-copy { padding-top: 4px; }
-
-    .field-records-copy p {
-      max-width: 620px;
-      margin: 0 0 17px;
-      color: #e0e5dc;
-      font-size: 13px;
-      line-height: 1.95;
-    }
-
-    .field-records-copy .field-records-lead {
-      color: var(--white);
-      font-family: var(--serif);
-      font-size: 25px;
       line-height: 1.35;
     }
 
-    .field-records-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 9px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid rgba(255,255,255,.65);
-      color: var(--white);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .11em;
-      text-decoration: none;
-      text-transform: uppercase;
+    .forthcoming-item > p:last-child,
+    .programme-item > p:last-child {
+      max-width: 520px;
+      margin: 0;
+      color: #505149;
+      font-size: 12px;
+      line-height: 1.85;
     }
 
-    .field-records-link::after { content: "→"; font-size: 16px; }
+    /* EDITORIAL PROGRAMME */
 
-    .field-records-methods {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid rgba(255,255,255,.28);
-      border-bottom: 1px solid rgba(255,255,255,.28);
+    .editorial-programme {
+      background: var(--bone);
     }
 
-    .field-records-methods > div { padding: 21px 28px 22px 0; }
-
-    .field-records-methods > div + div {
-      padding-left: 28px;
-      border-left: 1px solid rgba(255,255,255,.28);
-    }
-
-    .field-records-methods span {
-      display: block;
-      margin-bottom: 10px;
-      color: #cbd5c8;
-      font-size: 10px;
-      letter-spacing: .12em;
-    }
-
-    .field-records-methods strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 25px;
-      font-weight: 500;
-      line-height: 1.2;
-    }
-
-    .field-records-methods p {
-      margin: 9px 0 0;
-      color: #e0e5dc;
-      font-size: 11px;
-      line-height: 1.8;
-    }
-
-    .record {
-      background: var(--white);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .record-grid {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      gap: 70px;
-      align-items: center;
-    }
-
-    .record-copy p:not(.eyebrow) {
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.95;
-    }
-
-    .record-facts {
+    .programme-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
     }
 
-    .record-fact { padding: 22px 20px 23px 0; }
+    .programme-item {
+      min-width: 0;
+      padding: 29px 34px 32px 0;
+    }
 
-    .record-fact:nth-child(even) {
-      padding-left: 20px;
+    .programme-item:nth-child(even) {
+      padding-left: 34px;
       border-left: 1px solid var(--rule);
     }
 
-    .record-fact:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .programme-item:nth-child(n+3) {
+      border-top: 1px solid var(--rule);
+    }
 
-    .record-fact strong {
-      display: block;
+    /* FIELD */
+
+    .field-section {
+      padding: 77px 0;
+      background: #e9e5db;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8%;
+      align-items: center;
+    }
+
+    .field-image {
+      min-height: 390px;
+      background: #d6d2c7;
+      overflow: hidden;
+    }
+
+    .field-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      object-fit: cover;
+    }
+
+    .field-copy h2 {
+      margin: 0 0 17px;
       font-family: var(--serif);
-      font-size: 37px;
-      font-weight: 500;
+      font-size: clamp(44px, 5vw, 62px);
+      font-weight: 400;
+      letter-spacing: -.04em;
       line-height: 1;
     }
 
-    .record-fact span {
-      display: block;
-      margin-top: 9px;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.7;
+    .field-copy p {
+      max-width: 510px;
+      margin: 0 0 17px;
+      color: #4e5049;
+      font-size: 13px;
+      line-height: 1.85;
     }
 
-    .florida-below {
-      padding: 0;
-      background:
-        linear-gradient(90deg, rgba(27,41,34,.92) 0%, rgba(27,41,34,.78) 58%, rgba(27,41,34,.55) 100%),
-        url("mangrove77.jpg") center center / cover no-repeat;
-      color: var(--white);
+    /* COMMISSIONED FIELD RECORDS */
+
+    .field-records {
+      padding: 79px 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
     }
 
-    .below-inner { padding: 76px 0 78px; }
+    .field-records-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 9%;
+      align-items: start;
+    }
 
-    .florida-below .eyebrow { color: #c4d0c2; }
-
-    .florida-below h2 {
-      max-width: 900px;
+    .field-records h2 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(58px, 8vw, 100px);
+      font-size: clamp(43px, 5vw, 62px);
       font-weight: 400;
-      letter-spacing: -.035em;
-      line-height: .94;
+      letter-spacing: -.04em;
+      line-height: 1.02;
     }
 
-    .below-description {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      margin-top: 34px;
-      padding-top: 30px;
-      border-top: 1px solid rgba(255,255,255,.22);
-    }
-
-    .below-description p {
-      max-width: 550px;
-      margin: 0;
-      color: #e0e5dc;
+    .field-records-copy > p {
+      margin: 0 0 17px;
+      color: #505149;
       font-size: 13px;
-      line-height: 1.95;
+      line-height: 1.85;
     }
 
-    .florida-below .text-link { color: var(--white); }
+    .field-records-note {
+      margin-top: 27px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.45;
+    }
+
+    /* THE RECORD */
+
+    .the-record {
+      padding: 76px 0;
+      background: var(--bone);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .the-record-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 9%;
+      align-items: start;
+    }
+
+    .the-record h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(43px, 5vw, 61px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+
+    .the-record-copy p {
+      max-width: 690px;
+      margin: 0 0 16px;
+      color: #505149;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .record-highlight {
+      margin: 24px 0;
+      padding: 19px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      color: #41443c;
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    /* CONTACT */
 
     .contact {
-      padding: 76px 0 80px;
-      background: var(--green);
-      color: var(--white);
+      padding: 75px 0;
+      background: var(--green-dark);
+      color: #f7f4eb;
     }
 
-    .contact-grid {
+    .contact-inner {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 70px;
+      grid-template-columns: 1fr auto;
+      gap: 35px;
+      align-items: center;
     }
 
-    .contact .eyebrow { color: #cbd5c8; }
+    .contact .section-label {
+      color: #cdd2c8;
+    }
 
     .contact h2 {
-      margin: 0;
+      margin: 0 0 15px;
       font-family: var(--serif);
-      font-size: clamp(44px, 6vw, 72px);
+      font-size: clamp(42px, 5vw, 62px);
       font-weight: 400;
-      letter-spacing: -.03em;
-      line-height: .99;
+      letter-spacing: -.04em;
+      line-height: 1;
     }
 
-    .contact-copy p {
-      max-width: 520px;
-      margin: 3px 0 0;
-      color: #e0e5dc;
+    .contact p {
+      max-width: 650px;
+      margin: 0;
+      color: #e0e2d9;
       font-size: 13px;
-      line-height: 1.95;
+      line-height: 1.8;
     }
 
-    .contact-copy a {
+    .contact-link {
       display: inline-block;
-      margin-top: 23px;
-      color: var(--white);
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,.7);
+      color: #fff;
       font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .11em;
+      letter-spacing: .14em;
       text-decoration: none;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    .contact-copy a::after { content: " →"; font-size: 15px; }
+    /* FOOTER */
 
     .footer {
-      padding: 23px 0;
-      background: var(--green-deep);
-      color: #cbd4c8;
-      border-top: 1px solid rgba(255,255,255,.17);
+      padding: 28px 0 32px;
+      background: var(--bone);
     }
 
     .footer-inner {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      font-size: 10px;
-      line-height: 1.7;
+      gap: 25px;
     }
 
-    .footer a { text-decoration: none; }
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 31px;
+      line-height: 1;
+    }
 
-    @media (max-width: 900px) {
-      .project-grid { grid-template-columns: 1fr; }
-      .project, .project + .project {
-        padding: 23px 0;
-        border-left: 0;
+    .footer-sub {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 8px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .footer-meta {
+      color: #5b5d55;
+      font-size: 9px;
+      letter-spacing: .06em;
+      line-height: 1.9;
+      text-align: right;
+    }
+
+    .footer-meta a {
+      text-decoration: none;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .container {
+        width: min(100% - 42px, 700px);
       }
-      .project + .project { border-top: 1px solid var(--rule); }
-      .section-heading, .record-grid { gap: 35px; }
-    }
 
-    @media (max-width: 800px) {
-      .container { width: calc(100% - 44px); }
-      .masthead-top {
+      .masthead-inner {
         align-items: flex-start;
         flex-direction: column;
-        gap: 20px;
-        padding: 21px 0;
+        gap: 17px;
       }
+
       .main-nav {
-        width: 100%;
         justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 12px 22px;
+        gap: 12px 19px;
       }
-      .masthead { min-height: 600px; }
-      .masthead-title { padding: 62px 0 70px; }
-      .home-features { grid-template-columns: 1fr; }
-      .home-feature { min-height: 230px; }
-      .home-feature + .home-feature { border-left: 0; border-top: 1px solid rgba(255,255,255,.55); }
-      .section-heading, .field-grid, .record-grid, .below-description, .contact-grid,
-      .field-records-inner, .field-guide-feature-inner {
+
+      .hero {
+        min-height: 480px;
+      }
+
+      .hero::after {
+        background: linear-gradient(
+          90deg,
+          rgba(20,27,22,.91),
+          rgba(20,27,22,.67) 78%,
+          rgba(20,27,22,.34)
+        );
+      }
+
+      .field-guide-grid,
+      .publishing-heading,
+      .section-heading,
+      .field-grid,
+      .field-records-grid,
+      .the-record-grid {
         grid-template-columns: 1fr;
         gap: 25px;
       }
-      .field-guide-feature-copy {
-        padding: 25px 0 0;
-        border-left: 0;
-        border-top: 1px solid #cbc5b8;
+
+      .field-guide-image {
+        min-height: 340px;
       }
-      .field-records-methods { grid-template-columns: 1fr; }
-      .field-records-methods > div, .field-records-methods > div + div {
-        padding: 19px 0;
-        border-left: 0;
+
+      .field-guide-image img {
+        min-height: 340px;
       }
-      .field-records-methods > div + div { border-top: 1px solid rgba(255,255,255,.28); }
-      .field-image { max-width: 620px; }
-      .below-inner { padding: 58px 0 55px; }
-      .below-description { margin-top: 27px; padding-top: 25px; }
-      .footer-inner {
+
+      .publishing-paths {
+        gap: 20px;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .brand {
+        font-size: 34px;
+      }
+
+      .main-nav a {
+        font-size: 8px;
+      }
+
+      .hero {
+        min-height: 475px;
+      }
+
+      .hero::before {
+        background-position: 58% center;
+      }
+
+      .hero-inner {
+        padding: 62px 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 12vw, 62px);
+      }
+
+      .field-guide-feature,
+      .section,
+      .field-section,
+      .field-records,
+      .the-record {
+        padding: 58px 0;
+      }
+
+      .field-guide-copy h2 {
+        font-size: 57px;
+      }
+
+      .publishing-services {
+        padding: 60px 0;
+      }
+
+      .publishing-heading h2,
+      .section-heading h2 {
+        font-size: 44px;
+      }
+
+      .publishing-paths {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .publishing-path {
+        padding: 0 0 23px;
+        border-right: 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,.22);
+      }
+
+      .publishing-path:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .publishing-bottom {
         align-items: flex-start;
         flex-direction: column;
       }
-    }
 
-    @media (max-width: 560px) {
-      .record-facts { grid-template-columns: 1fr 1fr; }
-      .record-fact, .record-fact:nth-child(even) { padding: 18px 12px 19px 0; }
-      .record-fact:nth-child(even) { padding-left: 12px; }
-    }
+      .record-band-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
 
-    @media (max-width: 440px) {
-      .container { width: calc(100% - 36px); }
-      .brand-name { font-size: 34px; }
-      .main-nav a { font-size: 9px; }
-      .masthead-title h1 { font-size: 68px; }
-      .masthead-title .tagline { font-size: 30px; }
-      .masthead-title .intro { font-size: 13px; }
-      .florida-below h2 { font-size: 57px; }
-      .section { padding: 60px 0; }
+      .record-stat strong {
+        font-size: 32px;
+      }
+
+      .forthcoming-grid,
+      .programme-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .forthcoming-item,
+      .forthcoming-item + .forthcoming-item,
+      .programme-item,
+      .programme-item:nth-child(even) {
+        padding: 25px 0;
+        border-left: 0;
+      }
+
+      .forthcoming-item + .forthcoming-item,
+      .programme-item:nth-child(n+2) {
+        border-top: 1px solid var(--rule);
+      }
+
+      .forthcoming-item h3,
+      .programme-item h3 {
+        font-size: 30px;
+      }
+
+      .field-image,
+      .field-image img {
+        min-height: 290px;
+      }
+
+      .contact {
+        padding: 58px 0;
+      }
+
+      .contact h2 {
+        font-size: 46px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .footer-meta {
+        text-align: left;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
     }
-      @media (max-width: 760px) {
-      .field-guide-feature-inner { grid-template-columns: 1fr; gap: 30px; }
-      .field-guide-feature-image { aspect-ratio: 16 / 10; }
-      .field-guide-feature { padding: 36px 0 42px; }
-    }
-</style>
+  </style>
 </head>
 
 <body>
+
   <header class="masthead">
-    <div class="container masthead-top">
-      <a class="brand" href="index.html" aria-label="P1Lab home">
-        <span class="brand-name">P1Lab</span>
-        <span class="brand-description">Independent Research &amp; Publishing</span>
+    <div class="container masthead-inner">
+
+      <a class="brand" href="https://p1lab.net/">
+        P1Lab
+        <span>Independent Research &amp; Publishing</span>
       </a>
 
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="gruv.html">The Field Guide</a>
-        <a href="#publishing">Publishing</a>
-        <a href="commissioned-field-records.html">Field Records</a>
-        <a href="the-record.html">The Record</a>
-        <a href="FIELD-INDEX.html">FIELD</a>
-        <a href="Florida-below.html">Florida Below</a>
+        <a href="#field-guide">The Field Guide</a>
+        <a href="publishing-services.html">Publishing Services</a>
+        <a href="#forthcoming">Forthcoming</a>
+        <a href="#editorial-programme">Editorial Programme</a>
+        <a href="#field-records">Field Records</a>
+        <a href="#the-record">The Record</a>
         <a href="#contact">Contact</a>
       </nav>
-    </div>
 
-    <div class="container masthead-title">
-      <p class="eyebrow">Independent research · Editorial development · Publishing</p>
-      <h1>P1Lab</h1>
-      <p class="tagline">Independent Research &amp; Publishing</p>
-      <p class="intro">
-        Substantial publications, from deep research to finished books,
-        including selected commissioned work.
-      </p>
-      <div class="masthead-links">
-        <a href="#publishing">Explore our work</a>
-        <a href="commissioned-field-records.html">Commissioned Field Records</a>
-      </div>
     </div>
   </header>
 
-  <section class="field-guide-feature" aria-labelledby="field-guide-feature-title">
-    <div class="container field-guide-feature-inner">
-      <a href="gruv.html" aria-label="Explore The Field Guide" class="field-guide-feature-image-link">
-        <img class="field-guide-feature-image" src="field-guide-placeholder.png" alt="The Field Guide editorial still life with botanical specimens, field notes and instruments">
-      </a>
-      <div class="field-guide-feature-copy">
-        <p class="field-guide-feature-label">GrüvType · Independent editorial imprint</p>
-        <h2 id="field-guide-feature-title">The Field<br>Guide.</h2>
-        <p class="field-guide-feature-tagline">A catalog of the material world.</p>
-        <p>Useful things. Remarkable things. Things worth knowing. An illustrated annual exploring objects, makers, places, materials, collections, practices and the worlds around them.</p>
-        <p>One annual volume. A world to explore. Research, photography, editorial work and book production are underway for the inaugural edition.</p>
-        <span class="field-guide-feature-status">Forthcoming · Winter 2027</span>
-        <a class="text-link" href="gruv.html">Explore The Field Guide</a>
-      </div>
-    </div>
-  </section>
-
-
-  <nav class="home-features" aria-label="Featured work">
-    <a class="home-feature" href="the-record.html">
-      <img src="the-record-feature.png" alt="Published books from the P1Lab publishing record" fetchpriority="high">
-      <div class="home-feature-copy">
-        <p class="eyebrow">The Record</p>
-        <h2>31 Published Titles.<br>A Documented Record.</h2>
-        <span class="feature-link">View the record</span>
-      </div>
-    </a>
-    <a class="home-feature" href="Florida-below.html">
-      <img src="florida-below-feature.jpg" alt="Underwater Florida wildlife and habitat" fetchpriority="high">
-      <div class="home-feature-copy">
-        <p class="eyebrow">Florida Below</p>
-        <h2>Six Films.<br>One Underwater World.</h2>
-        <span class="feature-link">Learn more</span>
-      </div>
-    </a>
-    <a class="home-feature" href="FIELD-INDEX.html">
-      <img src="field-feature.jpg" alt="Subtropical botanical landscape representing FIELD publishing" fetchpriority="high">
-      <div class="home-feature-copy">
-        <p class="eyebrow">FIELD</p>
-        <h2>Independent<br>Publishing Imprint.</h2>
-        <span class="feature-link">Explore FIELD</span>
-      </div>
-    </a>
-  </nav>
-
   <main>
-    <section class="section commissioned" id="publishing" aria-labelledby="publishing-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Research &amp; publishing</p>
-            <h2 class="section-title" id="publishing-title">A subject worth<br>documenting.</h2>
-          </div>
-          <p class="section-intro">
-            P1Lab develops publications from initial research and editorial architecture
-            through writing, editing, visual research, design, and production. We undertake
-            selected commissions for organizations and individuals with a subject, history,
-            collection, place, or body of work that merits a substantial publication.
-          </p>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="container hero-inner">
+
+        <p class="eyebrow">
+          Independent Research &amp; Publishing
+        </p>
+
+        <h1>P1Lab</h1>
+
+        <p class="hero-lead">
+          Independent research. Original publications. Professional publishing services.
+        </p>
+
+        <p class="hero-note">
+          P1Lab develops documentary books, illustrated reference works and
+          technical monographs. We also provide editorial, design and production
+          services to authors, researchers, specialists and organizations.
+        </p>
+
+        <div class="hero-actions">
+          <a class="hero-link" href="#field-guide">Original publications</a>
+          <a class="hero-link" href="publishing-services.html">Publishing services</a>
         </div>
 
-        <div class="project-grid">
-          <article class="project">
-            <h3>Company &amp; institutional histories</h3>
-            <p>
-              Research-led books documenting an organization's origins, work,
-              people, knowledge, and contribution. Developed as considered
-              publications rather than promotional brochures.
-            </p>
-          </article>
-
-          <article class="project">
-            <h3>Places, estates &amp; collections</h3>
-            <p>
-              Publications built around distinctive properties, gardens,
-              collections, archives, and cultural or material histories,
-              supported by research and visual documentation.
-            </p>
-          </article>
-
-          <article class="project">
-            <h3>Specialist monographs</h3>
-            <p>
-              Subject-specific books that organize complex knowledge, practices,
-              technologies, or bodies of work into accessible and durable
-              editorial form.
-            </p>
-          </article>
-        </div>
       </div>
     </section>
 
-    <section class="section publishing" aria-labelledby="field-title">
-      <div class="container field-grid">
-        <div class="field-image">
-          <a href="FIELD-INDEX.html" aria-label="Explore the FIELD collection">
-            <img
-              src="FIELD_bookstore_feature.png"
-              alt="FIELD editorial collection"
-              loading="lazy"
-            >
+
+    <!-- THE FIELD GUIDE -->
+
+    <section class="field-guide-feature" id="field-guide">
+      <div class="container field-guide-grid">
+
+        <div class="field-guide-copy">
+
+          <p class="field-guide-feature-label">
+            P1Lab · Original annual publication
+          </p>
+
+          <h2>The Field Guide</h2>
+
+          <p class="field-guide-tagline">
+            A catalog of the material world.
+          </p>
+
+          <p class="field-guide-description">
+            An illustrated annual catalog of objects, instruments, materials,
+            makers, places and practices. The Field Guide explores the variety
+            of the material world through documentary work, research and
+            considered visual presentation.
+          </p>
+
+          <p class="field-guide-status">
+            Forthcoming · Winter 2027
+          </p>
+
+          <a class="text-link" href="gruv.html">
+            Discover The Field Guide
           </a>
+
+        </div>
+
+        <div class="field-guide-image">
+          <img
+            src="field-guide-placeholder.png"
+            alt="The Field Guide, P1Lab's illustrated annual publication"
+            loading="lazy"
+          >
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PUBLISHING SERVICES -->
+
+    <section class="publishing-services" id="publishing-services">
+      <div class="container publishing-services-inner">
+
+        <div class="publishing-heading">
+
+          <div>
+            <p class="section-label">Editorial &amp; publishing engagements</p>
+            <h2>
+              <a href="publishing-services.html">
+                Publishing with P1Lab
+              </a>
+            </h2>
+          </div>
+
+          <p>
+            Editorial development, book design and production for authors,
+            researchers, specialists and organizations. From a finished
+            manuscript to an initial book proposal, P1Lab helps bring
+            substantial work into publication.
+            <a class="inline-link" href="publishing-services.html">
+              View publishing services →
+            </a>
+          </p>
+
+        </div>
+
+        <div class="publishing-paths">
+
+          <article class="publishing-path">
+            <span class="number">01 / Manuscript complete</span>
+            <h3>Bring your manuscript to publication.</h3>
+            <p>
+              Editing, design, ISBN preparation, print-ready files,
+              production coordination and distribution setup.
+            </p>
+          </article>
+
+          <article class="publishing-path">
+            <span class="number">02 / Work in progress</span>
+            <h3>Develop the book you have started.</h3>
+            <p>
+              Structure, developmental editing, research, interviews,
+              collaborative writing and editorial direction.
+            </p>
+          </article>
+
+          <article class="publishing-path">
+            <span class="number">03 / A book idea</span>
+            <h3>Develop the project from the beginning.</h3>
+            <p>
+              Concept development, research planning, manuscript creation,
+              visual direction and a publishing proposal.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="publishing-bottom">
+
+          <p>
+            Editorial, design and production managed as one publishing project.
+          </p>
+
+          <a class="publishing-cta" href="publishing-services.html">
+            Publishing services &amp; project inquiries
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PUBLISHING RECORD -->
+
+    <section class="record-band" aria-label="P1Lab publishing experience">
+      <div class="container record-band-grid">
+
+        <div class="record-stat">
+          <strong>31</strong>
+          <span>Published titles</span>
+        </div>
+
+        <div class="record-stat">
+          <strong>10</strong>
+          <span>Titles reaching Ingram category Top 10 positions</span>
+        </div>
+
+        <div class="record-stat">
+          <strong>30+</strong>
+          <span>Additional formatting and production projects</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FORTHCOMING PUBLICATIONS -->
+
+    <section class="section forthcoming" id="forthcoming">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <p class="section-label">P1Lab publications</p>
+            <h2>Forthcoming.</h2>
+          </div>
+
+          <p>
+            Two research publications currently in production.
+          </p>
+        </div>
+
+        <div class="forthcoming-grid">
+
+          <article class="forthcoming-item">
+
+            <div class="forthcoming-image">
+              <img
+                src="table-top.png"
+                alt="The Tabletop Press Lab"
+                loading="lazy"
+              >
+            </div>
+
+            <p class="work-status">
+              Manuscript complete · Studio photography January–February 2027
+            </p>
+
+            <h3>The Tabletop Press Lab</h3>
+
+            <p class="work-subtitle">
+              Five Mechanical Modes on a Compact Etching Press
+            </p>
+
+            <p>
+              A practical study of the compact etching press through five
+              approaches to printmaking: Swiss Grid, Brutalism, Dada,
+              Monotype and Constructivist Photographic Printmaking.
+            </p>
+
+          </article>
+
+          <article class="forthcoming-item">
+
+            <div class="forthcoming-image">
+              <img
+                src="FL-HK.jpg"
+                alt="Florida Hügelkultur"
+                loading="lazy"
+              >
+            </div>
+
+            <p class="work-status">
+              Scheduled · January 2027
+            </p>
+
+            <h3>Florida Hügelkultur</h3>
+
+            <p class="work-subtitle">
+              Passive Sub-Surface Hydrological Retention &amp; Soil Taxonomy
+              for Sub-Tropical Landscape Infrastructures
+            </p>
+
+            <p>
+              An applied study of subsurface water retention, soil structure
+              and productive subtropical landscapes, examining the
+              hydrological and biological conditions that shape their design.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- EDITORIAL PROGRAMME -->
+
+    <section class="section editorial-programme" id="editorial-programme">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Original research &amp; editorial programme</p>
+            <h2>Editorial programme.</h2>
+          </div>
+
+          <p>
+            Independent projects in documentary photography, illustrated
+            reference publishing and applied research.
+          </p>
+        </div>
+
+        <div class="programme-grid">
+
+          <article class="programme-item">
+
+            <p class="work-status">
+              Photographic documentary · In development
+            </p>
+
+            <h3>The Nursery</h3>
+
+            <p class="work-subtitle">
+              A photographic account of cultivation and the working nursery
+            </p>
+
+            <p>
+              A documentary book examining the plants, people, working
+              environments and practices of the nursery.
+            </p>
+
+          </article>
+
+          <article class="programme-item">
+
+            <p class="work-status">
+              Scheduled · January 2027
+            </p>
+
+            <h3>Florida Hügelkultur</h3>
+
+            <p class="work-subtitle">
+              Passive Sub-Surface Hydrological Retention &amp; Soil Taxonomy
+              for Sub-Tropical Landscape Infrastructures
+            </p>
+
+            <p>
+              An applied technical monograph on subsurface water retention,
+              soil structure and productive subtropical landscapes.
+            </p>
+
+          </article>
+
+          <article class="programme-item">
+
+            <p class="work-status">
+              Manuscript complete · Illustrations in preparation
+            </p>
+
+            <h3>Florida Apothecary Gardening</h3>
+
+            <p class="work-subtitle">
+              The Architecture, Ethnobotanical History, and Sub-Tropical
+              Cultivation of the Classical Physic Garden
+            </p>
+
+            <p>
+              An illustrated study of the classical physic garden and its
+              adaptation to subtropical conditions, combining garden
+              architecture, ethnobotanical history and cultivation.
+            </p>
+
+          </article>
+
+          <article class="programme-item">
+
+            <p class="work-status">
+              Manuscript complete · Illustrations in preparation
+            </p>
+
+            <h3>Riparian Aquariums</h3>
+
+            <p class="work-subtitle">
+              Living Edge Systems for Sub-Tropical Interiors
+            </p>
+
+            <p>
+              A specialist monograph on designed land-water interface
+              systems for subtropical interiors, including substrate,
+              aquatic chemistry, planting and biological integration.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FIELD -->
+
+    <section class="field-section" id="field">
+      <div class="container field-grid">
+
+        <div class="field-image">
+          <img
+            src="FIELD_bookstore_feature.png"
+            alt="FIELD, a P1Lab publishing programme"
+            loading="lazy"
+          >
         </div>
 
         <div class="field-copy">
-          <p class="eyebrow">An independent publishing property of P1Lab</p>
-          <h2 id="field-title">FIELD</h2>
-          <p class="field-tagline">Remarkable work.<br>Worlds worth knowing.</p>
+
+          <p class="section-label">An independent publishing programme</p>
+
+          <h2>FIELD</h2>
 
           <p>
-            FIELD is P1Lab's collection of monographs and guides documenting
-            distinctive businesses, places, makers, and practices. Its
-            publications combine visual documentation with research and
-            editorial substance.
+            FIELD brings together documentary inquiry, specialist knowledge
+            and considered visual presentation across subjects, places
+            and material systems.
           </p>
 
-          <p>
-            FIELD represents P1Lab's independent publishing work. Its editorial
-            approach can also inform commissioned publications developed for
-            organizations, properties, and specialist subjects.
-          </p>
+          <a class="text-link" href="FIELD-INDEX.html">
+            Explore FIELD
+          </a>
 
-          <a class="text-link" href="FIELD-INDEX.html">Explore FIELD</a>
         </div>
+
       </div>
     </section>
 
-    <section class="field-records" aria-labelledby="field-records-title">
-      <div class="container field-records-inner">
-        <div class="field-records-heading">
-          <p class="eyebrow">P1Lab · Commissioned work</p>
-          <h2 id="field-records-title">Commissioned<br>Field Records.</h2>
-          <p class="field-records-tagline">Make your world visible. Preserve what makes it matter.</p>
+
+    <!-- COMMISSIONED FIELD RECORDS -->
+
+    <section class="field-records" id="field-records">
+      <div class="container field-records-grid">
+
+        <div>
+          <p class="section-label">Commissioned documentary publishing</p>
+          <h2>Commissioned Field Records</h2>
         </div>
 
         <div class="field-records-copy">
-          <p class="field-records-lead">
-            A documentary research and publishing commission for organizations
-            with a distinctive world of work worth understanding and preserving.
-          </p>
+
           <p>
-            P1Lab works within specialized businesses, workshops, facilities,
-            and working environments to document the people, processes, materials,
-            knowledge, and history that define them. Through field research,
-            photography, interviews, and editorial development, that work becomes
-            a considered, lasting record.
+            P1Lab creates documentary books and visual records for businesses,
+            institutions, makers and organizations with a distinctive world
+            of work to document.
           </p>
+
           <p>
-            The result may take the form of a substantial printed publication,
-            a researched archive, or a broader documentary record developed
-            around the needs of the commission.
+            Projects can include research, photography, interviews, writing,
+            art direction, book design and print production.
           </p>
-          <a class="field-records-link" href="commissioned-field-records.html">Explore Commissioned Field Records</a>
+
+          <p class="field-records-note">
+            Documentary research, photography and publishing in one
+            commissioned project.
+          </p>
+
+          <a class="text-link" href="commissioned-field-records.html">
+            Explore Commissioned Field Records
+          </a>
+
         </div>
 
-        <div class="field-records-methods" aria-label="Elements of a commissioned field record">
-          <div>
-            <span>01</span>
-            <strong>Field research</strong>
-            <p>On-site observation, context, and the working knowledge behind the operation.</p>
-          </div>
-          <div>
-            <span>02</span>
-            <strong>Documentary record</strong>
-            <p>People, processes, materials, places, and histories brought into view.</p>
-          </div>
-          <div>
-            <span>03</span>
-            <strong>Editorial form</strong>
-            <p>Research, photography, writing, and design shaped into a durable result.</p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="section record" aria-labelledby="record-title">
-      <div class="container record-grid">
-        <div class="record-copy">
-          <p class="eyebrow">Completed work · Publishing history</p>
-          <h2 class="section-title" id="record-title">The Record.</h2>
+
+    <!-- THE RECORD -->
+
+    <section class="the-record" id="the-record">
+      <div class="container the-record-grid">
+
+        <div>
+          <p class="section-label">A record of published work</p>
+          <h2>The Record</h2>
+        </div>
+
+        <div class="the-record-copy">
+
           <p>
-            The Record documents what P1Lab has actually produced: published
-            titles, editorial projects, research, and production work. It is
-            the working evidence behind the practice—not a statement of
-            intention or a catalogue of proposed services.
+            P1Lab's publishing work spans documentary books, illustrated
+            nonfiction and specialist titles.
           </p>
-          <a class="text-link" href="the-record.html">Examine the record</a>
+
+          <div class="record-highlight">
+            31 published titles. More than 30 additional formatting and
+            production projects. Ten titles reaching Ingram category
+            Top 10 positions.
+          </div>
+
+          <p>
+            The catalog includes sustained category performance by
+            <em>Medieval Gardens and Culinary Adventures Stemming from Same</em>,
+            alongside a range of illustrated nonfiction and specialist titles.
+          </p>
+
+          <a class="text-link" href="the-record.html">
+            View the publishing record
+          </a>
+
         </div>
 
-        <div class="record-facts" aria-label="Publishing record highlights">
-          <div class="record-fact">
-            <strong>31</strong>
-            <span>Published titles across P1Lab's publishing work</span>
-          </div>
-          <div class="record-fact">
-            <strong>10</strong>
-            <span>Titles reaching Ingram category Top 10 positions</span>
-          </div>
-          <div class="record-fact">
-            <strong>30+</strong>
-            <span>Additional publication formatting and production projects</span>
-          </div>
-          <div class="record-fact">
-            <strong>Documented</strong>
-            <span>Publication and project history presented on The Record</span>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="florida-below" aria-labelledby="below-title">
-      <div class="container below-inner">
-        <p class="eyebrow">Original documentary project · Seeking production partners</p>
-        <h2 id="below-title">Florida<br>Below.</h2>
 
-        <div class="below-description">
-          <div>
-            <p>
-              A six-film natural-history documentary series exploring Florida's
-              underwater environments: springs, rivers, mangroves, seagrass
-              meadows, reefs, and artificial reefs.
-            </p>
-            <a class="text-link" href="Florida-below.html">Explore Florida Below</a>
-          </div>
-          <div>
-            <p>
-              Developed by P1Lab under its Florida Field &amp; Ocean documentary
-              production identity, Florida Below is the specific project currently
-              being presented to prospective production partners, technical
-              collaborators, and funders.
-            </p>
-            <a class="text-link" href="Florida-below.html">Project &amp; partnership information</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- CONTACT -->
 
     <section class="contact" id="contact">
-      <div class="container contact-grid">
+      <div class="container contact-inner">
+
         <div>
-          <p class="eyebrow">Commissioned research &amp; publishing</p>
-          <h2>Bring a worthwhile<br>subject forward.</h2>
+          <p class="section-label">P1Lab · West Palm Beach, Florida</p>
+
+          <h2>Contact P1Lab</h2>
+
+          <p>
+            For publishing services, commissioned documentary work,
+            research and editorial inquiries, contact P1Lab.
+          </p>
         </div>
 
-        <div class="contact-copy">
-          <p>
-            P1Lab welcomes enquiries about substantial commissioned publications,
-            research-led editorial projects, and selected documentary partnerships.
-            We begin with the subject, the intended audience, and the work required
-            to produce a meaningful finished result.
-          </p>
-          <a href="mailto:publisher@p1lab.net">Contact P1Lab</a>
-        </div>
+        <a
+          class="contact-link"
+          href="mailto:publisher@p1lab.net"
+        >
+          publisher@p1lab.net
+        </a>
+
       </div>
     </section>
+
   </main>
+
+
+  <!-- FOOTER -->
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 P1Lab. All rights reserved.</span>
-      <span>Independent Research &amp; Publishing</span>
+
+      <div>
+        <div class="footer-brand">P1Lab</div>
+        <div class="footer-sub">Independent Research &amp; Publishing</div>
+      </div>
+
+      <div class="footer-meta">
+        West Palm Beach, Florida<br>
+        <a href="https://p1lab.net/">p1lab.net</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:publisher@p1lab.net">publisher@p1lab.net</a><br>
+        © 2026 P1Lab. All rights reserved.
+      </div>
+
     </div>
   </footer>
+
 </body>
 </html>
