@@ -259,75 +259,88 @@
     /* THE FIELD GUIDE */
 
     .field-guide-feature {
-      padding: 82px 0 86px;
-      background: var(--paper);
+      background: var(--panel);
       border-bottom: 1px solid var(--rule);
+      padding: 54px 0 58px;
     }
 
-    .field-guide-grid {
+    .field-guide-feature-inner {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 8%;
+      grid-template-columns: 1.12fr .88fr;
+      gap: clamp(32px, 5vw, 66px);
       align-items: center;
     }
 
-    .field-guide-copy {
-      min-width: 0;
+    .field-guide-feature-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center;
     }
 
     .field-guide-feature-label {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       color: var(--muted);
       font-size: 10px;
-      font-weight: 500;
-      letter-spacing: .18em;
+      font-weight: 600;
+      letter-spacing: .19em;
       text-transform: uppercase;
     }
 
-    .field-guide-copy h2 {
+    .field-guide-feature h2 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(49px, 6vw, 72px);
+      font-size: clamp(48px, 5.5vw, 76px);
       font-weight: 400;
-      letter-spacing: -.045em;
-      line-height: .98;
+      letter-spacing: -.04em;
+      line-height: .92;
     }
 
-    .field-guide-tagline {
-      margin: 13px 0 22px;
-      color: var(--green);
+    .field-guide-feature-tagline {
+      margin: 16px 0 22px;
       font-family: var(--serif);
-      font-size: 25px;
+      font-size: clamp(22px, 2.5vw, 31px);
       font-style: italic;
+      line-height: 1.2;
     }
 
-    .field-guide-description {
-      max-width: 510px;
-      margin: 0 0 17px;
-      color: #4e5049;
-      font-size: 13px;
-      line-height: 1.85;
-    }
-
-    .field-guide-status {
-      margin: 23px 0 22px;
+    .field-guide-feature-copy p {
+      max-width: 610px;
+      margin: 0 0 16px;
       color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .field-guide-feature-status {
+      display: inline-block;
+      margin-top: 5px;
+      color: var(--ink);
       font-size: 10px;
-      letter-spacing: .14em;
+      font-weight: 600;
+      letter-spacing: .12em;
       text-transform: uppercase;
     }
 
-    .field-guide-image {
-      min-height: 410px;
-      background: #dedbd1;
-      overflow: hidden;
+    .field-guide-feature-copy .text-link {
+      display: flex;
+      width: fit-content;
+      margin-top: 23px;
+      font-weight: 600;
+      letter-spacing: .11em;
     }
 
-    .field-guide-image img {
-      width: 100%;
-      height: 100%;
-      min-height: 410px;
-      object-fit: cover;
+    .field-guide-feature-copy .text-link::after {
+      transition: transform .18s ease;
+    }
+
+    .field-guide-feature-copy .text-link:hover {
+      opacity: 1;
+    }
+
+    .field-guide-feature-copy .text-link:hover::after {
+      transform: translateX(4px);
     }
 
     /* PUBLISHING SERVICES */
@@ -581,22 +594,22 @@
     }
 
     .forthcoming-image {
-  width: 100%;
-  height: 310px;
-  margin-bottom: 23px;
-  background: var(--panel);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+      width: 100%;
+      height: 310px;
+      margin-bottom: 23px;
+      background: var(--panel);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.forthcoming-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+    .forthcoming-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
     .work-status {
       margin: 0 0 15px;
@@ -910,7 +923,7 @@
         );
       }
 
-      .field-guide-grid,
+      .field-guide-feature-inner,
       .publishing-heading,
       .section-heading,
       .field-grid,
@@ -920,12 +933,9 @@
         gap: 25px;
       }
 
-      .field-guide-image {
-        min-height: 340px;
-      }
-
-      .field-guide-image img {
-        min-height: 340px;
+      .field-guide-feature-copy {
+        padding: 25px 0 0;
+        border-top: 1px solid var(--rule);
       }
 
       .publishing-paths {
@@ -935,6 +945,21 @@
       .contact-inner {
         grid-template-columns: 1fr;
         gap: 22px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .field-guide-feature-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .field-guide-feature-image {
+        aspect-ratio: 16 / 10;
+      }
+
+      .field-guide-feature {
+        padding: 36px 0 42px;
       }
     }
 
@@ -973,10 +998,6 @@
       .field-records,
       .the-record {
         padding: 58px 0;
-      }
-
-      .field-guide-copy h2 {
-        font-size: 57px;
       }
 
       .publishing-services {
@@ -1134,44 +1155,50 @@
 
     <!-- THE FIELD GUIDE -->
 
-    <section class="field-guide-feature" id="field-guide">
-      <div class="container field-guide-grid">
+    <section class="field-guide-feature" id="field-guide" aria-labelledby="field-guide-feature-title">
+      <div class="container field-guide-feature-inner">
 
-        <div class="field-guide-copy">
+        <a href="gruv.html" aria-label="Explore The Field Guide" class="field-guide-feature-image-link">
+          <img
+            class="field-guide-feature-image"
+            src="field-guide-placeholder.png"
+            alt="The Field Guide editorial still life with botanical specimens, field notes and instruments"
+            loading="lazy"
+          >
+        </a>
+
+        <div class="field-guide-feature-copy">
 
           <p class="field-guide-feature-label">
-            P1Lab · Original annual publication
+            GrüvType · Independent editorial imprint
           </p>
 
-          <h2>The Field Guide</h2>
+          <h2 id="field-guide-feature-title">The Field<br>Guide.</h2>
 
-          <p class="field-guide-tagline">
+          <p class="field-guide-feature-tagline">
             A catalog of the material world.
           </p>
 
-          <p class="field-guide-description">
-            An illustrated annual catalog of objects, instruments, materials,
-            makers, places and practices. The Field Guide explores the variety
-            of the material world through documentary work, research and
-            considered visual presentation.
+          <p>
+            Useful things. Remarkable things. Things worth knowing. An illustrated
+            annual exploring objects, makers, places, materials, collections,
+            practices and the worlds around them.
           </p>
 
-          <p class="field-guide-status">
-            Forthcoming · Winter 2027
+          <p>
+            One annual volume. A world to explore. Research, photography,
+            editorial work and book production are underway for the inaugural
+            edition.
           </p>
+
+          <span class="field-guide-feature-status">
+            Forthcoming · Winter 2027
+          </span>
 
           <a class="text-link" href="gruv.html">
-            Discover The Field Guide
+            Explore The Field Guide
           </a>
 
-        </div>
-
-        <div class="field-guide-image">
-          <img
-            src="field-guide-placeholder.png"
-            alt="The Field Guide, P1Lab's illustrated annual publication"
-            loading="lazy"
-          >
         </div>
 
       </div>
@@ -1399,19 +1426,19 @@
           <article class="programme-item">
 
             <p class="work-status">
-              Scheduled · January 2027
+              In development · Two-volume edition
             </p>
 
-            <h3>Florida Hügelkultur</h3>
+            <h3>Expressive Systems Atlas: NS Cello</h3>
 
             <p class="work-subtitle">
-              Passive Sub-Surface Hydrological Retention &amp; Soil Taxonomy
-              for Sub-Tropical Landscape Infrastructures
+              Genealogy, Mechanics, Transduction &amp; Expressive Practice
             </p>
 
             <p>
-              An applied technical monograph on subsurface water retention,
-              soil structure and productive subtropical landscapes.
+              A two-volume technical study examining the NS Design electric cello
+              from historical lineage and string mechanics to transduction and
+              signal processing.
             </p>
 
           </article>
