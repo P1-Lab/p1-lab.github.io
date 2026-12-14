@@ -1,1185 +1,384 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Executive Briefings &amp; Institutional Communications — P1Lab</title>
-<meta name="description" content="P1Lab helps businesses and institutions identify, organize and communicate specialist knowledge through research-led editorial development, learning design and professionally produced video collections.">
+<title>Educational Market Development — P1Lab</title>
+<meta name="description" content="P1Lab helps companies develop educational resources for customers, prospects, dealers and professional audiences—turning specialist knowledge into programmes, publications, training and educational products.">
 <meta name="theme-color" content="#172a29">
 
 <style>
 :root {
-  --paper: #f4f1e9;
-  --ink: #252622;
-  --muted: #686960;
-  --rule: #cbc7bc;
-  --panel: #e9e5dc;
-  --deep: #172a29;
-  --cream: #f4efe4;
-  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --sans: Inter, Arial, Helvetica, sans-serif;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--sans); line-height: 1.6;
-}
-a { color: inherit; }
-.container { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
-.site-header { border-bottom: 1px solid var(--rule); }
-.header-inner {
-  min-height: 76px; display: flex; align-items: center;
-  justify-content: space-between; gap: 28px;
-}
-.brand {
-  font-family: var(--serif); font-size: 32px; line-height: 1;
-  text-decoration: none;
-}
-.brand small {
-  display: block; margin-top: 7px; color: var(--muted);
-  font-family: var(--sans); font-size: 8px;
-  letter-spacing: .18em; text-transform: uppercase;
-}
-.nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.nav a {
-  font-size: 10px; letter-spacing: .12em;
-  text-transform: uppercase; text-decoration: none;
-}
-.nav a:hover, .text-link:hover { opacity: .65; }
-
-.hero {
-  position: relative; display: flex; align-items: center;
-  min-height: 620px; overflow: hidden;
-  background: var(--deep); color: var(--cream);
-}
-.hero::before {
-  content: ""; position: absolute; inset: 0;
-  background-image:
-    linear-gradient(90deg, rgba(15,31,30,.94) 0%, rgba(15,31,30,.82) 42%, rgba(15,31,30,.30) 100%),
-    linear-gradient(0deg, rgba(15,31,30,.34), rgba(15,31,30,.08)),
-    url("florida-made.jpg");
-  background-size: cover; background-position: center 48%;
-}
-.hero::after {
-  content: "P1 / BRIEFINGS"; position: absolute;
-  right: max(32px, calc((100vw - 1160px) / 2)); bottom: 35px;
-  color: rgba(238,233,219,.22); font-family: var(--serif);
-  font-size: clamp(50px, 9vw, 118px);
-  letter-spacing: -.06em; line-height: .9; pointer-events: none;
-}
-.hero-inner { position: relative; z-index: 1; padding: 82px 0 94px; }
-.eyebrow, .section-label {
-  margin: 0 0 18px; font-size: 10px;
-  letter-spacing: .18em; text-transform: uppercase;
-}
-.hero .eyebrow { color: #d0c8b7; }
-.hero h1 {
-  margin: 0 0 26px; font-family: var(--serif);
-  font-size: clamp(56px, 7.6vw, 94px); font-weight: 400;
-  letter-spacing: -.045em; line-height: .92;
-}
-.hero h1 span {
-  display: block; max-width: 850px; margin-top: 22px;
-  font-family: var(--sans); font-size: clamp(10px, 1.15vw, 13px);
-  font-weight: 400; letter-spacing: .15em;
-  line-height: 1.8; text-transform: uppercase;
-}
-.hero-lead {
-  max-width: 850px; margin: 0 0 14px;
-  font-family: var(--serif); font-size: clamp(27px, 2.8vw, 36px);
-  line-height: 1.3;
-}
-.hero-note {
-  max-width: 790px; margin: 0; color: #cbd0c6;
-  font-size: 13px; line-height: 1.9;
-}
-.hero-meta {
-  margin-top: 26px; color: #c6c8bc;
-  font-size: 9px; letter-spacing: .15em; text-transform: uppercase;
-}
-
-section { border-bottom: 1px solid var(--rule); }
-.section { padding: 76px 0; }
-.section-label { color: var(--muted); }
-h2 {
-  margin: 0; font-family: var(--serif);
-  font-size: clamp(38px, 4.4vw, 58px); font-weight: 400;
-  letter-spacing: -.035em; line-height: 1.04;
-}
-h3 { color: var(--ink); }
-
-.intro-grid, .section-grid, .production-grid {
-  display: grid; grid-template-columns: .85fr 1.15fr;
-  gap: 70px; align-items: start;
-}
-.intro-copy {
-  max-width: 780px; font-family: var(--serif);
-  font-size: 21px; line-height: 1.55;
-}
-.intro-copy p { margin: 0 0 17px; }
-.intro-copy .plain-copy {
-  font-family: var(--sans); font-size: 13px;
-  line-height: 1.85; color: #55564f;
-}
-
-.text-link {
-  display: inline-flex; align-items: center; gap: 15px;
-  margin-top: 9px; padding: 13px 16px;
-  border: 1px solid #89897f; font-family: var(--sans);
-  font-size: 10px; letter-spacing: .13em;
-  text-decoration: none; text-transform: uppercase;
-}
-.text-link::after { content: "→"; font-size: 16px; }
-
-.work, .demonstrations, .engagement { background: var(--panel); }
-.section-heading, .services-heading, .markets-heading, .engagement-heading {
-  display: grid; grid-template-columns: .85fr 1.15fr;
-  gap: 70px; align-items: end; margin-bottom: 36px;
-}
-.section-heading > p, .services-heading > p, .markets-heading > p,
-.engagement-heading > p {
-  max-width: 720px; margin: 0 0 4px;
-  color: #55564f; font-size: 14px; line-height: 1.85;
-}
-
-/* Service and audience grids */
-.audience-grid, .work-grid, .service-grid, .market-grid,
-.engagement-grid, .control-grid, .demonstration-grid,
-.triage-grid {
-  display: grid; border-top: 1px solid var(--rule);
-  border-left: 1px solid var(--rule);
-}
-.audience-grid { grid-template-columns: repeat(3, 1fr); }
-.audience-card {
-  min-height: 195px; padding: 23px;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.audience-number, .work-item .number, .service-number,
-.market-number, .engagement-number, .control-card .number,
-.triage-number, .demonstration-card .number {
-  color: #62635b; font-size: 9px;
-  letter-spacing: .16em; text-transform: uppercase;
-}
-.audience-card h3 {
-  margin: 13px 0 9px; font-family: var(--serif);
-  font-size: 27px; font-weight: 400; line-height: 1.1;
-}
-.audience-card p {
-  margin: 0; color: #51524b; font-size: 12px; line-height: 1.8;
-}
-
-.triage-grid { grid-template-columns: repeat(3, 1fr); }
-.triage-card {
-  min-height: 240px; padding: 25px 27px;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.triage-card h3 {
-  margin: 16px 0 12px; font-family: var(--serif);
-  font-size: 34px; font-weight: 400; line-height: 1.05;
-}
-.triage-card p {
-  margin: 0; color: #51524b; font-size: 13px; line-height: 1.85;
-}
-.triage-intro {
-  max-width: 850px; margin: 0 0 30px;
-  color: #51524b; font-size: 14px; line-height: 1.9;
-}
-.triage-note {
-  margin-top: 25px; padding: 19px 0 0;
-  border-top: 1px solid var(--rule);
-  color: #51524b; font-size: 13px; line-height: 1.9;
-}
-.triage-note strong { color: var(--ink); }
-
-.work-grid, .service-grid, .control-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-.work-item, .service, .control-card, .demonstration-card {
-  min-height: 190px; padding: 25px 27px;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.work-item h3, .service h3, .control-card h3,
-.demonstration-card h3 {
-  margin: 14px 0 10px; font-family: var(--serif);
-  font-size: 29px; font-weight: 400; line-height: 1.1;
-}
-.work-item p, .service p, .control-card p,
-.demonstration-card p {
-  margin: 0; color: #51524b; font-size: 13px; line-height: 1.8;
-}
-.service ul {
-  margin: 12px 0 0; padding-left: 17px;
-  color: #51524b; font-size: 12px; line-height: 1.85;
-}
-.service-grid { grid-template-columns: repeat(2, 1fr); }
-.service { min-height: 245px; }
-
-.market-grid { grid-template-columns: repeat(3, 1fr); }
-.market {
-  min-height: 190px; padding: 23px;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.market h3 {
-  margin: 14px 0 10px; font-family: var(--serif);
-  font-size: 26px; font-weight: 400; line-height: 1.1;
-}
-.market p {
-  margin: 0; color: #51524b; font-size: 13px; line-height: 1.8;
-}
-.market-examples {
-  display: block; margin-top: 11px; color: #67685f;
-  font-size: 11px; line-height: 1.7;
-}
-.markets-note, .engagement-footnote {
-  max-width: 900px; margin: 22px 0 0;
-  color: #55564f; font-size: 12px; line-height: 1.85;
-}
-
-/* Independent demonstrations */
-.independent-intro {
-  max-width: 900px; margin: -8px 0 34px;
-  color: #51524b; font-size: 14px; line-height: 1.9;
-}
-.independent-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--rule);
-  border-left: 1px solid var(--rule);
-}
-.independent-card {
-  display: flex; flex-direction: column;
-  min-width: 0; padding: 25px 25px 23px;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.independent-number {
-  color: #62635b; font-size: 9px;
-  letter-spacing: .16em; text-transform: uppercase;
-}
-.independent-card h3 {
-  margin: 14px 0 17px; font-family: var(--serif);
-  font-size: 32px; font-weight: 400; line-height: 1.05;
-}
-.independent-card h4 {
-  margin: 17px 0 6px; font-family: var(--sans);
-  font-size: 10px; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase;
-}
-.independent-card p {
-  margin: 0; color: #51524b; font-size: 12px; line-height: 1.8;
-}
-.independent-card ol {
-  margin: 7px 0 0; padding-left: 18px;
-  color: #51524b; font-size: 12px; line-height: 1.8;
-}
-.independent-card li { padding-left: 3px; margin-bottom: 4px; }
-.independent-demonstrates {
-  margin-top: auto !important; padding-top: 18px;
-  color: #55564f !important; font-size: 11px !important;
-}
-.independent-demonstrates strong { color: var(--ink); }
-.independent-note {
-  margin-top: 24px; padding: 17px 0 0;
-  border-top: 1px solid var(--rule);
-  color: #55564f; font-size: 11px; line-height: 1.85;
-}
-
-/* Featured demonstration case study */
-.demonstration-grid { display: block; border: 0; }
-.case-study { display: grid; grid-template-columns: 1fr 1fr;
-  gap: 34px 46px; align-items: start; }
-.case-study-copy { min-width: 0; }
-.case-study-kicker {
-  margin: 0 0 12px; color: #62635b;
-  font-size: 9px; letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.case-study h3 {
-  margin: 0 0 17px; font-family: var(--serif);
-  font-size: clamp(36px, 4vw, 49px);
-  font-weight: 400; line-height: 1.02; letter-spacing: -.025em;
-}
-.case-study-lead {
-  margin: 0 0 19px; font-family: var(--serif);
-  font-size: 21px; line-height: 1.45; color: var(--ink);
-}
-.case-study-copy > p:not(.case-study-kicker):not(.case-study-lead) {
-  margin: 0 0 14px; color: #51524b;
-  font-size: 13px; line-height: 1.85;
-}
-.case-study-image { margin: 0; min-width: 0; }
-.case-study-image img {
-  display: block; width: 100%; height: auto;
-  aspect-ratio: 4 / 3; object-fit: cover;
-}
-.case-study-image figcaption {
-  margin-top: 9px; color: #67685f;
-  font-size: 10px; line-height: 1.6;
-}
-.case-study-image.detail img { aspect-ratio: 5 / 4; }
-.case-study-architecture {
-  grid-column: 1 / -1;
-  display: grid; grid-template-columns: .85fr 1.15fr;
-  gap: 46px; padding: 29px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.case-study-architecture h4, .case-study-assets h4,
-.continuing-model h4 {
-  margin: 0 0 12px; font-family: var(--serif);
-  font-size: 26px; font-weight: 400; line-height: 1.15;
-}
-.case-study-architecture p, .case-study-assets p,
-.continuing-model p {
-  margin: 0; color: #51524b;
-  font-size: 12px; line-height: 1.85;
-}
-.episode-sequence {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  gap: 0 25px; margin: 0; padding: 0;
-  list-style: none; counter-reset: episode;
-}
-.episode-sequence li {
-  position: relative; padding: 9px 0 9px 31px;
-  border-bottom: 1px solid rgba(203,199,188,.75);
-  color: #51524b; font-size: 12px; line-height: 1.65;
-  counter-increment: episode;
-}
-.episode-sequence li::before {
-  content: counter(episode, decimal-leading-zero);
-  position: absolute; left: 0; top: 10px;
-  color: #77786e; font-size: 9px; letter-spacing: .08em;
-}
-.case-study-assets { grid-column: 1 / -1; }
-.asset-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  border-top: 1px solid var(--rule);
-  border-left: 1px solid var(--rule);
-}
-.asset-item {
-  min-height: 104px; padding: 17px 19px;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.asset-item,
-.asset-item:link,
-.asset-item:visited,
-.asset-item:hover,
-.asset-item:focus,
-.asset-item:active {
-  color: inherit;
-  text-decoration: none !important;
-}
-a.asset-item { display: block; }
-.asset-item strong {
-  display: block; margin-bottom: 5px;
-  font-family: var(--serif); font-size: 21px; font-weight: 400;
-}
-.asset-item span {
-  display: block; color: #62635b;
-  font-size: 11px; line-height: 1.7;
-}
-.continuing-model {
-  grid-column: 1 / -1;
-  display: grid; grid-template-columns: .85fr 1.15fr;
-  gap: 46px; padding: 27px 0 0;
-}
-.continuing-model .model-number {
-  display: block; margin-bottom: 9px; color: #62635b;
-  font-size: 9px; letter-spacing: .15em; text-transform: uppercase;
-}
-.continuing-model strong { color: var(--ink); font-weight: 600; }
-.continuing-model p + p { margin-top: 12px; }
-.demonstration-note {
-  margin-top: 29px; padding: 17px 0 0;
-  border-top: 1px solid var(--rule);
-  color: #55564f; font-size: 11px; line-height: 1.85;
-}
-.control-note {
-  margin-top: 15px !important; padding-top: 13px;
-  border-top: 1px solid var(--rule);
-  color: #67685f !important; font-size: 11px !important;
-}
-
-.engagement-grid {
-  grid-template-columns: repeat(3, 1fr);
-  border-color: #c3beb3;
-}
-.engagement-card {
-  min-height: 215px; padding: 24px;
-  border-right: 1px solid #c3beb3;
-  border-bottom: 1px solid #c3beb3;
-}
-.engagement-card h3 {
-  margin: 14px 0 10px; font-family: var(--serif);
-  font-size: 26px; font-weight: 400; line-height: 1.1;
-}
-.engagement-card p {
-  margin: 0; color: #51524b; font-size: 13px; line-height: 1.8;
-}
-
-.process-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  margin-top: 34px; border-top: 1px solid var(--rule);
-  border-left: 1px solid var(--rule);
-}
-.process-step {
-  padding: 23px; border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-.process-step strong {
-  display: block; margin: 0 0 9px;
-  font-family: var(--serif); font-size: 25px; font-weight: 400;
-}
-.process-step p {
-  margin: 0; color: #51524b; font-size: 12px; line-height: 1.8;
-}
-.note-panel {
-  margin-top: 28px; padding: 18px 21px;
-  border-left: 2px solid #929388; background: var(--panel);
-  color: #55564f; font-size: 12px; line-height: 1.8;
-}
-
-.contact {
-  padding: 66px 0; background: var(--deep);
-  color: var(--cream); border-bottom: 0;
-}
-.contact-inner {
-  display: grid; grid-template-columns: 1fr auto;
-  gap: 45px; align-items: end;
-}
-.contact .section-label { color: #c8c1b2; }
-.contact h2 { max-width: 700px; margin-bottom: 17px; }
-.contact p {
-  max-width: 700px; margin: 0; color: #d0d1c8;
-  font-size: 14px; line-height: 1.85;
-}
-.contact-link {
-  display: inline-flex; align-items: center; gap: 14px;
-  padding: 15px 18px; border: 1px solid #a9aa9e;
-  color: var(--cream); font-size: 10px; letter-spacing: .12em;
-  text-decoration: none; text-transform: uppercase; white-space: nowrap;
-}
-.contact-link::after { content: "→"; font-size: 16px; }
-.contact-link:hover { background: rgba(255,255,255,.07); }
-.footer { padding: 20px 0 24px; background: var(--deep); color: #aeb7ad; }
-.footer-inner {
-  display: flex; justify-content: space-between; gap: 20px;
-  padding-top: 17px; border-top: 1px solid rgba(230,230,220,.2);
-  font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
-}
-.footer a { text-decoration: none; }
-
-@media (max-width: 850px) {
-  .container { width: min(100% - 40px, 700px); }
-  .header-inner {
-    align-items: flex-start; flex-direction: column;
-    padding: 17px 0; gap: 17px;
-  }
-  .nav { gap: 16px; }
-  .hero { min-height: 560px; }
-  .hero-inner { padding: 62px 0 76px; }
-  .hero::before { background-position: 58% center; }
-  .intro-grid, .section-grid, .section-heading, .services-heading,
-  .markets-heading, .engagement-heading, .contact-inner {
-    grid-template-columns: 1fr; gap: 24px;
-  }
-  .section { padding: 56px 0; }
-  .audience-grid, .market-grid, .engagement-grid,
-  .independent-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .triage-grid { grid-template-columns: 1fr; }
-  .case-study { grid-template-columns: 1fr 1fr; gap: 27px; }
-  .case-study-architecture, .continuing-model {
-    grid-template-columns: 1fr; gap: 20px;
-  }
-}
-@media (max-width: 540px) {
-  .container { width: calc(100% - 32px); }
-  .brand { font-size: 29px; }
-  .nav { gap: 11px 15px; }
-  .nav a { font-size: 9px; }
-  .hero { min-height: 530px; }
-  .hero h1 { font-size: 52px; }
-  .hero h1 span { max-width: 330px; font-size: 9px; }
-  .hero::after { right: 14px; bottom: 19px; font-size: 49px; }
-  .work-grid, .service-grid, .audience-grid, .market-grid,
-  .engagement-grid, .process-grid, .control-grid, .asset-grid,
-  .independent-grid {
-    grid-template-columns: 1fr;
-  }
-  .work-item, .service, .market, .engagement-card,
-  .control-card, .audience-card { min-height: 0; padding: 21px; }
-  .independent-card { padding: 22px 21px; }
-  .case-study { grid-template-columns: 1fr; }
-  .case-study-architecture, .continuing-model { grid-template-columns: 1fr; }
-  .episode-sequence { grid-template-columns: 1fr; }
-  .case-study-image img, .case-study-image.detail img {
-    aspect-ratio: 4 / 3;
-  }
-  .footer-inner { flex-direction: column; gap: 9px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
+  --paper:#f4f1e9; --ink:#252622; --muted:#686960; --rule:#cbc7bc;
+  --panel:#e9e5dc; --deep:#172a29; --cream:#f4efe4;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Inter,Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+a{color:inherit}
+.container{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.site-header{border-bottom:1px solid var(--rule)}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{font-family:var(--serif);font-size:32px;line-height:1;text-decoration:none}
+.brand small{display:block;margin-top:7px;color:var(--muted);font-family:var(--sans);font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav a{font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.nav a:hover,.text-link:hover{opacity:.65}
+.hero{position:relative;display:flex;align-items:center;min-height:570px;overflow:hidden;background:var(--deep);color:var(--cream)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(15,31,30,.95) 0%,rgba(15,31,30,.84) 48%,rgba(15,31,30,.34) 100%),linear-gradient(0deg,rgba(15,31,30,.3),rgba(15,31,30,.08)),url("florida-made.jpg");background-size:cover;background-position:center 48%}
+.hero::after{content:"P1 / EMD";position:absolute;right:max(32px,calc((100vw - 1160px)/2));bottom:35px;color:rgba(238,233,219,.22);font-family:var(--serif);font-size:clamp(50px,9vw,118px);letter-spacing:-.06em;line-height:.9;pointer-events:none}
+.hero-inner{position:relative;z-index:1;padding:82px 0 94px}
+.eyebrow,.section-label{margin:0 0 18px;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.hero .eyebrow{color:#d0c8b7}
+.hero h1{margin:0 0 26px;font-family:var(--serif);font-size:clamp(40px,4.8vw,62px);font-weight:400;letter-spacing:-.035em;line-height:1.02}
+.hero h1 span{display:block;max-width:850px;margin-top:22px;font-family:var(--sans);font-size:clamp(10px,1.15vw,13px);font-weight:400;letter-spacing:.15em;line-height:1.8;text-transform:uppercase}
+.hero-lead{max-width:850px;margin:0 0 14px;font-family:var(--serif);font-size:clamp(27px,2.8vw,36px);line-height:1.3}
+.hero-note{max-width:790px;margin:0;color:#cbd0c6;font-size:13px;line-height:1.9}
+.hero-meta{margin-top:26px;color:#c6c8bc;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+section{border-bottom:1px solid var(--rule)}
+.section{padding:76px 0}
+.section-label{color:var(--muted)}
+h2{margin:0;font-family:var(--serif);font-size:clamp(38px,4.4vw,58px);font-weight:400;letter-spacing:-.035em;line-height:1.04}
+h3{color:var(--ink)}
+.intro-grid,.section-grid,.case-study{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.intro-copy{max-width:780px;font-family:var(--serif);font-size:21px;line-height:1.55}
+.intro-copy p{margin:0 0 17px}
+.intro-copy .plain-copy{font-family:var(--sans);font-size:13px;line-height:1.85;color:#55564f}
+.text-link{display:inline-flex;align-items:center;gap:15px;margin-top:9px;padding:13px 16px;border:1px solid #89897f;font-family:var(--sans);font-size:10px;letter-spacing:.13em;text-decoration:none;text-transform:uppercase}
+.text-link::after{content:"→";font-size:16px}
+.work,.case-section,.engagement{background:var(--panel)}
+.section-heading,.engagement-heading{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:end;margin-bottom:36px}
+.section-heading>p,.engagement-heading>p{max-width:720px;margin:0 0 4px;color:#55564f;font-size:14px;line-height:1.85}
+.problem-grid,.outcome-grid,.market-grid,.engagement-grid,.process-grid,.capability-grid{display:grid;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.problem-grid{grid-template-columns:repeat(3,1fr)}
+.outcome-grid{grid-template-columns:repeat(2,1fr)}
+.market-grid{grid-template-columns:repeat(3,1fr)}
+.engagement-grid{grid-template-columns:repeat(3,1fr);border-color:#c3beb3}
+.process-grid{grid-template-columns:repeat(3,1fr);margin-top:34px}
+.capability-grid{grid-template-columns:repeat(2,1fr)}
+.tile,.outcome,.market,.engagement-card,.process-step,.capability{padding:24px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tile{min-height:190px}
+.tile .number,.outcome .number,.market .number,.engagement-number,.capability .number{color:#62635b;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.tile h3,.outcome h3,.market h3,.engagement-card h3,.capability h3{margin:14px 0 10px;font-family:var(--serif);font-size:27px;font-weight:400;line-height:1.1}
+.tile p,.outcome p,.market p,.engagement-card p,.capability p,.process-step p{margin:0;color:#51524b;font-size:13px;line-height:1.85}
+.outcome{min-height:205px}
+.outcome ul{margin:12px 0 0;padding-left:17px;color:#51524b;font-size:12px;line-height:1.85}
+.market{min-height:185px}
+.market-examples{display:block;margin-top:10px;color:#67685f;font-size:11px;line-height:1.7}
+.section-note,.footnote{max-width:920px;margin:23px 0 0;padding-top:17px;border-top:1px solid var(--rule);color:#55564f;font-size:12px;line-height:1.85}
+.section-note strong,.footnote strong{color:var(--ink)}
+.statement{margin-top:28px;padding:19px 22px;border-left:2px solid #929388;background:var(--panel);color:#55564f;font-size:13px;line-height:1.85}
+.case-study{grid-template-columns:1fr 1fr;gap:34px 46px}
+.case-study-copy{min-width:0}
+.case-study-kicker{margin:0 0 12px;color:#62635b;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.case-study h3{margin:0 0 17px;font-family:var(--serif);font-size:clamp(36px,4vw,49px);font-weight:400;line-height:1.02;letter-spacing:-.025em}
+.case-study-lead{margin:0 0 19px;font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--ink)}
+.case-study-copy>p:not(.case-study-kicker):not(.case-study-lead){margin:0 0 14px;color:#51524b;font-size:13px;line-height:1.85}
+.case-study-image{margin:0;min-width:0}
+.case-study-image img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.case-study-image figcaption{margin-top:9px;color:#67685f;font-size:10px;line-height:1.6}
+.case-study-architecture{grid-column:1/-1;display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;padding:29px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.case-study-architecture h4,.case-study-assets h4,.continuing-model h4{margin:0 0 12px;font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.15}
+.case-study-architecture p,.case-study-assets p,.continuing-model p{margin:0;color:#51524b;font-size:12px;line-height:1.85}
+.episode-sequence{display:grid;grid-template-columns:repeat(2,1fr);gap:0 25px;margin:0;padding:0;list-style:none;counter-reset:episode}
+.episode-sequence li{position:relative;padding:9px 0 9px 31px;border-bottom:1px solid rgba(203,199,188,.75);color:#51524b;font-size:12px;line-height:1.65;counter-increment:episode}
+.episode-sequence li::before{content:counter(episode,decimal-leading-zero);position:absolute;left:0;top:10px;color:#77786e;font-size:9px;letter-spacing:.08em}
+.case-study-assets{grid-column:1/-1}
+.asset-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin-top:18px}
+.asset-item{display:block;min-height:104px;padding:17px 19px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);color:inherit;text-decoration:none!important}
+.asset-item:hover{background:rgba(255,255,255,.22)}
+.asset-item strong{display:block;margin-bottom:5px;font-family:var(--serif);font-size:21px;font-weight:400}
+.asset-item span{display:block;color:#62635b;font-size:11px;line-height:1.7}
+.continuing-model{grid-column:1/-1;display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;padding:27px 0 0}
+.continuing-model .model-number{display:block;margin-bottom:9px;color:#62635b;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.continuing-model strong{color:var(--ink);font-weight:600}
+.continuing-model p+p{margin-top:12px}
+.engagement-card{min-height:210px;border-color:#c3beb3}
+.engagement-card h3{font-size:26px}
+.process-step strong{display:block;margin:0 0 9px;font-family:var(--serif);font-size:25px;font-weight:400}
+.process-step p{font-size:12px}
+.contact{padding:66px 0;background:var(--deep);color:var(--cream);border-bottom:0}
+.contact-inner{display:grid;grid-template-columns:1fr auto;gap:45px;align-items:end}
+.contact .section-label{color:#c8c1b2}
+.contact h2{max-width:700px;margin-bottom:17px}
+.contact p{max-width:700px;margin:0;color:#d0d1c8;font-size:14px;line-height:1.85}
+.contact-link{display:inline-flex;align-items:center;gap:14px;padding:15px 18px;border:1px solid #a9aa9e;color:var(--cream);font-size:10px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.contact-link::after{content:"→";font-size:16px}
+.contact-link:hover{background:rgba(255,255,255,.07)}
+.footer{padding:20px 0 24px;background:var(--deep);color:#aeb7ad}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;padding-top:17px;border-top:1px solid rgba(230,230,220,.2);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.footer a{text-decoration:none}
+@media(max-width:850px){
+ .container{width:min(100% - 40px,700px)}
+ .header-inner{align-items:flex-start;flex-direction:column;padding:17px 0;gap:17px}
+ .nav{gap:16px}.hero{min-height:560px}.hero-inner{padding:62px 0 76px}
+ .hero::before{background-position:58% center}
+ .intro-grid,.section-grid,.section-heading,.engagement-heading,.contact-inner{grid-template-columns:1fr;gap:24px}
+ .section{padding:56px 0}
+ .problem-grid,.market-grid,.engagement-grid{grid-template-columns:repeat(2,1fr)}
+ .case-study-architecture,.continuing-model{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:540px){
+ .container{width:calc(100% - 32px)}.brand{font-size:29px}
+ .nav{gap:11px 15px}.nav a{font-size:9px}
+ .hero{min-height:500px}.hero h1{font-size:38px}
+ .hero h1 span{max-width:330px;font-size:9px}
+ .hero::after{right:14px;bottom:19px;font-size:49px}
+ .problem-grid,.outcome-grid,.market-grid,.engagement-grid,.process-grid,.capability-grid,.asset-grid{grid-template-columns:1fr}
+ .tile,.outcome,.market,.engagement-card,.capability{min-height:0;padding:21px}
+ .case-study{grid-template-columns:1fr}
+ .case-study-architecture,.continuing-model{grid-template-columns:1fr}
+ .episode-sequence{grid-template-columns:1fr}
+ .case-study-image img{aspect-ratio:4/3}
+ .footer-inner{flex-direction:column;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-
 <body>
-
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="https://p1lab.net/">
-      P1Lab
-      <small>Independent Research &amp; Publishing</small>
-    </a>
-
-    <nav class="nav" aria-label="Main navigation">
-      <a href="https://p1lab.net/">P1Lab home</a>
-      <a href="#service">The service</a>
-      <a href="#audiences">Who it's for</a>
-      <a href="#method">The method</a>
-      <a href="#demonstrations">Demonstrations</a>
-      <a href="#production">Production</a>
-      <a href="#engagement">Engagement</a>
-      <a href="#contact">Start here</a>
-    </nav>
-  </div>
+ <div class="container header-inner">
+  <a class="brand" href="https://p1lab.net/">P1Lab<small>Independent Research &amp; Publishing</small></a>
+  <nav class="nav" aria-label="Main navigation">
+   <a href="https://p1lab.net/">P1Lab home</a>
+   <a href="#opportunity">The opportunity</a>
+   <a href="#outcomes">What it develops</a>
+   <a href="#markets">Who it's for</a>
+   <a href="#method">The method</a>
+   <a href="#case-study">Case study</a>
+   <a href="#engagement">Working together</a>
+   <a href="#contact">Enquiries</a>
+  </nav>
+ </div>
 </header>
 
 <main>
-
-<!-- HERO: WHAT IS THE SERVICE? -->
-<section class="hero" id="executive-briefings">
-  <div class="container hero-inner">
-    <p class="eyebrow">P1Lab / Editorial Development &amp; Production</p>
-
-    <h1>MAKE EXPERTISE<br>UNDERSTANDABLE.
-      <span>Executive Communications · Institutional Education · Instructional Video</span>
-    </h1>
-
-    <p class="hero-lead">
-      P1Lab turns specialist and organizational knowledge into structured video communications that people can understand and use.
-    </p>
-
-    <p class="hero-note">
-      We identify what needs to be communicated, organize it through editorial and learning-design practices, then develop the scripts, visual plans and films. The result is a coherent collection of briefings, explanations and instructional videos—not a collection of disconnected clips.
-    </p>
-
-    <p class="hero-meta">Triage · Organize · Deliver</p>
-  </div>
+<section class="hero" id="educational-market-development">
+ <div class="container hero-inner">
+  <p class="eyebrow">P1Lab / A commercial service</p>
+  <h1>EDUCATIONAL<br>MARKET DEVELOPMENT
+   <span>Research · Editorial Development · Learning Design · Production</span>
+  </h1>
+  <p class="hero-lead">Turn what your company knows into something your market can learn from.</p>
+  <p class="hero-note">P1Lab helps companies develop educational resources for customers, prospects, dealers and professional audiences. We identify what people need to understand, organize the knowledge, and develop the programmes and materials that make it useful.</p>
+  <p class="hero-meta">Understand the market · Develop the knowledge · Build the resource</p>
+ </div>
 </section>
 
-<!-- WHAT THE SERVICE IS -->
-<section class="section" id="service">
-  <div class="container">
-    <div class="intro-grid">
-      <div>
-        <p class="section-label">01 / The service</p>
-        <h2>Not simply video production.</h2>
-      </div>
-
-      <div class="intro-copy">
-        <p>Executive Briefings is an editorial, instructional-design and video-production service for organizations that need to communicate specialized knowledge.</p>
-
-        <p>P1Lab works with the knowledge an organization already possesses—or is developing—and turns it into a structured body of communication. That may mean explaining a product, documenting a procedure, preparing a customer, communicating a new service, educating members or making an executive's experience available to a wider audience.</p>
-
-        <p>We apply practices from learning design and curriculum development to video collections. We establish what the audience needs to understand, determine what belongs first, develop the explanations and examples, and produce the material in a sequence that makes sense.</p>
-
-        <p class="plain-copy">The films may be executive briefings, technical explainers, customer education, staff instruction, patient information, institutional communications or a continuing series. The format follows the knowledge and the audience—not the latest social-media convention.</p>
-
-        <a class="text-link" href="#contact">Start with a subject to explain</a>
-      </div>
-    </div>
+<section class="section" id="opportunity">
+ <div class="container">
+  <div class="intro-grid">
+   <div><p class="section-label">01 / The opportunity</p><h2>Your market needs more than another promotion.</h2></div>
+   <div class="intro-copy">
+    <p>In many businesses, the knowledge that would help customers make better decisions already exists. It sits with product specialists, technicians, founders, experienced employees and the people who work with customers every day.</p>
+    <p>But that knowledge is often difficult to find, inconsistently explained, or delivered only one conversation at a time. Prospects remain uncertain. Customers misunderstand products or applications. Dealers lack the material to explain what they sell. Staff repeatedly answer the same questions.</p>
+    <p>P1Lab helps turn that expertise into an organized educational resource—one that gives people a reason to engage with your company because they are learning something useful.</p>
+    <p class="plain-copy">This is not conventional advertising, social-media management or a quota of promotional clips. It is the development of educational material that helps a market understand a subject, a product, an application or a field of practice.</p>
+    <a class="text-link" href="#contact">Discuss an educational opportunity</a>
+   </div>
   </div>
+ </div>
 </section>
 
-<!-- WHO THE SERVICE IS FOR -->
-<section class="section work" id="audiences">
-  <div class="container">
-    <div class="section-heading">
-      <div>
-        <p class="section-label">02 / Who it's for</p>
-        <h2>Across industries, wherever expertise needs explaining.</h2>
-      </div>
-
-      <p>
-        Executive Briefings serves businesses, professional practices, nonprofits and institutions that need to communicate specialized knowledge. The service is not restricted to particular industries. It applies wherever products, services, procedures, research or organizational experience are difficult to explain and important for an audience to understand.
-      </p>
-    </div>
-
-    <div class="audience-grid">
-      <article class="audience-card">
-        <span class="audience-number">01 / Marine and boating</span>
-        <h3>Yacht and marine businesses</h3>
-        <p>Yacht builders, refit and repair companies, marine equipment manufacturers, systems installers, specialist suppliers and service operators explaining products, systems, maintenance, capabilities and technical decisions.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-number">02 / Manufacturing and technology</span>
-        <h3>Manufacturers and technical companies</h3>
-        <p>Businesses explaining how products work, where they are used, how they are installed, what distinguishes them and what customers, distributors or technical partners need to know.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-number">03 / Complex services</span>
-        <h3>Specialist service providers</h3>
-        <p>Home inspection companies, insurance providers, engineering firms, construction and property professionals, consultants and technical service operators whose methods, findings, risks or recommendations require careful explanation.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-number">04 / Healthcare</span>
-        <h3>Day clinics and medical practices</h3>
-        <p>Specialty clinics and healthcare providers communicating services, procedures, patient preparation, recovery information, clinical capabilities and operational knowledge, subject to appropriate professional review.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-number">05 / Legal and financial</span>
-        <h3>Professional practices</h3>
-        <p>Law firms, financial services, advisory practices and consultancies explaining practice areas, processes, client responsibilities, professional services and complex subjects that clients need to understand.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-number">06 / Nonprofit and institutional</span>
-        <h3>Associations and institutions</h3>
-        <p>Nonprofits, membership organizations, educational institutions and research organizations communicating their work, programmes, public education, membership value, fundraising needs and specialist knowledge.</p>
-      </article>
-    </div>
-
-    <p class="markets-note">
-      These are examples, not a list of eligible industries. The same need exists in technology, logistics, education, research, construction, financial services and many other fields. The common factor is an organization with valuable, specialized, latent or emerging knowledge that an audience needs to understand.
-    </p>
+<section class="section work" id="problems">
+ <div class="container">
+  <div class="section-heading">
+   <div><p class="section-label">02 / The market problem</p><h2>Where understanding breaks down.</h2></div>
+   <p>Educational development becomes valuable when a company has knowledge worth sharing but no coherent way to put it to work in the market. The symptoms are often familiar.</p>
   </div>
+  <div class="problem-grid">
+   <article class="tile"><span class="number">01 / Product understanding</span><h3>Customers don't see the difference.</h3><p>They cannot easily distinguish your product, materials, methods or level of service from the alternatives. The reasons to choose well remain hidden.</p></article>
+   <article class="tile"><span class="number">02 / Sales conversations</span><h3>Every prospect starts at the beginning.</h3><p>Your team repeatedly explains the same fundamentals before a buyer is ready to have a useful conversation.</p></article>
+   <article class="tile"><span class="number">03 / Dealer networks</span><h3>Channel partners lack confidence.</h3><p>Dealers and distributors may not have the explanations, demonstrations or reference material needed to represent your products accurately.</p></article>
+   <article class="tile"><span class="number">04 / Internal expertise</span><h3>Knowledge stays with individuals.</h3><p>Important experience is held by a few specialists and is difficult to transfer, preserve or make consistently available.</p></article>
+   <article class="tile"><span class="number">05 / Customer questions</span><h3>The same questions keep returning.</h3><p>Customers need help understanding applications, options, installation, maintenance, processes or decisions long after the initial sale.</p></article>
+   <article class="tile"><span class="number">06 / New opportunities</span><h3>Expertise has no educational form.</h3><p>Your company could develop a course, training series, reference work or certification programme, but the subject has not yet been researched and structured for that purpose.</p></article>
+  </div>
+  <p class="section-note"><strong>The underlying issue:</strong> a company may be very good at what it does and still leave its market poorly informed. Educational resources make expertise accessible before, during and after the buying decision.</p>
+ </div>
 </section>
 
-<!-- THE PROBLEM AND THE METHOD -->
+<section class="section" id="outcomes">
+ <div class="container">
+  <div class="section-heading">
+   <div><p class="section-label">03 / What it can produce</p><h2>Education that serves the market—and the business.</h2></div>
+   <p>The programme is shaped around the audience and the business purpose. A collection may begin with one need and later support several audiences or become a more substantial educational offering.</p>
+  </div>
+  <div class="outcome-grid">
+   <article class="outcome"><span class="number">01 / Customers</span><h3>Customer education</h3><p>Help existing customers understand products, applications, care, maintenance, options and good practice.</p><ul><li>Product and application explainers</li><li>How-to and maintenance libraries</li><li>Onboarding and customer learning</li></ul></article>
+   <article class="outcome"><span class="number">02 / Prospects</span><h3>Prospect education</h3><p>Give prospective buyers useful knowledge before they speak with sales, so conversations can begin at a more informed level.</p><ul><li>Subject guides and decision resources</li><li>Comparisons and demonstrations</li><li>Introductory learning sequences</li></ul></article>
+   <article class="outcome"><span class="number">03 / Dealers and professionals</span><h3>Dealer and partner education</h3><p>Equip the people who represent, specify, install or recommend your products with consistent, practical knowledge.</p><ul><li>Dealer and distributor training</li><li>Technical reference libraries</li><li>Product and application instruction</li></ul></article>
+   <article class="outcome"><span class="number">04 / New educational offerings</span><h3>Products built from knowledge</h3><p>Develop specialist knowledge into educational offerings that a company may choose to distribute, license or sell.</p><ul><li>Books and field guides</li><li>Courses and training series</li><li>Paid libraries and certification programmes</li></ul></article>
+  </div>
+  <p class="section-note">A programme may use video, but it is not limited to video. Depending on the subject, the right result may include written material, diagrams, demonstrations, a book, a course, a structured library or a combination of formats. New revenue is an opportunity to assess—not a guaranteed outcome.</p>
+ </div>
+</section>
+
+<section class="section work" id="markets">
+ <div class="container">
+  <div class="section-heading">
+   <div><p class="section-label">04 / Where it applies</p><h2>Specialist markets are educational markets.</h2></div>
+   <p>The service is relevant wherever a company's products, services or expertise require explanation. The industries differ; the underlying need is similar.</p>
+  </div>
+  <div class="market-grid">
+   <article class="market"><span class="number">01 / Marine and boating</span><h3>Marine businesses</h3><p>Builders, refit specialists, equipment manufacturers, systems installers and specialist suppliers.</p><span class="market-examples">Product systems · Maintenance · Ownership · Dealer education</span></article>
+   <article class="market"><span class="number">02 / Manufacturing</span><h3>Manufacturers and technical companies</h3><p>Companies with distinctive products, processes, materials, applications or technical capabilities.</p><span class="market-examples">Product knowledge · Applications · Installation · Technical training</span></article>
+   <article class="market"><span class="number">03 / Skilled trades</span><h3>Specialist trades and services</h3><p>Inspection, construction, waterproofing, engineering, repair and other knowledge-intensive services.</p><span class="market-examples">Customer guidance · Demonstrations · Standards · Professional practice</span></article>
+   <article class="market"><span class="number">04 / Creative and craft fields</span><h3>Tools, materials and practices</h3><p>Companies serving sewing, textile arts, printmaking, woodworking, fly tying and other specialist communities.</p><span class="market-examples">Technique · Materials · Equipment · Instructional collections</span></article>
+   <article class="market"><span class="number">05 / Professional services</span><h3>Complex service providers</h3><p>Organizations whose work involves specialized processes, decisions, regulations or client responsibilities.</p><span class="market-examples">Client education · Process explanation · Reference material</span></article>
+   <article class="market"><span class="number">06 / Associations and institutions</span><h3>Membership and research organizations</h3><p>Associations, nonprofits, educational bodies and research organizations with knowledge to share and audiences to develop.</p><span class="market-examples">Member education · Public learning · Programmes · Knowledge libraries</span></article>
+  </div>
+  <p class="section-note">These are illustrative markets, not a restricted industry list. The strongest fit is an organization with real subject knowledge, a defined audience and a reason to help that audience understand more.</p>
+ </div>
+</section>
+
 <section class="section" id="method">
-  <div class="container">
-    <div class="section-heading">
-      <div>
-        <p class="section-label">03 / The problem</p>
-        <h2>Triage. Organize. Deliver.</h2>
-      </div>
-
-      <p>
-        Organizations accumulate knowledge faster than they organize and communicate it. Some of it is latent: held in the experience of executives, specialists, technicians and staff, but never properly articulated. Some is emerging: new products, services, procedures, research or capabilities that need to be explained as they develop.
-      </p>
-    </div>
-
-    <div class="triage-grid">
-      <article class="triage-card">
-        <span class="triage-number">01 / Triage</span>
-        <h3>Find what matters.</h3>
-        <p>Identify the knowledge that needs to be communicated, the people who need it, what they already understand and what is missing. Separate the essential from the incidental. Surface latent expertise and identify emerging knowledge that needs to be made accessible.</p>
-      </article>
-
-      <article class="triage-card">
-        <span class="triage-number">02 / Organize</span>
-        <h3>Give it structure.</h3>
-        <p>Turn scattered information and specialist experience into a coherent editorial and instructional plan. Establish learning objectives, define the order in which subjects should be introduced, and determine how explanations, examples and demonstrations build understanding.</p>
-      </article>
-
-      <article class="triage-card">
-        <span class="triage-number">03 / Deliver</span>
-        <h3>Make understanding possible.</h3>
-        <p>Develop the scripts, visual plans and films. Produce a collection in which each video has a purpose, each message can be understood and the sequence works as a whole. Deliver organized material that can be used by the people it was made to serve.</p>
-      </article>
-    </div>
-
-    <div class="triage-note">
-      <strong>Our view of the audience:</strong> Viewers are intelligent adults giving us their time because they have a reason to understand something. We use relevance, clear explanation, logical progression, examples and demonstrations to hold their interest. We do not rely on attention tricks, frantic editing or the assumption that every few seconds must be filled with a new distraction. The objective is understanding that leads somewhere: an informed customer, a prepared client, a knowledgeable patient, a capable employee, an engaged member or a better-informed donor.
-    </div>
+ <div class="container">
+  <div class="section-heading">
+   <div><p class="section-label">05 / The development method</p><h2>Research first. Structure follows.</h2></div>
+   <p>Educational material should not begin with a camera schedule or a list of content topics. It begins by understanding the subject, the audience and the gap between what people know and what they need to know.</p>
   </div>
+  <div class="capability-grid">
+   <article class="capability"><span class="number">01 / Discover</span><h3>Identify the knowledge and the audience.</h3><p>Review existing material, speak with the people who know the subject, identify recurring questions and determine what the intended audience needs to understand or do.</p></article>
+   <article class="capability"><span class="number">02 / Research and organize</span><h3>Establish a sound foundation.</h3><p>Research the subject, evaluate source material, define the scope and organize the knowledge into a coherent editorial plan.</p></article>
+   <article class="capability"><span class="number">03 / Design the learning</span><h3>Build a useful progression.</h3><p>Set learning objectives, select topics, sequence explanations and demonstrations, and determine how individual resources work together as a programme.</p></article>
+   <article class="capability"><span class="number">04 / Develop the materials</span><h3>Give the programme its form.</h3><p>Write, script and plan the necessary assets: video, books, guides, diagrams, courses, presentations, reference material or a combination.</p></article>
+  </div>
+  <div class="statement"><strong>One programme, more than one use.</strong> The same researched and organized body of knowledge may support customer education, prospect engagement, dealer training and internal reference. With further development, it may also form the basis of a book, course, paid learning library or certification offering.</div>
+ </div>
 </section>
 
-<!-- WHAT THE WORK PRODUCES -->
-<section class="section work" id="applications">
-  <div class="container">
-    <div class="section-heading">
-      <div>
-        <p class="section-label">04 / Applications</p>
-        <h2>Knowledge with a job to do.</h2>
-      </div>
-
-      <p>
-        The same editorial method can serve different purposes. The form of the programme depends on what the organization needs its audience to understand or do.
-      </p>
-    </div>
-
-    <div class="work-grid">
-      <article class="work-item">
-        <span class="number">01 / Leadership</span>
-        <h3>Executive briefings</h3>
-        <p>Develop communications from principals and senior personnel: company developments, market conditions, strategy, professional issues and subjects relevant to clients, members and partners.</p>
-      </article>
-
-      <article class="work-item">
-        <span class="number">02 / Customers and clients</span>
-        <h3>Education and explanation</h3>
-        <p>Turn recurring questions, complex services and specialist subjects into clear explanations that help customers and clients understand processes, assess options and make informed decisions.</p>
-      </article>
-
-      <article class="work-item">
-        <span class="number">03 / Staff and operations</span>
-        <h3>Training and procedures</h3>
-        <p>Organize onboarding, operating procedures, safety practices, service standards and technical instruction into consistent, usable learning materials.</p>
-      </article>
-
-      <article class="work-item">
-        <span class="number">04 / Institutional knowledge</span>
-        <h3>Knowledge libraries</h3>
-        <p>Capture the experience of senior personnel and specialists in a structured collection of explanations, demonstrations, briefings and reference materials.</p>
-      </article>
-    </div>
+<section class="section case-section" id="case-study">
+ <div class="container">
+  <div class="section-heading">
+   <div><p class="section-label">06 / Programme development in practice</p><h2>A subject becomes a curriculum.</h2></div>
+   <p>The following independent case study demonstrates the research and editorial architecture behind an educational collection. It shows how a specialist subject can be narrowed, sourced, sequenced and prepared for production.</p>
   </div>
-</section>
-
-<!-- HOW THE WORK IS DEVELOPED -->
-<section class="section" id="capabilities">
-  <div class="container">
-    <div class="services-heading">
-      <div>
-        <p class="section-label">05 / Editorial and instructional practice</p>
-        <h2>Design the communication before recording.</h2>
-      </div>
-
-      <p>
-        Learning and curriculum practices are applied to the development of video collections. The work begins by deciding what an audience needs to learn, how the material should progress and what form of explanation will make it understandable.
-      </p>
+  <div class="case-study">
+   <div class="case-study-copy">
+    <p class="case-study-kicker">Independent programme-development case study</p>
+    <h3>The Art and Logic of Fly Tying</h3>
+    <p class="case-study-lead">An eight-part micro-documentary programme built around one documented pattern: the Woolly Bugger.</p>
+    <p>Fly tying is a useful subject for demonstrating the difference between recording an expert at work and developing a considered educational programme. The finished object is small, but understanding its construction involves a precise recipe, material selection, preparation, sequence and practical judgment.</p>
+    <p>Rather than attempting a broad survey of fly tying, P1Lab anchors the demonstration in a recognized instructional reference: the olive Woolly Bugger in the FFI Bronze Award Handbook. This gives the project a defined recipe, documented construction sequence and technical source against which the editorial work can be checked.</p>
+    <p>The project demonstrates how a specialized subject can be researched, organized and developed into a coherent sequence before production begins.</p>
+   </div>
+   <figure class="case-study-image"><img src="fly-tying-workbench.jpeg" alt="A fly tier working at a vise, with tools and materials arranged on the workbench"><figcaption>The working environment: tools, materials, hands and the small-scale decisions of the craft.</figcaption></figure>
+   <figure class="case-study-image"><img src="fly-tying-finished-fly.jpeg" alt="Macro photograph of a finished artificial fly showing its materials and construction"><figcaption>The object itself: a close visual study of construction, form and material.</figcaption></figure>
+   <div class="case-study-copy">
+    <p class="case-study-kicker">The instructional sequence</p>
+    <h3>Eight films. One developing understanding.</h3>
+    <p>The first films introduce the pattern, identify the documented materials and explain preparation of the hook and thread foundation. The following episodes develop the construction of the tail, body, hackle, rib and finish. The final film compares the Bronze Award recipe with a separately documented historical version.</p>
+    <p>Each film has its own central question and intended viewer outcome. Watched in sequence, the films develop a larger understanding of the pattern and its construction.</p>
+    <p>This is not a long film divided into arbitrary pieces or a collection of unrelated social-media clips. It is a defined instructional sequence developed from an established technical reference.</p>
+   </div>
+   <div class="case-study-architecture">
+    <div><p class="case-study-kicker">Programme architecture</p><h4>A documented progression</h4><p>The programme follows the olive Woolly Bugger recipe in the FFI Bronze Award Handbook. The final episode uses a separate FFI archival article to compare a documented alternate recipe. The two recipes remain distinct.</p></div>
+    <ol class="episode-sequence">
+     <li>The Woolly Bugger — the pattern and its documented uses.</li>
+     <li>Reading the Recipe — the hook and six specified components.</li>
+     <li>Establishing the Foundation — hook preparation and thread application.</li>
+     <li>Building the Tail — preparing, measuring and securing marabou.</li>
+     <li>Building the Chenille Body — wire preparation, chenille and body construction.</li>
+     <li>Preparing and Wrapping the Hackle — feather selection, preparation and placement.</li>
+     <li>Securing the Construction — copper-wire ribbing and finishing.</li>
+     <li>One Pattern, Two Recipes — comparison with a documented alternate construction.</li>
+    </ol>
+   </div>
+   <div class="case-study-assets">
+    <p class="case-study-kicker">Pre-production evidence</p><h4>Six documents. One working method.</h4>
+    <p>The documents show the development from research and programme design through writing, episode treatments, visual planning and a proposed continuing programme. They are working pre-production materials, not claims that the film series has already been produced.</p>
+    <div class="asset-grid">
+     <a class="asset-item" href="fly-tying-production-bible.pdf"><strong>01 / Production Bible</strong><span>Programme purpose, research foundation, editorial objectives, production standards and workflow.</span></a>
+     <a class="asset-item" href="fly-tying-episode-architecture.pdf"><strong>02 / Episode Architecture</strong><span>The eight-part sequence, learning progression, source basis and episode purposes.</span></a>
+     <a class="asset-item" href="fly-tying-three-scripts.pdf"><strong>03 / Three Complete Scripts</strong><span>Scripts for Episodes 01–03: introducing the pattern, identifying the recipe and preparing the hook.</span></a>
+     <a class="asset-item" href="fly-tying-episode-treatments.pdf"><strong>04 / Five Episode Treatments</strong><span>Development treatments for the construction episodes and documented recipe comparison.</span></a>
+     <a class="asset-item" href="fly-tying-visual-treatment.pdf"><strong>05 / Visual Treatment</strong><span>Camera approach, macro photography, lighting, shot planning, graphics, sound and editing requirements.</span></a>
+     <a class="asset-item" href="fly-tying-continuing-programme.pdf"><strong>06 / Continuing Programme</strong><span>Three proposed monthly editorial cycles extending the research into dry flies, nymphs and saltwater patterns.</span></a>
     </div>
-
-    <div class="service-grid">
-      <article class="service">
-        <span class="service-number">01 / Subject and audience</span>
-        <h3>Understand the problem</h3>
-        <p>Establish what must be communicated, to whom, and what makes the subject difficult to understand.</p>
-        <ul>
-          <li>Subject research and background interviews</li>
-          <li>Audience and existing-knowledge assessment</li>
-          <li>Communication problems and information priorities</li>
-          <li>Learning objectives and intended outcomes</li>
-        </ul>
-      </article>
-
-      <article class="service">
-        <span class="service-number">02 / Structure and sequence</span>
-        <h3>Build the path through the material</h3>
-        <p>Organize information so that each explanation prepares the audience for what follows.</p>
-        <ul>
-          <li>Editorial outlines and programme architecture</li>
-          <li>Instructional sequencing and scaffolding</li>
-          <li>Topic selection and episode development</li>
-          <li>Progression from basic understanding to application</li>
-        </ul>
-      </article>
-
-      <article class="service">
-        <span class="service-number">03 / Writing and visual planning</span>
-        <h3>Give each idea a form</h3>
-        <p>Translate the structure into material that can be spoken, demonstrated, photographed and edited.</p>
-        <ul>
-          <li>Scripts, narration and interview questions</li>
-          <li>Shot lists and visual treatments</li>
-          <li>Demonstrations, examples and supporting footage</li>
-          <li>Timing, pacing and format decisions</li>
-        </ul>
-      </article>
-
-      <article class="service">
-        <span class="service-number">04 / Production and delivery</span>
-        <h3>Make the planned work</h3>
-        <p>Carry the editorial plan through recording, post-production, review and organized delivery.</p>
-        <ul>
-          <li>Direction, cinematography, lighting and sound</li>
-          <li>Editing, sound and image finishing</li>
-          <li>Graphics, diagrams, titles and captions</li>
-          <li>Finished films and organized media libraries</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="note-panel">
-      <strong>The point of the method:</strong> A video collection should work as a collection. The audience should be able to follow the material, understand how the parts relate and leave with something more than a series of disconnected observations. That requires editorial judgment and instructional structure, not simply competent recording and editing.
-    </div>
-  </div>
-</section>
-
-<!-- INDEPENDENT DEMONSTRATIONS AND FEATURED CASE STUDY -->
-<section class="section demonstrations" id="demonstrations">
-  <div class="container">
-
-    <!-- THREE INDEPENDENT DEMONSTRATIONS -->
-    <div class="section-heading">
-      <div>
-        <p class="section-label">06 / Independent demonstrations</p>
-        <h2>Show the thinking.</h2>
-      </div>
-
-      <p>
-        We deliberately select subjects that are difficult to explain well. These independently developed demonstrations show how P1Lab approaches a communication problem and maps a solution—from subject research and audience needs through editorial reasoning and instructional sequence.
-      </p>
-    </div>
-
-    <p class="independent-intro">
-      Each example begins with a different kind of knowledge problem. The purpose is not to propose the same video format for every subject, but to show how the nature of the material determines the research, explanation and sequence.
-    </p>
-
-    <div class="independent-grid">
-
-      <article class="independent-card">
-        <span class="independent-number">01 / Financial knowledge</span>
-        <h3>Homeowner Taxes 101</h3>
-
-        <h4>The problem</h4>
-        <p>Property taxes involve unfamiliar terminology, assessment procedures, exemptions, deadlines and financial consequences. Homeowners often encounter the system only when something changes or a bill arrives.</p>
-
-        <h4>The editorial challenge</h4>
-        <p>Explain the basic system without turning a short educational programme into a legal or tax lecture. The material must distinguish general concepts from questions that depend on local rules or individual circumstances.</p>
-
-        <h4>Illustrative instructional map</h4>
-        <ol>
-          <li>What a property tax bill actually represents</li>
-          <li>Assessed value, taxable value and market value</li>
-          <li>What exemptions do—and do not—change</li>
-          <li>Understanding the assessment notice</li>
-          <li>Deadlines, questions and where to seek help</li>
-        </ol>
-
-        <p class="independent-demonstrates"><strong>Demonstrates:</strong> Simplifying abstract information, defining terms and sequencing practical knowledge.</p>
-      </article>
-
-      <article class="independent-card">
-        <span class="independent-number">02 / Technical knowledge</span>
-        <h3>Waterproofing 101</h3>
-
-        <h4>The problem</h4>
-        <p>Water intrusion can result from several interacting conditions. Homeowners may see a stain or damp wall without understanding where the water originates or why it is happening.</p>
-
-        <h4>The editorial challenge</h4>
-        <p>Make an invisible or concealed process understandable through observation, physical examples and clear visual explanation—without presenting a general educational film as a diagnosis of a particular building.</p>
-
-        <h4>Illustrative instructional map</h4>
-        <ol>
-          <li>How water approaches a building</li>
-          <li>Why ground slope and drainage matter</li>
-          <li>Where roofs, walls and foundations meet</li>
-          <li>What stains and moisture patterns can indicate</li>
-          <li>Recognizing when professional inspection is needed</li>
-        </ol>
-
-        <p class="independent-demonstrates"><strong>Demonstrates:</strong> Technical explanation, visual reasoning and the distinction between observation and diagnosis.</p>
-      </article>
-
-      <article class="independent-card">
-        <span class="independent-number">03 / Practical expertise</span>
-        <h3>Inspecting a Used Yacht 101</h3>
-
-        <h4>The problem</h4>
-        <p>A prospective buyer faces a complex purchase involving structure, systems, maintenance history and condition. Attractive presentation can obscure important questions.</p>
-
-        <h4>The editorial challenge</h4>
-        <p>Organize specialized knowledge into a practical sequence that helps a viewer know what to look at, what to ask and when to seek expert assessment.</p>
-
-        <h4>Illustrative instructional map</h4>
-        <ol>
-          <li>Start with the vessel's history and documentation</li>
-          <li>Understand hull, deck and visible structure</li>
-          <li>Look at engines and onboard systems</li>
-          <li>Recognize signs of deferred maintenance</li>
-          <li>Understand the role of a professional survey</li>
-        </ol>
-
-        <p class="independent-demonstrates"><strong>Demonstrates:</strong> Organizing specialist knowledge, practical instruction and decision-oriented communication.</p>
-      </article>
-
-    </div>
-
-    <div class="independent-note">
-      <strong>About these demonstrations.</strong> These are independently developed process demonstrations, not speculative client productions. They illustrate the problem, the editorial reasoning and a proposed instructional map. They are not represented as completed client assignments, commissioned work or finished films. Any eventual production involving tax, building or marine expertise would require appropriate subject-matter review.
-    </div>
-
-    <!-- FEATURED COMPLETE PRODUCTION CASE STUDY -->
-    <div class="section-heading" style="margin-top:76px;">
-      <div>
-        <p class="section-label">07 / Featured production-development case study</p>
-        <h2>From editorial thinking to production architecture.</h2>
-      </div>
-
-      <p>
-        The three independent demonstrations show how P1Lab approaches different kinds of communication problems. This more extensive case study shows what happens when that process is carried through a complete programme-development exercise: research, source evaluation, instructional architecture, scripts, visual planning and a proposed continuing series.
-      </p>
-    </div>
-
-    <div class="demonstration-grid">
-      <div class="case-study">
-
-        <div class="case-study-copy">
-          <p class="case-study-kicker">A complete independent case study</p>
-          <h3>The Art and Logic of Fly Tying</h3>
-          <p class="case-study-lead">An eight-part micro-documentary programme built around one documented pattern: the Woolly Bugger.</p>
-          <p>Fly tying is a useful subject for demonstrating the difference between recording an expert at work and developing a considered educational programme. The finished object is small, but understanding its construction involves a precise recipe, material selection, preparation, sequence and practical judgment.</p>
-          <p>Rather than attempting a broad survey of fly tying, P1Lab anchors the demonstration in a recognized instructional reference: the olive Woolly Bugger in the FFI Bronze Award Handbook. This gives the project a defined recipe, documented construction sequence and technical source against which the editorial work can be checked.</p>
-          <p>The project demonstrates how a specialized subject can be narrowed, researched, organized and developed into a coherent sequence before production begins.</p>
-        </div>
-
-        <figure class="case-study-image">
-          <img src="fly-tying-workbench.jpeg"
-               alt="Close view of a fly tier working at a vise, with tools and materials arranged on the workbench">
-          <figcaption>The working environment: tools, materials, hands and the small-scale decisions of the craft.</figcaption>
-        </figure>
-
-        <figure class="case-study-image detail">
-          <img src="fly-tying-finished-fly.jpeg"
-               alt="Detailed macro photograph of a finished artificial fly, showing its materials and construction">
-          <figcaption>The object itself: a close visual study of construction, form and material.</figcaption>
-        </figure>
-
-        <div class="case-study-copy">
-          <p class="case-study-kicker">The editorial problem</p>
-          <h3>Eight films. One developing understanding.</h3>
-          <p>The first three films introduce the pattern, identify the documented materials and explain the preparation of the hook and thread foundation. The next four follow the construction of the tail, body, hackle and rib. The final film compares the Bronze Award recipe with a separately documented historical version.</p>
-          <p>Each film has its own central question and intended viewer outcome. Watched in sequence, the films develop a larger understanding of the pattern and its construction.</p>
-          <p>This is not a long film divided into arbitrary pieces or a collection of unrelated social-media clips. It is a defined instructional sequence developed from an established technical reference.</p>
-        </div>
-
-        <div class="case-study-architecture">
-          <div>
-            <p class="case-study-kicker">Programme architecture</p>
-            <h4>A documented progression</h4>
-            <p>The programme follows the olive Woolly Bugger recipe in the FFI Bronze Award Handbook. The final episode uses a separate FFI archival article to compare a documented alternate recipe. The construction and comparison are kept distinct; the two recipes are not combined into an invented standard.</p>
-          </div>
-
-          <ol class="episode-sequence">
-            <li>The Woolly Bugger — the pattern and its documented uses.</li>
-            <li>Reading the Recipe — the hook and six specified components.</li>
-            <li>Establishing the Foundation — hook preparation and thread application.</li>
-            <li>Building the Tail — preparing, measuring and securing marabou.</li>
-            <li>Building the Chenille Body — wire preparation, chenille and body construction.</li>
-            <li>Preparing and Wrapping the Hackle — feather selection, preparation and placement.</li>
-            <li>Securing the Construction — copper-wire ribbing and finishing.</li>
-            <li>One Pattern, Two Recipes — comparison with a documented alternate construction.</li>
-          </ol>
-        </div>
-
-        <div class="case-study-assets">
-          <p class="case-study-kicker">Pre-production evidence</p>
-          <h4>Six documents. One working method.</h4>
-          <p>The six documents show how the project moves from research and programme design through writing, episode development, visual planning and continuing editorial work. They are working pre-production materials, not claims that the proposed film series has already been produced.</p>
-
-          <div class="asset-grid">
-
-            <a class="asset-item" href="fly-tying-production-bible.pdf">
-              <strong>01 / Production Bible</strong>
-              <span>The programme purpose, research foundation, editorial objectives, production standards, technical review requirements and workflow.</span>
-            </a>
-
-            <a class="asset-item" href="fly-tying-episode-architecture.pdf">
-              <strong>02 / Episode Architecture</strong>
-              <span>The eight-part Woolly Bugger sequence, its learning progression, source basis, episode purposes and technical questions.</span>
-            </a>
-
-            <a class="asset-item" href="fly-tying-three-scripts.pdf">
-              <strong>03 / Three Complete Scripts</strong>
-              <span>Complete scripts for Episodes 01–03: introducing the pattern, identifying the recipe and demonstrating hook preparation.</span>
-            </a>
-
-            <a class="asset-item" href="fly-tying-episode-treatments.pdf">
-              <strong>04 / Five Episode Treatments</strong>
-              <span>Development treatments for Episodes 04–08: tail, chenille body, hackle, rib and finishing, followed by a documented recipe comparison.</span>
-            </a>
-
-            <a class="asset-item" href="fly-tying-visual-treatment.pdf">
-              <strong>05 / Visual Treatment</strong>
-              <span>The camera approach, macro photography, lighting, shot planning, graphics, sound and editing requirements for the series.</span>
-            </a>
-
-            <a class="asset-item" href="fly-tying-continuing-programme.pdf">
-              <strong>06 / Continuing Programme</strong>
-              <span>Three proposed monthly editorial cycles extending the research into dry flies, nymphs and saltwater patterns.</span>
-            </a>
-
-          </div>
-        </div>
-
-        <div class="continuing-model">
-          <div>
-            <span class="model-number">Beyond the initial sequence</span>
-            <h4>A continuing editorial programme</h4>
-          </div>
-
-          <div>
-            <p>The Woolly Bugger series is an introduction, not an endpoint. The wider subject can support a continuing programme of <strong>four to eight new micro-documentaries each month</strong>, developed around established patterns, materials, techniques, applications and specialist knowledge.</p>
-            <p>The proposed next cycles examine dry flies, nymphs and saltwater patterns. Each begins with documented source material and a defined editorial question, rather than an arbitrary production quota.</p>
-            <p>Over time, the organization builds a structured body of educational material: a growing library that can serve different audiences, answer recurring questions and preserve knowledge that might otherwise remain with individual practitioners.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="demonstration-note">
-      <strong>About this project.</strong> This is an independently developed P1Lab demonstration project, not a commissioned client assignment or a completed film series. It demonstrates research, editorial architecture, instructional design, writing and visual planning. The technical foundation is the FFI Bronze Award Handbook and the cited FFI archival material. Final scripts and demonstrations remain subject to review by a qualified fly tier. P1Lab does not represent itself as a fly-tying practitioner or claim endorsement by Fly Fishers International.
-    </div>
-  </div>
-</section>
-
-<!-- PRODUCTION EXPERIENCE -->
-<section class="section" id="production">
-  <div class="container">
-    <div class="section-heading">
-      <div>
-        <p class="section-label">Production experience</p>
-        <h2>Editorial judgment, supported by craft.</h2>
-      </div>
-
-      <p>
-        The ability to structure a subject is central to the work. The ability to produce it well is equally necessary. P1Lab's production background includes long-form documentary, industrial and musical subjects, nonprofit work and short-form educational communication.
-      </p>
-    </div>
-
-    <div class="control-grid">
-      <article class="control-card">
-        <span class="number">01 / Long-form documentary</span>
-        <h3>National guitar documentary</h3>
-        <p>Conceived, written, filmed and edited by P1Lab, this 90-minute documentary brought together factory cinematography, interviews, historical context and live performance in a feature-length portrait of National guitars. Made twenty years ago, it was at the forefront of music documentaries of its time. First released online six years after its initial release, the film has since attracted 322,100 views without promotion. Still watched and praised today, it demonstrates the lasting value of a well-developed subject, a coherent narrative and substantive documentary storytelling.</p>
-        <a class="text-link" href="https://p1lab.net/p1lab-video-production.html">View documentary and production work</a>
-      </article>
-
-      <article class="control-card">
-        <span class="number">02 / Short-form education</span>
-        <h3>Bee Awareness films</h3>
-        <p>A commissioned series of short educational films developed for a nonprofit's Bee Awareness Month initiative. The 10–15 second films use approachable storytelling and visual communication to make an educational subject engaging at a glance.</p>
-        <p class="control-note">The campaign was not released following organizational funding and staffing changes. P1Lab owns the rights to these films.</p>
-      </article>
-
-      <article class="control-card">
-        <span class="number">03 / Cinematography and post-production</span>
-        <h3>Image, sound and editorial finish</h3>
-        <p>Selected cinematography and post-production examples demonstrate image-making, camera, sound, visual continuity and the shaping of recorded material. These capabilities support the editorial purpose of a production; they are not the product in themselves.</p>
-        <a class="text-link" href="https://p1lab.net/p1lab-video-production.html">View video production work</a>
-      </article>
-
-      <article class="control-card">
-        <span class="number">04 / Client confidentiality</span>
-        <h3>Your work remains yours.</h3>
-        <p>Client assignments are developed for the organization that commissions them. P1Lab does not use client footage, supplied materials, names, marks, recordings or finished deliverables in its own promotion without the client's prior written permission.</p>
-        <p class="control-note">Confidentiality, permitted uses, delivery, retention and agreed rights or licenses are addressed in the project agreement.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- HOW CLIENTS ENGAGE -->
-<section class="section engagement" id="engagement">
-  <div class="container">
-    <div class="engagement-heading">
-      <div>
-        <p class="section-label">Working with P1Lab</p>
-        <h2>Project or continuing programme.</h2>
-      </div>
-
-      <p>
-        Some organizations have a defined communication problem to solve. Others need a continuing programme to educate customers, document procedures, communicate new developments or make institutional knowledge available. P1Lab can develop either.
-      </p>
-    </div>
-
-    <div class="engagement-grid">
-      <article class="engagement-card">
-        <span class="engagement-number">01 / Defined assignment</span>
-        <h3>Start with a subject.</h3>
-        <p>Bring us a product, service, procedure, recurring question or area of specialist knowledge that needs explaining. You do not need a finished script, production brief or predetermined number of videos. We begin by identifying the audience, the knowledge gap and the intended result.</p>
-      </article>
-
-      <article class="engagement-card">
-        <span class="engagement-number">02 / Continuing programme</span>
-        <h3>Build a useful body of work.</h3>
-        <p>Develop a planned sequence of briefings, educational films or training materials. A continuing programme may produce four to eight new short films each month, with topics selected and developed through an ongoing editorial plan. Each production contributes to an organized collection rather than becoming another disconnected video.</p>
-      </article>
-
-      <article class="engagement-card">
-        <span class="engagement-number">03 / Institutional programme</span>
-        <h3>Work across teams and subjects.</h3>
-        <p>Develop a broader programme involving multiple speakers, departments, subjects or facilities, with a coordinated editorial plan, review process and production schedule.</p>
-      </article>
-    </div>
-
-    <p class="engagement-footnote">
-      The first discussion establishes the subject, intended audience, existing material and desired outcome. P1Lab then recommends an appropriate approach: a single film, a structured video collection or a continuing programme. Research and preparation, deliverables, recording requirements, review stages, schedule and budget are defined before production begins. This is an editorial and production service, not a social-media posting package. P1Lab does not provide account management or publish on the client's behalf.
-    </p>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="section" id="process">
-  <div class="container">
-    <div class="section-grid">
-      <div>
-        <p class="section-label">The working process</p>
-        <h2>Start with the subject. Not a video brief.</h2>
-      </div>
-
-      <div class="intro-copy" style="font-family:var(--sans);font-size:14px;line-height:1.85">
-        <p>You do not need to arrive with a script, a list of video titles or a production plan. Start with what your organization repeatedly needs to explain, what its specialists know, or what new development needs to be communicated.</p>
-        <p>The first discussion establishes who needs to understand the material, what they should know or be able to do, and what information already exists. P1Lab then identifies the editorial problem and recommends the appropriate form of communication.</p>
-        <p>Once the scope is agreed, subject research, organization and writing precede recording. Production follows an approved plan, with review and approval points before final delivery.</p>
-      </div>
-    </div>
-
-    <div class="process-grid">
-      <article class="process-step">
-        <strong>1. Bring a subject</strong>
-        <p>Identify what needs explaining, who needs to understand it, the intended result and what existing knowledge or material is available.</p>
-      </article>
-
-      <article class="process-step">
-        <strong>2. Define the programme</strong>
-        <p>Triage the material, establish priorities and learning objectives, and recommend a single film, structured collection or continuing programme. Agree scope, deliverables, schedule and budget.</p>
-      </article>
-
-      <article class="process-step">
-        <strong>3. Produce and deliver</strong>
-        <p>Research, write, plan and record the approved work. Complete editing, review and agreed revisions, then deliver organized final files.</p>
-      </article>
-    </div>
-
-    <div class="note-panel">
-      <strong>Professional and regulated subject matter:</strong> The client remains responsible for the accuracy and approval of professional, clinical, legal, financial and regulatory content before publication or internal use. P1Lab provides research, editorial development and production services; specialist claims and advice remain subject to the client's professional review.
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="container contact-inner">
+   </div>
+   <div class="continuing-model">
+    <div><span class="model-number">Beyond the initial sequence</span><h4>A continuing educational library</h4></div>
     <div>
-      <p class="section-label">P1Lab / Enquiries</p>
-      <h2>Start with a subject to explain.</h2>
-      <p>What does your organization repeatedly need to explain? Who needs to understand it? What should they know or be able to do afterward? Tell us what you already have—documents, presentations, recordings or specialist knowledge. You do not need a finished brief. P1Lab will help identify the communication problem and the appropriate next step.</p>
+     <p>The Woolly Bugger sequence is an introduction, not an endpoint. The wider subject can support further collections around established patterns, materials, techniques, applications and specialist knowledge.</p>
+     <p>Each new cycle begins with documented source material and a defined editorial question, rather than an arbitrary production quota. Over time, the organization builds a structured body of educational material that can serve different audiences and preserve knowledge that might otherwise remain with individual practitioners.</p>
     </div>
-
-    <a class="contact-link"
-       href="mailto:publisher@p1lab.net?subject=A%20subject%20to%20explain&body=What%20does%20your%20organization%20need%20to%20explain%3F%0A%0AWho%20needs%20to%20understand%20it%3F%0A%0AWhat%20should%20they%20know%20or%20be%20able%20to%20do%3F%0A%0AWhat%20existing%20documents%2C%20presentations%2C%20recordings%20or%20specialist%20knowledge%20are%20available%3F">
-      Start the conversation
-    </a>
+   </div>
   </div>
+  <p class="footnote"><strong>About this project.</strong> This is an independently developed P1Lab demonstration project, not a commissioned client assignment or a completed film series. It demonstrates research, editorial architecture, instructional design, writing and visual planning. The technical foundation is the FFI Bronze Award Handbook and cited FFI archival material. Final scripts and demonstrations remain subject to review by a qualified fly tier. P1Lab does not represent itself as a fly-tying practitioner or claim endorsement by Fly Fishers International.</p>
+ </div>
 </section>
 
+<section class="section" id="engagement">
+ <div class="container">
+  <div class="engagement-heading">
+   <div><p class="section-label">07 / Working with P1Lab</p><h2>Begin with a market need.</h2></div>
+   <p>You may have a specific problem to solve, a body of expertise to develop, or an idea for an educational offering. The first step is to understand the audience and the opportunity before deciding what to make.</p>
+  </div>
+  <div class="engagement-grid">
+   <article class="engagement-card"><span class="engagement-number">01 / Defined project</span><h3>Address a specific gap.</h3><p>Develop an educational resource around a product, service, application, recurring customer question or dealer-training need.</p></article>
+   <article class="engagement-card"><span class="engagement-number">02 / Continuing programme</span><h3>Build a library over time.</h3><p>Establish an editorial plan and develop a continuing sequence of educational resources, with topics and formats selected for the audience and purpose.</p></article>
+   <article class="engagement-card"><span class="engagement-number">03 / New educational product</span><h3>Develop knowledge as an offering.</h3><p>Explore whether a company's expertise can support a book, course, training series, paid library or certification programme.</p></article>
+  </div>
+  <p class="footnote">P1Lab can undertake research, editorial development, learning design, writing and production, or work with a client's existing specialists and production resources. Scope, deliverables, subject-matter review, schedule and budget are established before work begins.</p>
+ </div>
+</section>
+
+<section class="section work" id="capabilities">
+ <div class="container">
+  <div class="section-heading">
+   <div><p class="section-label">08 / The P1Lab approach</p><h2>Research, editorial judgment and production.</h2></div>
+   <p>P1Lab brings together independent publishing, research-led editorial development, learning design and media production. These are complementary capabilities, not interchangeable services.</p>
+  </div>
+  <div class="capability-grid">
+   <article class="capability"><span class="number">01 / Research and publishing</span><h3>Develop substantial subject knowledge.</h3><p>P1Lab's independent publishing programme demonstrates sustained work in research, organization, writing, editing and the production of specialist books. Those projects are developed under P1Lab's own editorial direction; they are not corporate marketing assignments.</p></article>
+   <article class="capability"><span class="number">02 / Educational development</span><h3>Make knowledge teachable.</h3><p>Translate specialist material into clear learning objectives, editorial structures, sequences, scripts, guides and educational resources suited to the audience.</p></article>
+   <article class="capability"><span class="number">03 / Media production</span><h3>Produce the work when production is needed.</h3><p>Develop video and other media assets in support of the educational plan, with direction, cinematography, sound, editing and finishing appropriate to the subject.</p><a class="text-link" href="https://p1lab.net/p1lab-video-production.html">View video production work</a></article>
+   <article class="capability"><span class="number">04 / Client collaboration</span><h3>Keep specialist knowledge authoritative.</h3><p>Work with the client's subject-matter experts and appropriate reviewers. The organization remains responsible for approving technical, professional, clinical, legal, financial and regulatory claims.</p></article>
+  </div>
+  <p class="section-note">P1Lab's independent research and publishing programme remains distinct from its client services. The common ground is a disciplined approach to knowledge; the purpose, ownership and audience of each project are different.</p>
+ </div>
+</section>
+
+<section class="section" id="process">
+ <div class="container">
+  <div class="section-grid">
+   <div><p class="section-label">The working process</p><h2>Start with what the market needs to understand.</h2></div>
+   <div class="intro-copy" style="font-family:var(--sans);font-size:14px;line-height:1.85">
+    <p>You do not need to arrive with a finished brief, curriculum or production plan. Start with the product, service, process or body of expertise—and the people you need to reach.</p>
+    <p>The first discussion identifies the audience, the knowledge gap, the business purpose and the material already available. P1Lab then recommends an appropriate development path.</p>
+    <p>Research and structure precede production. Any proposed educational product or continuing programme is scoped before the work begins.</p>
+   </div>
+  </div>
+  <div class="process-grid">
+   <article class="process-step"><strong>1. Identify the opportunity</strong><p>Define the audience, the problem to address and what people should understand or be able to do.</p></article>
+   <article class="process-step"><strong>2. Develop the programme</strong><p>Research the subject, organize the knowledge, set the sequence and agree the formats, deliverables and scope.</p></article>
+   <article class="process-step"><strong>3. Create and deliver</strong><p>Develop the approved educational resources, coordinate subject review and deliver the agreed materials.</p></article>
+  </div>
+  <div class="statement"><strong>Professional and regulated subject matter:</strong> The client remains responsible for the accuracy and approval of professional, clinical, legal, financial and regulatory content before publication or use. P1Lab provides research, editorial development, learning design and production; specialist advice and claims remain subject to the client's professional review.</div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="container contact-inner">
+  <div>
+   <p class="section-label">P1Lab / Enquiries</p>
+   <h2>What does your market need to understand?</h2>
+   <p>Tell us about your products, services, specialist knowledge or audience. What do customers repeatedly ask? What do dealers need to explain? What expertise could become a useful educational resource? You do not need a finished brief. We can begin with the opportunity.</p>
+  </div>
+  <a class="contact-link" href="mailto:publisher@p1lab.net?subject=Educational%20Market%20Development&body=What%20does%20your%20company%20need%20its%20market%20to%20understand%3F%0A%0AWho%20is%20the%20intended%20audience%3F%0A%0AWhat%20questions%20or%20knowledge%20gaps%20keep%20coming%20up%3F%0A%0AWhat%20existing%20documents%2C%20presentations%2C%20recordings%20or%20specialist%20knowledge%20are%20available%3F">Start the conversation</a>
+ </div>
+</section>
 </main>
 
 <footer class="footer">
-  <div class="container footer-inner">
-    <span>© 2026 P1Lab. All rights reserved.</span>
-    <span>Editorial Development · Institutional Communications · Film</span>
-    <a href="https://p1lab.net/">P1Lab.net</a>
-  </div>
+ <div class="container footer-inner">
+  <span>© 2026 P1Lab. All rights reserved.</span>
+  <span>Educational Market Development · Research · Editorial Development</span>
+  <a href="https://p1lab.net/">P1Lab.net</a>
+ </div>
 </footer>
-
 </body>
 </html>
-
