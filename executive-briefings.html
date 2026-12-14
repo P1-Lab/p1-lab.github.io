@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -241,12 +241,58 @@ h3 { color: var(--ink); }
   color: #55564f; font-size: 12px; line-height: 1.85;
 }
 
+/* Independent demonstrations */
+.independent-intro {
+  max-width: 900px; margin: -8px 0 34px;
+  color: #51524b; font-size: 14px; line-height: 1.9;
+}
+.independent-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+.independent-card {
+  display: flex; flex-direction: column;
+  min-width: 0; padding: 25px 25px 23px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.independent-number {
+  color: #62635b; font-size: 9px;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.independent-card h3 {
+  margin: 14px 0 17px; font-family: var(--serif);
+  font-size: 32px; font-weight: 400; line-height: 1.05;
+}
+.independent-card h4 {
+  margin: 17px 0 6px; font-family: var(--sans);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.independent-card p {
+  margin: 0; color: #51524b; font-size: 12px; line-height: 1.8;
+}
+.independent-card ol {
+  margin: 7px 0 0; padding-left: 18px;
+  color: #51524b; font-size: 12px; line-height: 1.8;
+}
+.independent-card li { padding-left: 3px; margin-bottom: 4px; }
+.independent-demonstrates {
+  margin-top: auto !important; padding-top: 18px;
+  color: #55564f !important; font-size: 11px !important;
+}
+.independent-demonstrates strong { color: var(--ink); }
+.independent-note {
+  margin-top: 24px; padding: 17px 0 0;
+  border-top: 1px solid var(--rule);
+  color: #55564f; font-size: 11px; line-height: 1.85;
+}
+
 /* Featured demonstration case study */
 .demonstration-grid { display: block; border: 0; }
-.case-study {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 34px 46px; align-items: start;
-}
+.case-study { display: grid; grid-template-columns: 1fr 1fr;
+  gap: 34px 46px; align-items: start; }
 .case-study-copy { min-width: 0; }
 .case-study-kicker {
   margin: 0 0 12px; color: #62635b;
@@ -444,7 +490,8 @@ a.asset-item { display: block; }
     grid-template-columns: 1fr; gap: 24px;
   }
   .section { padding: 56px 0; }
-  .audience-grid, .market-grid, .engagement-grid {
+  .audience-grid, .market-grid, .engagement-grid,
+  .independent-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .triage-grid { grid-template-columns: 1fr; }
@@ -463,11 +510,13 @@ a.asset-item { display: block; }
   .hero h1 span { max-width: 330px; font-size: 9px; }
   .hero::after { right: 14px; bottom: 19px; font-size: 49px; }
   .work-grid, .service-grid, .audience-grid, .market-grid,
-  .engagement-grid, .process-grid, .control-grid, .asset-grid {
+  .engagement-grid, .process-grid, .control-grid, .asset-grid,
+  .independent-grid {
     grid-template-columns: 1fr;
   }
   .work-item, .service, .market, .engagement-card,
   .control-card, .audience-card { min-height: 0; padding: 21px; }
+  .independent-card { padding: 22px 21px; }
   .case-study { grid-template-columns: 1fr; }
   .case-study-architecture, .continuing-model { grid-template-columns: 1fr; }
   .episode-sequence { grid-template-columns: 1fr; }
@@ -496,7 +545,7 @@ a.asset-item { display: block; }
       <a href="#service">The service</a>
       <a href="#audiences">Who it's for</a>
       <a href="#method">The method</a>
-      <a href="#demonstrations">Demonstration</a>
+      <a href="#demonstrations">Demonstrations</a>
       <a href="#production">Production</a>
       <a href="#engagement">Engagement</a>
       <a href="#contact">Start here</a>
@@ -761,17 +810,109 @@ a.asset-item { display: block; }
   </div>
 </section>
 
-<!-- DEMONSTRATION PROJECT -->
+<!-- INDEPENDENT DEMONSTRATIONS AND FEATURED CASE STUDY -->
 <section class="section demonstrations" id="demonstrations">
   <div class="container">
+
+    <!-- THREE INDEPENDENT DEMONSTRATIONS -->
     <div class="section-heading">
       <div>
-        <p class="section-label">Independent demonstration project</p>
+        <p class="section-label">06 / Independent demonstrations</p>
         <h2>Show the thinking.</h2>
       </div>
 
       <p>
-        This project uses one documented fly pattern—the olive Woolly Bugger specified in the Fly Fishers International Bronze Award Handbook—to demonstrate how P1Lab researches a specialized subject, establishes technical boundaries and develops a sequence of films with defined instructional purposes. A separate FFI archival article provides a documented alternate recipe for the concluding comparison.
+        We deliberately select subjects that are difficult to explain well. These independently developed demonstrations show how P1Lab approaches a communication problem and maps a solution—from subject research and audience needs through editorial reasoning and instructional sequence.
+      </p>
+    </div>
+
+    <p class="independent-intro">
+      Each example begins with a different kind of knowledge problem. The purpose is not to propose the same video format for every subject, but to show how the nature of the material determines the research, explanation and sequence.
+    </p>
+
+    <div class="independent-grid">
+
+      <article class="independent-card">
+        <span class="independent-number">01 / Financial knowledge</span>
+        <h3>Homeowner Taxes 101</h3>
+
+        <h4>The problem</h4>
+        <p>Property taxes involve unfamiliar terminology, assessment procedures, exemptions, deadlines and financial consequences. Homeowners often encounter the system only when something changes or a bill arrives.</p>
+
+        <h4>The editorial challenge</h4>
+        <p>Explain the basic system without turning a short educational programme into a legal or tax lecture. The material must distinguish general concepts from questions that depend on local rules or individual circumstances.</p>
+
+        <h4>Illustrative instructional map</h4>
+        <ol>
+          <li>What a property tax bill actually represents</li>
+          <li>Assessed value, taxable value and market value</li>
+          <li>What exemptions do—and do not—change</li>
+          <li>Understanding the assessment notice</li>
+          <li>Deadlines, questions and where to seek help</li>
+        </ol>
+
+        <p class="independent-demonstrates"><strong>Demonstrates:</strong> Simplifying abstract information, defining terms and sequencing practical knowledge.</p>
+      </article>
+
+      <article class="independent-card">
+        <span class="independent-number">02 / Technical knowledge</span>
+        <h3>Waterproofing 101</h3>
+
+        <h4>The problem</h4>
+        <p>Water intrusion can result from several interacting conditions. Homeowners may see a stain or damp wall without understanding where the water originates or why it is happening.</p>
+
+        <h4>The editorial challenge</h4>
+        <p>Make an invisible or concealed process understandable through observation, physical examples and clear visual explanation—without presenting a general educational film as a diagnosis of a particular building.</p>
+
+        <h4>Illustrative instructional map</h4>
+        <ol>
+          <li>How water approaches a building</li>
+          <li>Why ground slope and drainage matter</li>
+          <li>Where roofs, walls and foundations meet</li>
+          <li>What stains and moisture patterns can indicate</li>
+          <li>Recognizing when professional inspection is needed</li>
+        </ol>
+
+        <p class="independent-demonstrates"><strong>Demonstrates:</strong> Technical explanation, visual reasoning and the distinction between observation and diagnosis.</p>
+      </article>
+
+      <article class="independent-card">
+        <span class="independent-number">03 / Practical expertise</span>
+        <h3>Inspecting a Used Yacht 101</h3>
+
+        <h4>The problem</h4>
+        <p>A prospective buyer faces a complex purchase involving structure, systems, maintenance history and condition. Attractive presentation can obscure important questions.</p>
+
+        <h4>The editorial challenge</h4>
+        <p>Organize specialized knowledge into a practical sequence that helps a viewer know what to look at, what to ask and when to seek expert assessment.</p>
+
+        <h4>Illustrative instructional map</h4>
+        <ol>
+          <li>Start with the vessel's history and documentation</li>
+          <li>Understand hull, deck and visible structure</li>
+          <li>Look at engines and onboard systems</li>
+          <li>Recognize signs of deferred maintenance</li>
+          <li>Understand the role of a professional survey</li>
+        </ol>
+
+        <p class="independent-demonstrates"><strong>Demonstrates:</strong> Organizing specialist knowledge, practical instruction and decision-oriented communication.</p>
+      </article>
+
+    </div>
+
+    <div class="independent-note">
+      <strong>About these demonstrations.</strong> These are independently developed process demonstrations, not speculative client productions. They illustrate the problem, the editorial reasoning and a proposed instructional map. They are not represented as completed client assignments, commissioned work or finished films. Any eventual production involving tax, building or marine expertise would require appropriate subject-matter review.
+    </div>
+
+    <!-- FEATURED COMPLETE PRODUCTION CASE STUDY -->
+    <div class="section-heading" style="margin-top:76px;">
+      <div>
+        <p class="section-label">07 / Featured production-development case study</p>
+        <h2>From editorial thinking to production architecture.</h2>
+      </div>
+
+      <p>
+        The three independent demonstrations show how P1Lab approaches different kinds of communication problems. This more extensive case study shows what happens when that process is carried through a complete programme-development exercise: research, source evaluation, instructional architecture, scripts, visual planning and a proposed continuing series.
       </p>
     </div>
 
@@ -779,7 +920,7 @@ a.asset-item { display: block; }
       <div class="case-study">
 
         <div class="case-study-copy">
-          <p class="case-study-kicker">01 / Independent editorial case study</p>
+          <p class="case-study-kicker">A complete independent case study</p>
           <h3>The Art and Logic of Fly Tying</h3>
           <p class="case-study-lead">An eight-part micro-documentary programme built around one documented pattern: the Woolly Bugger.</p>
           <p>Fly tying is a useful subject for demonstrating the difference between recording an expert at work and developing a considered educational programme. The finished object is small, but understanding its construction involves a precise recipe, material selection, preparation, sequence and practical judgment.</p>
@@ -1041,3 +1182,4 @@ a.asset-item { display: block; }
 
 </body>
 </html>
+```
