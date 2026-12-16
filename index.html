@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -344,7 +343,7 @@
       transform: translateX(4px);
     }
 
-    /* EDUCATIONAL MARKET DEVELOPMENT */
+    /* EXECUTIVE BRIEFINGS */
 
     .publishing-services {
       position: relative;
@@ -549,6 +548,7 @@
       display: grid;
       grid-template-columns: 1fr .9fr;
       gap: 9%;
+
       align-items: end;
       margin-bottom: 38px;
     }
@@ -649,45 +649,6 @@
       line-height: 1.85;
     }
 
-    /* CUSTOMIZED DIGITAL EDITIONS */
-
-    .custom-editions {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 9%;
-      align-items: center;
-      margin-top: 40px;
-      padding-top: 30px;
-      border-top: 1px solid var(--rule);
-    }
-
-    .custom-editions h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(32px, 3.8vw, 44px);
-      font-weight: 400;
-      letter-spacing: -.035em;
-      line-height: 1.05;
-    }
-
-    .custom-editions .section-label {
-      margin-bottom: 12px;
-    }
-
-    .custom-editions-copy p {
-      max-width: 650px;
-      margin: 0 0 13px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.85;
-    }
-
-    .custom-editions-copy .text-link {
-      display: flex;
-      width: fit-content;
-      margin-top: 18px;
-    }
-
     /* EDITORIAL PROGRAMME */
 
     .editorial-programme {
@@ -758,6 +719,47 @@
       color: #4e5049;
       font-size: 13px;
       line-height: 1.85;
+    }
+
+    /* PALM BEACH COUNTY AGRICULTURE */
+
+    .agriculture-feature {
+      padding: 72px 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .agriculture-feature-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 9%;
+      align-items: center;
+    }
+
+    .agriculture-feature h2 {
+      max-width: 520px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(43px, 5vw, 62px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.02;
+    }
+
+    .agriculture-feature-copy > p {
+      margin: 0 0 17px;
+      color: #505149;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .agriculture-feature-copy .publication-frequency {
+      margin-bottom: 13px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
     }
 
     /* COMMISSIONED FIELD RECORDS */
@@ -967,6 +969,7 @@
       .publishing-heading,
       .section-heading,
       .field-grid,
+      .agriculture-feature-grid,
       .field-records-grid,
       .the-record-grid {
         grid-template-columns: 1fr;
@@ -976,11 +979,6 @@
       .field-guide-feature-copy {
         padding: 25px 0 0;
         border-top: 1px solid var(--rule);
-      }
-
-      .custom-editions {
-        grid-template-columns: 1fr;
-        gap: 17px;
       }
 
       .publishing-paths {
@@ -1043,11 +1041,6 @@
       .field-records,
       .the-record {
         padding: 58px 0;
-      }
-
-      .custom-editions {
-        margin-top: 30px;
-        padding-top: 25px;
       }
 
       .publishing-services {
@@ -1159,10 +1152,9 @@
       </a>
 
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#field-guide">The Field Guide</a>
         <a href="p1lab-educational-market-development.html">Educational Market Development</a>
-        <a href="#forthcoming">Forthcoming</a>
-        <a href="#editorial-programme">Editorial Programme</a>
+        <a href="#forthcoming">Publications</a>
+        <a href="#agriculture">Agriculture</a>
         <a href="#field-records">Field Records</a>
         <a href="#the-record">The Record</a>
         <a href="#contact">Contact</a>
@@ -1185,7 +1177,7 @@
         <h1>P1Lab</h1>
 
         <p class="hero-lead">
-          Independent research. Original publications. <br>Educational market development.
+          Independent research. Original publications. Educational market development.
         </p>
 
         <p class="hero-note">
@@ -1438,43 +1430,6 @@
 
         </div>
 
-        <!-- SELECTIVE PUBLISHING COLLABORATIONS -->
-
-        <div class="custom-editions">
-
-          <div>
-            <p class="section-label">
-              Publishing collaborations
-            </p>
-
-            <h3>Customized<br>Digital Editions</h3>
-          </div>
-
-          <div class="custom-editions-copy">
-
-            <p>
-              On occasion, P1Lab develops a dedicated digital edition of an
-              existing publication in collaboration with an organization whose
-              work is closely connected to its subject.
-            </p>
-
-            <p>
-              These editions retain the character and editorial substance of
-              the original publication while incorporating a researched,
-              illustrated section examining the organization's contribution
-              to the field. The resulting work is distributed through the
-              commissioning partner's own channels.
-            </p>
-
-            <a class="text-link"
-               href="mailto:publisher@p1lab.net?subject=Publishing%20Collaboration">
-              Discuss a publishing collaboration
-            </a>
-
-          </div>
-
-        </div>
-
       </div>
     </section>
 
@@ -1613,6 +1568,31 @@
             Explore FIELD
           </a>
 
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PALM BEACH COUNTY AGRICULTURE -->
+
+    <section class="agriculture-feature" id="agriculture" aria-labelledby="agriculture-title">
+      <div class="container agriculture-feature-grid">
+
+        <div>
+          <p class="section-label">A P1Lab editorial publication</p>
+          <h2 id="agriculture-title">Palm Beach County Agriculture</h2>
+        </div>
+
+        <div class="agriculture-feature-copy">
+          <p class="publication-frequency">A bi-monthly regional publication</p>
+          <p>
+            An independent publication devoted to the people, places, practices
+            and changing landscape of agriculture in Palm Beach County.
+          </p>
+          <a class="text-link" href="https://p1lab.net/palm-beach-county-agriculture-preview.html">
+            Explore the magazine
+          </a>
         </div>
 
       </div>
