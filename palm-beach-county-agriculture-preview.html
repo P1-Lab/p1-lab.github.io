@@ -1,0 +1,1887 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Palm Beach County Agriculture — P1Lab</title>
+
+    <meta name="description"
+        content="Palm Beach County Agriculture is an independent regional publication covering the people, businesses, landscapes, research and food systems that shape agriculture in Palm Beach County. Published by P1Lab.">
+
+    <meta name="theme-color" content="#172a29">
+
+    <style>
+
+        /* =========================================================
+           01. DESIGN VARIABLES
+        ========================================================= */
+
+        :root {
+            --paper: #f4f1e9;
+            --ink: #252622;
+            --muted: #686960;
+            --rule: #cbc7bc;
+            --panel: #e9e5dc;
+            --deep: #172a29;
+            --cream: #f4efe4;
+
+            --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            --sans: Inter, Arial, Helvetica, sans-serif;
+        }
+
+
+        /* =========================================================
+           02. GLOBAL STYLES
+        ========================================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 64px));
+            margin-inline: auto;
+        }
+
+
+        /* =========================================================
+           03. HEADER AND NAVIGATION
+        ========================================================= */
+
+        .site-header {
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .header-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .brand {
+            font-family: var(--serif);
+            font-size: 32px;
+            line-height: 1;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 7px;
+            color: var(--muted);
+            font-family: var(--sans);
+            font-size: 8px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav a:hover,
+        .text-link:hover {
+            opacity: .65;
+        }
+
+
+        /* =========================================================
+           04. HERO SECTION
+        ========================================================= */
+
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 570px;
+            overflow: hidden;
+            background: var(--deep);
+            color: var(--cream);
+        }
+
+        .hero:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(15,31,30,.78) 0%,
+                    rgba(15,31,30,.45) 55%,
+                    rgba(15,31,30,.20) 100%
+                ),
+                url("grown-florida-hero.jpg")
+                center center / cover no-repeat;
+        }
+
+        .hero:after {
+            content: "PBC / FIELD";
+            position: absolute;
+            right: max(32px, calc((100vw - 1160px) / 2));
+            bottom: 35px;
+            color: rgba(238,233,219,.17);
+            font-family: var(--serif);
+            font-size: clamp(50px, 9vw, 118px);
+            letter-spacing: -.06em;
+            line-height: .9;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            padding: 82px 0 94px;
+        }
+
+        .eyebrow,
+        .section-label {
+            margin: 0 0 18px;
+            font-size: 10px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .hero .eyebrow {
+            color: #d0c8b7;
+        }
+
+        .hero h1 {
+            margin: 0 0 26px;
+            font-family: var(--serif);
+            font-size: clamp(44px, 5.2vw, 70px);
+            font-weight: 400;
+            letter-spacing: -.035em;
+            line-height: .98;
+        }
+
+        .hero h1 span {
+            display: block;
+            max-width: 850px;
+            margin-top: 23px;
+            font-family: var(--sans);
+            font-size: clamp(10px, 1.15vw, 13px);
+            font-weight: 400;
+            letter-spacing: .15em;
+            line-height: 1.8;
+            text-transform: uppercase;
+        }
+
+        .hero-lead {
+            max-width: 850px;
+            margin: 0 0 14px;
+            font-family: var(--serif);
+            font-size: clamp(27px, 2.8vw, 36px);
+            line-height: 1.3;
+        }
+
+        .hero-note {
+            max-width: 790px;
+            margin: 0;
+            color: #cbd0c6;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .hero-meta {
+            margin-top: 26px;
+            color: #c6c8bc;
+            font-size: 9px;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+
+        /* =========================================================
+           05. GENERAL SECTION STYLES
+        ========================================================= */
+
+        section {
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .section {
+            padding: 76px 0;
+        }
+
+        .section-label {
+            color: var(--muted);
+        }
+
+        h2 {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: clamp(38px, 4.4vw, 58px);
+            font-weight: 400;
+            letter-spacing: -.035em;
+            line-height: 1.04;
+        }
+
+        h3 {
+            color: var(--ink);
+        }
+
+        .intro-grid,
+        .section-grid,
+        .section-heading {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .intro-copy {
+            max-width: 780px;
+            font-family: var(--serif);
+            font-size: 21px;
+            line-height: 1.55;
+        }
+
+        .intro-copy p {
+            margin: 0 0 17px;
+        }
+
+        .intro-copy .plain-copy {
+            font-family: var(--sans);
+            font-size: 13px;
+            line-height: 1.85;
+            color: #55564f;
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 9px;
+            padding: 13px 16px;
+            border: 1px solid #89897f;
+            font-family: var(--sans);
+            font-size: 10px;
+            letter-spacing: .13em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .text-link:after {
+            content: "→";
+            font-size: 16px;
+        }
+
+
+        /* =========================================================
+           06. EDITORIAL SCOPE AND CONTENT GRIDS
+        ========================================================= */
+
+        .work {
+            background: var(--panel);
+        }
+
+        .section-heading {
+            align-items: end;
+            margin-bottom: 36px;
+        }
+
+        .section-heading > p {
+            max-width: 720px;
+            margin: 0 0 4px;
+            color: #55564f;
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 46px;
+        }
+
+        .principle-grid,
+        .partner-grid,
+        .sponsor-grid,
+        .distribution-grid {
+            display: grid;
+            border-top: 1px solid var(--rule);
+            border-left: 1px solid var(--rule);
+        }
+
+        .principle-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .partner-grid,
+        .sponsor-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .distribution-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .tile {
+            padding: 24px;
+            border-right: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            min-height: 185px;
+        }
+
+        .tile .number {
+            color: #62635b;
+            font-size: 9px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .tile h3 {
+            margin: 14px 0 10px;
+            font-family: var(--serif);
+            font-size: 27px;
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .tile p {
+            margin: 0;
+            color: #51524b;
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+        .tile ul {
+            margin: 12px 0 0;
+            padding-left: 17px;
+            color: #51524b;
+            font-size: 12px;
+            line-height: 1.85;
+        }
+
+        .section-note,
+        .footnote {
+            max-width: 920px;
+            margin: 23px 0 0;
+            padding-top: 17px;
+            border-top: 1px solid var(--rule);
+            color: #55564f;
+            font-size: 12px;
+            line-height: 1.85;
+        }
+
+        .section-note strong,
+        .footnote strong {
+            color: var(--ink);
+        }
+
+
+        /* =========================================================
+           07. STATEMENTS, SEQUENCES AND CALLOUTS
+        ========================================================= */
+
+        .statement {
+            margin-top: 28px;
+            padding: 19px 22px;
+            border-left: 2px solid #929388;
+            background: var(--panel);
+            color: #55564f;
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+        .work .statement {
+            background: rgba(255,255,255,.25);
+        }
+
+        .sequence {
+            counter-reset: step;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .sequence li {
+            counter-increment: step;
+            position: relative;
+            padding: 16px 10px 16px 48px;
+            border-bottom: 1px solid var(--rule);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .sequence li:before {
+            content: counter(step, decimal-leading-zero);
+            position: absolute;
+            left: 0;
+            top: 17px;
+            color: #77786e;
+            font-size: 10px;
+            letter-spacing: .1em;
+        }
+
+        .sequence strong {
+            display: block;
+            margin-bottom: 3px;
+            font-family: var(--serif);
+            font-size: 23px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .callout {
+            padding: 25px 28px;
+            background: var(--deep);
+            color: var(--cream);
+        }
+
+        .callout h3 {
+            margin: 0 0 12px;
+            color: var(--cream);
+            font-family: var(--serif);
+            font-size: 31px;
+            font-weight: 400;
+        }
+
+        .callout p {
+            margin: 0;
+            color: #d0d1c8;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+
+        /* =========================================================
+           08. EDITORIAL PREVIEW
+        ========================================================= */
+
+        .preview {
+            background: #eae6dd;
+        }
+
+        .preview-intro {
+            max-width: 760px;
+            margin: 0 0 34px;
+            color: #55564f;
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .preview-showcase {
+            display: grid;
+            grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr);
+            gap: 46px;
+            align-items: start;
+        }
+
+        /* Cover image */
+
+        .cover-placeholder {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: #dedacf;
+            overflow: hidden;
+        }
+
+        .cover-placeholder img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Editorial spreads */
+
+        .preview-spreads {
+            display: grid;
+            gap: 28px;
+        }
+
+        .spread-placeholder {
+            display: block;
+            width: 100%;
+            aspect-ratio: 17 / 11;
+            background: #dedacf;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .spread-placeholder img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity .2s ease;
+        }
+
+        .spread-placeholder:hover img {
+            opacity: .88;
+        }
+
+        .spread-caption {
+            margin-top: 8px;
+            color: #686960;
+            font-size: 9px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .spread-caption a {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .spread-caption a:hover {
+            opacity: .65;
+        }
+
+        /* Editorial article and column samples */
+
+        .editorial-samples {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 0;
+            margin-top: 54px;
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .sample-article {
+            padding: 28px 34px 30px 0;
+        }
+
+        .sample-article + .sample-article {
+            padding: 28px 0 30px 34px;
+            border-left: 1px solid var(--rule);
+        }
+
+        .sample-kicker {
+            font-size: 9px;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+            color: #686960;
+            margin: 0 0 12px;
+        }
+
+        .sample-article h3 {
+            font: 400 clamp(27px, 3vw, 39px) / 1.06 var(--serif);
+            letter-spacing: -.025em;
+            margin: 0 0 13px;
+        }
+
+        .sample-article p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #505149;
+            margin: 0 0 14px;
+        }
+
+        .sample-status {
+            display: inline-block;
+            margin-top: 7px;
+            padding-top: 10px;
+            border-top: 1px solid var(--rule);
+            font-size: 8px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: #77776d;
+        }
+
+
+        /* =========================================================
+           09. CONTACT SECTION AND FOOTER
+        ========================================================= */
+
+        .contact {
+            padding: 66px 0;
+            background: var(--deep);
+            color: var(--cream);
+            border-bottom: 0;
+        }
+
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 45px;
+            align-items: end;
+        }
+
+        .contact .section-label {
+            color: #c8c1b2;
+        }
+
+        .contact h2 {
+            max-width: 700px;
+            margin-bottom: 17px;
+        }
+
+        .contact p {
+            max-width: 700px;
+            margin: 0;
+            color: #d0d1c8;
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 18px;
+            border: 1px solid #a9aa9e;
+            color: var(--cream);
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-decoration: none;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .contact-link:after {
+            content: "→";
+            font-size: 16px;
+        }
+
+        .contact-link:hover {
+            background: rgba(255,255,255,.07);
+        }
+
+        .footer {
+            padding: 20px 0 24px;
+            background: var(--deep);
+            color: #aeb7ad;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 17px;
+            border-top: 1px solid rgba(230,230,220,.2);
+            font-size: 9px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .footer a {
+            text-decoration: none;
+        }
+
+
+        /* =========================================================
+           10. RESPONSIVE LAYOUT: TABLET
+        ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .container {
+                width: min(100% - 40px, 700px);
+            }
+
+            .header-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 17px 0;
+                gap: 17px;
+            }
+
+            .nav {
+                gap: 14px;
+            }
+
+            .hero {
+                min-height: 540px;
+            }
+
+            .hero-inner {
+                padding: 62px 0 76px;
+            }
+
+            .intro-grid,
+            .section-grid,
+            .section-heading,
+            .contact-inner {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .section {
+                padding: 56px 0;
+            }
+
+            .principle-grid,
+            .distribution-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .preview-showcase,
+            .editorial-samples {
+                grid-template-columns: 1fr;
+            }
+
+            .cover-placeholder {
+                max-width: 380px;
+            }
+
+            .sample-article {
+                padding: 25px 0;
+            }
+
+            .sample-article + .sample-article {
+                padding: 25px 0;
+                border-left: 0;
+                border-top: 1px solid var(--rule);
+            }
+
+        }
+
+
+        /* =========================================================
+           11. RESPONSIVE LAYOUT: MOBILE
+        ========================================================= */
+
+        @media (max-width: 540px) {
+
+            .container {
+                width: calc(100% - 32px);
+            }
+
+            .brand {
+                font-size: 29px;
+            }
+
+            .nav {
+                gap: 10px 14px;
+            }
+
+            .nav a {
+                font-size: 9px;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero h1 span {
+                max-width: 330px;
+                font-size: 9px;
+            }
+
+            .hero:after {
+                right: 14px;
+                bottom: 19px;
+                font-size: 49px;
+            }
+
+            .principle-grid,
+            .partner-grid,
+            .sponsor-grid,
+            .distribution-grid,
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .tile {
+                min-height: 0;
+                padding: 21px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .spread-placeholder {
+                aspect-ratio: 17 / 11;
+            }
+
+        }
+
+
+        /* =========================================================
+           12. ACCESSIBILITY: REDUCED MOTION
+        ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .spread-placeholder img {
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================================================
+         HEADER AND NAVIGATION
+    ========================================================= -->
+
+    <header class="site-header">
+
+        <div class="container header-inner">
+
+            <a class="brand" href="https://p1lab.net/">
+                P1Lab
+                <small>Independent Research &amp; Publishing</small>
+            </a>
+
+            <nav class="nav" aria-label="Main navigation">
+
+                <a href="#publication">The publication</a>
+                <a href="#preview">Inside the publication</a>
+                <a href="#distribution">Distribution</a>
+                <a href="#institutions">Institutions</a>
+                <a href="#sponsorship">Sponsors</a>
+                <a href="#circulation">Circulation</a>
+                <a href="#contact">Enquiries</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN PAGE CONTENT
+    ========================================================= -->
+
+    <main>
+
+
+        <!-- =====================================================
+             HERO
+        ====================================================== -->
+
+        <section class="hero" id="palm-beach-county-agriculture">
+
+            <div class="container hero-inner">
+
+                <p class="eyebrow">
+                    P1Lab / An independent regional publication
+                </p>
+
+                <h1>
+                    PALM BEACH COUNTY<br>
+                    AGRICULTURE
+
+                    <span>
+                        Research · Editorial · Regional Documentation · Publishing
+                    </span>
+                </h1>
+
+                <p class="hero-lead">
+                    A record of the people, places and work that sustain an agricultural region.
+                </p>
+
+                <p class="hero-note">
+                    Palm Beach County Agriculture covers the county's agricultural economy and working landscape: its producers, businesses, institutions, horticulture, food systems, technologies, history and stewardship of land.
+                </p>
+
+                <p class="hero-meta">
+                    Published by P1Lab · Independent Research &amp; Publishing · Six editions annually
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             01. THE PUBLICATION
+        ====================================================== -->
+
+        <section class="section" id="publication">
+
+            <div class="container">
+
+                <div class="intro-grid">
+
+                    <div>
+
+                        <p class="section-label">
+                            01 / The publication
+                        </p>
+
+                        <h2>
+                            A regional subject deserves a serious record.
+                        </h2>
+
+                    </div>
+
+
+                    <div class="intro-copy">
+
+                        <p>
+                            Agriculture is a defining part of Palm Beach County's economy, landscape and history. It encompasses large-scale production and family operations, growers and nurseries, equipment and technology, research and education, land and water management, food systems and the many businesses that serve them.
+                        </p>
+
+                        <p>
+                            Palm Beach County Agriculture brings these subjects together through reported features, profiles, historical accounts, photography and practical knowledge. It introduces readers to the people and enterprises behind the region's agricultural activity and examines the forces shaping its future.
+                        </p>
+
+                        <p>
+                            Published six times a year, the magazine offers an informed, carefully edited account of a distinctive regional economy and the people whose work sustains it.
+                        </p>
+
+                        <p class="plain-copy">
+                            Published by P1Lab, an independent research and publishing company.
+                        </p>
+
+                        <a class="text-link" href="#contact">
+                            Discuss participation
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             02. EDITORIAL SCOPE
+        ====================================================== -->
+
+        <section class="section work" id="editorial">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            02 / Editorial coverage
+                        </p>
+
+                        <h2>
+                            The county's agricultural life, considered broadly.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Agriculture is more than what is grown in the field. It is an interconnected regional economy shaped by land, water, science, commerce, infrastructure and generations of practical knowledge.
+                    </p>
+
+                </div>
+
+
+                <div class="principle-grid">
+
+                    <article class="tile">
+
+                        <span class="number">01 / Production</span>
+
+                        <h3>Growers and producers</h3>
+
+                        <p>
+                            Farms, crops, nurseries, livestock, specialty production, working operations and the people responsible for them.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">02 / Business</span>
+
+                        <h3>The agricultural economy</h3>
+
+                        <p>
+                            Suppliers, equipment, services, processing, distribution, markets and the businesses that make production possible.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">03 / Knowledge</span>
+
+                        <h3>Research and technology</h3>
+
+                        <p>
+                            Horticulture, agricultural science, tools, machinery, innovation, education and practical expertise.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">04 / Place</span>
+
+                        <h3>Land and water</h3>
+
+                        <p>
+                            Soils, drainage, water management, conservation, stewardship and the changing agricultural landscape.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">05 / Culture</span>
+
+                        <h3>History and community</h3>
+
+                        <p>
+                            The people, institutions, traditions and accumulated knowledge that have shaped agriculture in the county.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">06 / Food systems</span>
+
+                        <h3>From production to table</h3>
+
+                        <p>
+                            Local food, markets, supply chains, distribution, culinary use and the relationship between producers and consumers.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <p class="section-note">
+                    <strong>Independent editorial coverage.</strong>
+                    Articles and reporting are guided by editorial judgment and the interests of readers. Paid advertising and sponsorship are identified separately from editorial content.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             03. INSIDE THE PUBLICATION
+        ====================================================== -->
+
+        <section class="section preview" id="preview">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            03 / Inside the publication
+                        </p>
+
+                        <h2>
+                            A publication takes shape on the page.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Reported features and recurring departments explore the agricultural landscape from different perspectives. Each combines clear writing, considered design and visual material suited to its subject.
+                    </p>
+
+                </div>
+
+
+                <p class="preview-intro">
+                    The print edition is conceived as a substantial, collectible magazine: considered typography, original photography, useful diagrams and carefully edited text.
+                </p>
+
+
+                <div class="preview-showcase">
+
+
+                    <!-- FIRST EDITION COVER -->
+
+                    <div class="cover-placeholder">
+
+                        <img
+                            src="Palm Beach Agriculture at Dawn.png"
+                            alt="Palm Beach County Agriculture — First Edition, February 2027"
+                        >
+
+                    </div>
+
+
+                    <!-- EDITORIAL SPREADS -->
+
+                    <div class="preview-spreads">
+
+
+                        <!-- SPREAD 01: THE GREEN TOMATO -->
+
+                        <div>
+
+                            <a
+                                class="spread-placeholder"
+                                href="florida_green_tomato_opening_spread_revised.pdf"
+                                target="_blank"
+                                rel="noopener"
+                                aria-label="Open the Green Tomato editorial spread"
+                            >
+
+                                <img
+                                    src="green-tomato-spread-preview.jpg"
+                                    alt="The Green Tomato — a two-page editorial spread with a photograph of green tomatoes on the vine and an accompanying editorial page."
+                                    loading="lazy"
+                                >
+
+                            </a>
+
+                            <div class="spread-caption">
+                                Lead feature / The Green Tomato
+                                &nbsp;·&nbsp;
+                                <a
+                                    href="florida_green_tomato_opening_spread_revised.pdf"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    View article spread
+                                </a>
+                            </div>
+
+                        </div>
+
+
+                        <!-- SPREAD 02: FLORIDA WATER -->
+
+                        <div>
+
+                            <a
+                                class="spread-placeholder"
+                                href="Florida_Water_Loxahatchee_Two_Page_Mockup.pdf"
+                                target="_blank"
+                                rel="noopener"
+                                aria-label="Open the Florida Water two-page feature: The Loxahatchee, A River Shaped by the Land"
+                            >
+
+                                <img
+                                    src="River_.jpg"
+                                    alt="Florida Water — a two-page feature on the Loxahatchee River and the landscape surrounding it."
+                                    loading="lazy"
+                                >
+
+                            </a>
+
+                            <div class="spread-caption">
+                                Florida Water / The Loxahatchee
+                                &nbsp;·&nbsp;
+                                <a
+                                    href="Florida_Water_Loxahatchee_Two_Page_Mockup.pdf"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    View article spread
+                                </a>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- EDITORIAL FEATURES -->
+
+                <div class="editorial-samples">
+
+
+                    <!-- LEAD FEATURE -->
+
+                    <article class="sample-article">
+
+                        <p class="sample-kicker">
+                            Agriculture / Production and markets
+                        </p>
+
+                        <h3>
+                            The Green Tomato
+                        </h3>
+
+                        <p>
+                            A tomato harvested green is not necessarily an immature tomato. Commercial growers often pick fruit at the mature-green stage, when it has reached full size and physiological development but has not yet begun to turn red. That distinction connects the biology of the fruit to the economics of harvesting, packing, transportation and distribution.
+                        </p>
+
+                    </article>
+
+
+                    <!-- FLORIDA WATER COLUMN -->
+
+                    <article class="sample-article">
+
+                        <p class="sample-kicker">
+                            Florida Water / Land and water
+                        </p>
+
+                        <h3>
+                            The Loxahatchee: A River Shaped by the Land
+                        </h3>
+
+                        <p>
+                            The Loxahatchee River is more than a natural waterway. Its freshwater flow, surrounding wetlands, agricultural lands, drainage canals and control structures are part of a connected watershed. The C-18 Canal, built to improve drainage and flood protection, changed how water moved through portions of that landscape. Understanding the river means understanding the decisions that reshaped the land around it.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <p class="section-note">
+                    Editorial coverage includes independent reporting, regional history, practical knowledge and the people and organizations shaping agriculture in Palm Beach County.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             04. DISTRIBUTION MODEL
+        ====================================================== -->
+
+        <section class="section" id="distribution">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            04 / Distribution
+                        </p>
+
+                        <h2>
+                            One publication. Several routes to readers.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Palm Beach County Agriculture reaches readers through direct digital access, institutional distribution and print circulation. These channels connect the publication with individuals, organizations and businesses throughout the region.
+                    </p>
+
+                </div>
+
+
+                <div class="distribution-grid">
+
+                    <article class="tile">
+
+                        <span class="number">
+                            01 / Direct readership
+                        </span>
+
+                        <h3>
+                            Reader access
+                        </h3>
+
+                        <p>
+                            Readers access the digital edition through P1Lab's publication platform and register directly with P1Lab.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">
+                            02 / Institutional reach
+                        </span>
+
+                        <h3>
+                            Partner distribution
+                        </h3>
+
+                        <p>
+                            Nonprofit, tourism and other appropriate institutions can make the digital edition available to their members, constituents, visitors or the public.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">
+                            03 / Print circulation
+                        </span>
+
+                        <h3>
+                            Print placement
+                        </h3>
+
+                        <p>
+                            Print copies can be placed at designated locations through distribution arrangements specifying quantities, locations and delivery schedules.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="statement">
+
+                    <strong>
+                        Reader privacy.
+                    </strong>
+
+                    P1Lab manages reader registration and the publication's audience database. Individual reader information is not provided to distribution partners or commercial participants. Aggregate readership and engagement information may be shared where available.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             05. INSTITUTIONAL DISTRIBUTION PARTNERS
+        ====================================================== -->
+
+        <section class="section work" id="institutions">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            05 / Institutional partnerships
+                        </p>
+
+                        <h2>
+                            Extend the publication's reach.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Palm Beach County Agriculture welcomes relationships with nonprofit organizations, agricultural and educational institutions, tourism organizations and other bodies whose members or audiences have an interest in the region.
+                    </p>
+
+                </div>
+
+
+                <div class="partner-grid">
+
+
+                    <!-- NONPROFIT AND MEMBERSHIP ORGANIZATIONS -->
+
+                    <article class="tile">
+
+                        <span class="number">
+                            Nonprofit and membership organizations
+                        </span>
+
+                        <h3>
+                            Digital access for members and communities.
+                        </h3>
+
+                        <p>
+                            Qualifying nonprofit and membership organizations may share the standard digital edition with their members and communities at no charge. There is no minimum distribution commitment.
+                        </p>
+
+                        <ul>
+                            <li>Share a P1Lab registration link</li>
+                            <li>Include the edition in member communications</li>
+                            <li>Direct readers to the publication platform</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- TOURISM AND DESTINATION ORGANIZATIONS -->
+
+                    <article class="tile">
+
+                        <span class="number">
+                            Tourism and destination organizations
+                        </span>
+
+                        <h3>
+                            A resource for visitors and residents.
+                        </h3>
+
+                        <p>
+                            Tourism and destination organizations may make the standard digital edition available to visitors and residents without charge.
+                        </p>
+
+                        <ul>
+                            <li>Link from destination and visitor resources</li>
+                            <li>Include access in relevant digital communications</li>
+                            <li>Offer the edition as regional reading material</li>
+                        </ul>
+
+                    </article>
+
+                </div>
+
+
+                <div class="two-col" style="margin-top: 30px;">
+
+
+                    <!-- CUSTOMIZED EDITIONS -->
+
+                    <div>
+
+                        <p class="section-label">
+                            Customized digital editions
+                        </p>
+
+                        <h3 style="font-family: var(--serif); font-size: 29px; font-weight: 400; margin: 0 0 10px;">
+                            A presentation for your organization.
+                        </h3>
+
+                        <p style="font-size: 13px; color: #55564f; line-height: 1.85; margin: 0;">
+                            Organizations may commission a customized digital edition incorporating agreed partner elements, such as a cover treatment, introductory message, leadership note or relevant organizational resources. Each edition is separately scoped and produced to meet the organization's communication objectives.
+                        </p>
+
+                    </div>
+
+
+                    <!-- PRINT DISTRIBUTION -->
+
+                    <div>
+
+                        <p class="section-label">
+                            Print distribution
+                        </p>
+
+                        <h3 style="font-family: var(--serif); font-size: 29px; font-weight: 400; margin: 0 0 10px;">
+                            A tangible presence in the community.
+                        </h3>
+
+                        <p style="font-size: 13px; color: #55564f; line-height: 1.85; margin: 0;">
+                            Organizations may arrange print placement at designated locations. Each arrangement specifies the number of copies, delivery locations, dates or duration, and the party responsible for making copies available to readers.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <p class="section-note">
+                    Institutional distribution partnerships provide another way for readers to discover the publication and engage with the agricultural life of Palm Beach County.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             06. COMMERCIAL SPONSORSHIP AND ADVERTISING
+        ====================================================== -->
+
+        <section class="section" id="sponsorship">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            06 / Sponsorship and advertising
+                        </p>
+
+                        <h2>
+                            Reach a region with a strong agricultural identity.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Palm Beach County Agriculture offers businesses and organizations opportunities to support independent regional publishing and reach readers with an interest in agriculture, horticulture, food, land, water, technology and the businesses connected to them.
+                    </p>
+
+                </div>
+
+
+                <div class="sponsor-grid">
+
+
+                    <article class="tile">
+
+                        <span class="number">
+                            01 / Issue support
+                        </span>
+
+                        <h3>
+                            Founding and issue sponsorship
+                        </h3>
+
+                        <p>
+                            Support the publication or an individual edition through a defined sponsorship arrangement, with agreed recognition and visibility.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">
+                            02 / Advertising
+                        </span>
+
+                        <h3>
+                            Display advertising
+                        </h3>
+
+                        <p>
+                            Place a paid advertisement in the print or digital edition, subject to the publication's specifications, schedule and acceptance standards.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">
+                            03 / Commercial messages
+                        </span>
+
+                        <h3>
+                            Promotional placements
+                        </h3>
+
+                        <p>
+                            Present a clearly identified commercial message, service or product in a defined format, distinct from independent editorial coverage.
+                        </p>
+
+                    </article>
+
+
+                    <article class="tile">
+
+                        <span class="number">
+                            04 / Custom editions
+                        </span>
+
+                        <h3>
+                            Commissioned digital editions
+                        </h3>
+
+                        <p>
+                            Develop a separately produced digital presentation for a commercial organization, with agreed branding, messaging and resources.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="statement">
+
+                    <strong>
+                        Supporting independent regional publishing.
+                    </strong>
+
+                    Sponsorship and advertising help fund the research, editorial development, design, production and distribution of Palm Beach County Agriculture. Commercial placements are clearly distinguished from independent editorial content.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             07. DIGITAL READERSHIP AND PRINT CIRCULATION
+        ====================================================== -->
+
+        <section class="section work" id="circulation">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            07 / Readership and circulation
+                        </p>
+
+                        <h2>
+                            A clear account of how the publication reaches readers.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Digital readership and print circulation serve different purposes. Each is measured and reported according to the way readers receive and access the publication.
+                    </p>
+
+                </div>
+
+
+                <div class="two-col">
+
+
+                    <!-- DIGITAL EDITION -->
+
+                    <div>
+
+                        <p class="section-label">
+                            Digital edition
+                        </p>
+
+                        <ul class="sequence">
+
+                            <li>
+
+                                <strong>
+                                    Broad access
+                                </strong>
+
+                                The digital edition is available through P1Lab and participating institutional channels.
+
+                            </li>
+
+
+                            <li>
+
+                                <strong>
+                                    Direct reader registration
+                                </strong>
+
+                                Readers register through P1Lab to access the edition and receive publication updates.
+
+                            </li>
+
+
+                            <li>
+
+                                <strong>
+                                    Readership reporting
+                                </strong>
+
+                                Digital readership and engagement can be measured and reported in aggregate, subject to available analytics.
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- PRINT EDITION -->
+
+                    <div>
+
+                        <p class="section-label">
+                            Print edition
+                        </p>
+
+                        <ul class="sequence">
+
+                            <li>
+
+                                <strong>
+                                    Defined quantities
+                                </strong>
+
+                                Print allocations are based on agreed copy quantities and distribution arrangements.
+
+                            </li>
+
+
+                            <li>
+
+                                <strong>
+                                    Designated locations
+                                </strong>
+
+                                Placement arrangements identify where and when copies will be made available.
+
+                            </li>
+
+
+                            <li>
+
+                                <strong>
+                                    Documented distribution
+                                </strong>
+
+                                Copies printed, allocated, delivered and distributed are recorded as separate measures.
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+                <p class="section-note">
+                    Readership and circulation information is presented according to its actual basis of measurement. Digital registrations, engagement, print quantities and completed distribution are treated as distinct figures.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             08. THE PUBLISHER
+        ====================================================== -->
+
+        <section class="section" id="publishing">
+
+            <div class="container">
+
+                <div class="intro-grid">
+
+                    <div>
+
+                        <p class="section-label">
+                            08 / The publisher
+                        </p>
+
+                        <h2>
+                            Independent research and publishing.
+                        </h2>
+
+                    </div>
+
+
+                    <div class="intro-copy">
+
+                        <p>
+                            Palm Beach County Agriculture is published by P1Lab, an independent research and publishing company. P1Lab brings together research, writing, editorial development, design and production to create publications of lasting value.
+                        </p>
+
+                        <p>
+                            The magazine documents a region whose agricultural activity is economically significant, historically rooted and continually changing. Its purpose is to make the people, knowledge, enterprises and landscapes behind that activity more visible and better understood.
+                        </p>
+
+                        <p class="plain-copy">
+                            P1Lab welcomes relationships with readers, contributors, institutions, sponsors and advertisers who share an interest in the agricultural life of Palm Beach County.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             09. CONTACT AND ENQUIRIES
+        ====================================================== -->
+
+        <section class="contact" id="contact">
+
+            <div class="container contact-inner">
+
+                <div>
+
+                    <p class="section-label">
+                        P1Lab / Enquiries
+                    </p>
+
+                    <h2>
+                        Be part of the region's agricultural story.
+                    </h2>
+
+                    <p>
+                        We welcome enquiries from nonprofit and membership organizations, tourism and destination organizations, agricultural institutions, prospective sponsors and advertisers. Contact P1Lab to discuss distribution, sponsorship, advertising or other opportunities to participate.
+                    </p>
+
+                </div>
+
+
+                <a
+                    class="contact-link"
+                    href="mailto:publisher@p1lab.net?subject=Palm%20Beach%20County%20Agriculture%20%E2%80%94%20Partnership%20Enquiry&body=Organization%3A%0A%0AContact%3A%0A%0AWe%20are%20interested%20in%3A%0A%0AOur%20audience%20or%20commercial%20objectives%3A%0A"
+                >
+                    Make an enquiry
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <span>
+                © 2026 P1Lab. All rights reserved.
+            </span>
+
+            <span>
+                Palm Beach County Agriculture · Independent Regional Publishing
+            </span>
+
+            <a href="https://p1lab.net/">
+                P1Lab.net
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
