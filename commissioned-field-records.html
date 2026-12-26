@@ -1,12 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Commissioned Field Records — P1Lab</title>
 
-<meta name="description" content="P1Lab goes into specialized businesses, workshops, trades, facilities, and working environments, learns how they work, and builds permanent field records that give others a way into those worlds.">
+<meta name="description" content="P1Lab researches specialized businesses, trades, working environments and institutional histories, turning their knowledge and experience into substantial, permanent publications.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,373 +15,912 @@
 
 <style>
 :root {
-    --bone: #f3f0e9;
-    --paper: #f8f6f0;
-    --ink: #20201e;
-    --muted: #68665f;
-    --line: #d8d4ca;
-    --soft: #e9e5dc;
-    --white: #fbfaf6;
+    --paper: #f4f1e9;
+    --ink: #252622;
+    --muted: #686960;
+    --rule: #cbc7bc;
+    --panel: #e9e5dc;
+    --deep: #172a29;
+    --cream: #f4efe4;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 body {
     margin: 0;
-    background: var(--bone);
+    background: var(--paper);
     color: var(--ink);
     font-family: "Inter", sans-serif;
     font-weight: 400;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
 }
 
 a { color: inherit; text-decoration: none; }
-img { display: block; width: 100%; height: auto; }
-.container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.container {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+}
 
 /* HEADER */
+
 .site-header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(243, 240, 233, 0.95);
-    border-bottom: 1px solid var(--line);
+    background: rgba(244,241,233,.96);
+    border-bottom: 1px solid var(--rule);
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
 }
+
 .header-inner {
-    min-height: 72px;
+    min-height: 76px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 32px;
 }
+
 .brand {
     font-family: "Cormorant Garamond", serif;
-    font-size: 29px;
+    font-size: 30px;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    line-height: 1;
 }
+
 .brand small {
     display: block;
-    margin-top: -7px;
+    margin-top: 5px;
     font-family: "Inter", sans-serif;
     font-size: 8px;
-    line-height: 1;
-    letter-spacing: 0.18em;
+    letter-spacing: .17em;
     text-transform: uppercase;
     color: var(--muted);
 }
+
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 28px;
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    gap: 30px;
+    font-size: 10px;
+    letter-spacing: .09em;
     text-transform: uppercase;
 }
-.main-nav a { color: var(--muted); transition: color .2s ease; }
-.main-nav a:hover, .main-nav a.active { color: var(--ink); }
+
+.main-nav a {
+    color: var(--muted);
+    transition: color .2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--ink);
+}
 
 /* HERO */
-.hero { padding: 118px 0 112px; border-bottom: 1px solid var(--line); }
+
+.hero {
+    position: relative;
+    min-height: 660px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--deep);
+    color: var(--cream);
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    opacity: .58;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(19,34,32,.91) 0%,
+        rgba(19,34,32,.77) 48%,
+        rgba(19,34,32,.32) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 105px 0 110px;
+}
+
 .eyebrow {
     margin-bottom: 25px;
     font-size: 10px;
     font-weight: 500;
-    letter-spacing: .18em;
+    letter-spacing: .19em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: #d1cbbb;
 }
+
 .hero h1 {
-    max-width: 900px;
+    max-width: 850px;
     margin: 0;
     font-family: "Cormorant Garamond", serif;
-    font-size: clamp(54px, 7vw, 88px);
-    line-height: .95;
+    font-size: clamp(58px, 7vw, 91px);
+    line-height: .96;
     font-weight: 500;
     letter-spacing: -.025em;
 }
-.hero-lead {
-    max-width: 780px;
-    margin: 42px 0 0;
-    font-family: "Cormorant Garamond", serif;
-    font-size: clamp(25px, 3vw, 34px);
-    line-height: 1.25;
-    color: #35342f;
-}
-.hero-copy {
-    max-width: 720px;
-    margin: 30px 0 0;
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--muted);
-}
-.hero-statement {
-    max-width: 720px;
-    margin-top: 45px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    font-family: "Cormorant Garamond", serif;
-    font-size: 28px;
-    line-height: 1.25;
-}
-.hero-statement strong { font-weight: 600; }
 
-/* SECTIONS */
-.section {
-    padding: 105px 0;
-    border-bottom: 1px solid var(--line);
+.hero-lead {
+    max-width: 710px;
+    margin: 34px 0 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(27px, 3vw, 37px);
+    line-height: 1.23;
+    color: #f0eadf;
 }
+
+.hero-copy {
+    max-width: 620px;
+    margin-top: 27px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #d0ccc1;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
 .section-head {
     display: grid;
     grid-template-columns: 180px 1fr;
     gap: 50px;
-    margin-bottom: 70px;
-}
-.section-number {
-    font-size: 10px;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-.section-title {
-    max-width: 760px;
-    margin: 0;
-    font-family: "Cormorant Garamond", serif;
-    font-size: clamp(40px, 5vw, 61px);
-    line-height: 1;
-    font-weight: 500;
-    letter-spacing: -.015em;
-}
-.section-intro {
-    max-width: 700px;
-    margin: 25px 0 0;
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.8;
+    margin-bottom: 55px;
 }
 
-/* FIELD RECORD */
-.field-record-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 70px;
-    align-items: start;
-}
-.field-record-copy { max-width: 620px; }
-.field-record-copy p { margin: 0 0 25px; font-size: 16px; line-height: 1.85; }
-.pullquote {
-    margin: 48px 0 0;
-    padding: 28px 0 28px 28px;
-    border-left: 2px solid var(--ink);
-    font-family: "Cormorant Garamond", serif;
-    font-size: 30px;
-    line-height: 1.25;
-}
-.field-record-note { padding: 34px; background: var(--paper); border: 1px solid var(--line); }
-.field-record-note .label, .commission-card .label {
-    margin-bottom: 22px;
+.section-number {
+    padding-top: 9px;
     font-size: 9px;
     letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--muted);
 }
-.field-record-note h3 {
-    margin: 0 0 18px;
+
+.section-title {
+    max-width: 800px;
+    margin: 0;
     font-family: "Cormorant Garamond", serif;
-    font-size: 35px;
-    line-height: 1.05;
+    font-size: clamp(43px, 5vw, 65px);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -.02em;
+}
+
+.section-intro {
+    max-width: 720px;
+    margin: 22px 0 0;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+/* PROPOSITION */
+
+.proposition-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 85px;
+    align-items: start;
+}
+
+.proposition-lead {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(35px, 4vw, 51px);
+    line-height: 1.12;
+}
+
+.proposition-copy p {
+    margin: 0 0 23px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.proposition-note {
+    margin-top: 37px;
+    padding-top: 25px;
+    border-top: 1px solid var(--rule);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+/* PROCESS */
+
+.process {
+    background: var(--panel);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}
+
+.process-item {
+    padding: 31px 32px 35px 0;
+}
+
+.process-item + .process-item {
+    padding-left: 32px;
+    border-left: 1px solid var(--rule);
+}
+
+.process-number {
+    margin-bottom: 24px;
+    font-size: 9px;
+    letter-spacing: .15em;
+    color: var(--muted);
+}
+
+.process-item h3 {
+    margin: 0 0 13px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    line-height: 1;
     font-weight: 500;
 }
-.field-record-note p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.75; }
 
-/* BRIDGE */
-.bridge { background: var(--paper); }
-.bridge-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: start; }
-.bridge-lead { font-family: "Cormorant Garamond", serif; font-size: clamp(34px, 4vw, 50px); line-height: 1.12; }
-.bridge-copy p { margin: 0 0 25px; font-size: 15px; line-height: 1.85; color: var(--muted); }
-.bridge-example { margin-top: 45px; padding-top: 30px; border-top: 1px solid var(--line); }
-.bridge-example h3 { margin: 0 0 12px; font-family: "Cormorant Garamond", serif; font-size: 31px; font-weight: 500; }
-.bridge-example p { margin: 0; color: var(--muted); }
+.process-item p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
 
-/* WHAT WE RECORD */
-.record-grid { display: grid; grid-template-columns: repeat(2,1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.record-item { min-height: 250px; padding: 34px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.record-item .num { margin-bottom: 30px; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
-.record-item h3 { margin: 0 0 13px; font-family: "Cormorant Garamond", serif; font-size: 33px; font-weight: 500; line-height: 1; }
-.record-item p { max-width: 440px; margin: 0; font-size: 13px; color: var(--muted); line-height: 1.75; }
+/* PUBLICATION MOCKUPS */
 
-/* RECORD AS FORM — RESTORED PRODUCTION MOCKUPS */
-.form-intro { max-width: 720px; margin-bottom: 60px; font-size: 15px; color: var(--muted); }
-.prototype-container { display: flex; flex-direction: column; gap: 48px; margin-top: 10px; }
-.prototype-card { border: 1px solid var(--line); background: var(--paper); padding: 28px; }
+.publication-intro {
+    max-width: 700px;
+    margin: -15px 0 45px 230px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+.prototype-container {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.prototype-card {
+    padding: 27px;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+}
+
 .prototype-header {
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 16px;
-    margin-bottom: 22px;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
     gap: 12px;
+    padding-bottom: 17px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
 }
-.prototype-title { font-family: "Cormorant Garamond", serif; font-size: 34px; line-height: 1; font-weight: 500; }
+
+.prototype-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 500;
+}
+
 .prototype-tag {
-    font-size: 9px;
-    letter-spacing: .13em;
+    font-size: 8px;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--muted);
-    background: var(--bone);
-    padding: 5px 8px;
-    border: 1px solid var(--line);
 }
+
 .prototype-spread {
-    background: #fff;
-    border: 1px solid var(--line);
-    padding: 22px;
-    box-shadow: 0 4px 20px rgba(0,0,0,.03);
     display: grid;
     grid-template-columns: 1.15fr .85fr;
-    gap: 28px;
+    gap: 32px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #dedbd3;
 }
-.spread-page { display: flex; flex-direction: column; justify-content: space-between; min-height: 360px; }
-.spread-page.photo-page { border-right: 1px dashed var(--line); padding-right: 24px; }
-.spread-page:last-child { padding-left: 4px; }
-.page-num { font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.prototype-photo-frame { width: 100%; aspect-ratio: 16/10; overflow: hidden; border: 1px solid var(--line); background: #e5e2dc; position: relative; }
-.prototype-photo-frame img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(8%) contrast(103%); }
-.prototype-photo-label { position: absolute; left: 12px; bottom: 12px; padding: 5px 8px; background: rgba(250,248,245,.92); border: 1px solid rgba(26,26,26,.16); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.prototype-photo-caption { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.55; }
-.prototype-copy { display: flex; flex-direction: column; justify-content: space-between; min-height: 360px; }
-.prototype-copy-block { margin-top: 18px; }
-.prototype-copy-block:first-child { margin-top: 0; }
-.prototype-copy-heading { font-family: "Cormorant Garamond", serif; font-size: 25px; line-height: 1.2; font-weight: 500; color: var(--ink); margin: 0 0 9px; }
-.prototype-copy p { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
-.prototype-copy .quote { font-family: "Cormorant Garamond", serif; font-size: 21px; line-height: 1.35; color: var(--ink); font-style: italic; }
-.prototype-copy-meta { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.prototype-copy-meta-item { font-size: 8px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.prototype-copy-meta-item strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 2px; }
-.sequence-bar { display: flex; gap: 10px; margin-top: 18px; font-size: 8px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; flex-wrap: wrap; }
-.sequence-step { display: flex; align-items: center; gap: 10px; }
-.sequence-step::after { content: "→"; color: var(--muted); }
-.sequence-step:last-child::after { content: ""; }
 
-/* GALLERY — RESTORED */
-.studies { background: var(--paper); }
-.gallery-container { margin-top: 8px; display: grid; grid-template-columns: repeat(2,1fr); gap: 28px 24px; }
-.gallery-card { border: 1px solid var(--line); background: var(--bone); padding: 12px; display: flex; flex-direction: column; }
-.gallery-card.featured { grid-column: 1 / -1; }
-.gallery-image-wrapper { width: 100%; overflow: hidden; background: #e5e2dc; border: 1px solid var(--line); aspect-ratio: 16/10; position: relative; }
-.gallery-image-wrapper img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(10%) contrast(102%); transition: transform .35s ease, filter .3s ease; }
-.gallery-card:hover .gallery-image-wrapper img { transform: scale(1.02); filter: grayscale(0%) contrast(105%); }
-.gallery-meta { font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-.gallery-caption { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 8px 0 2px; }
-.js-lightbox { cursor: zoom-in; }
+.spread-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 350px;
+}
 
-/* ORAL HISTORY */
-.oral-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; align-items: start; }
-.oral-title { font-family: "Cormorant Garamond", serif; font-size: 47px; line-height: 1; }
-.oral-copy p { margin: 0 0 25px; font-size: 15px; color: var(--muted); line-height: 1.85; }
-.oral-highlight { margin-top: 42px; padding: 25px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: "Cormorant Garamond", serif; font-size: 27px; line-height: 1.25; }
+.spread-page.photo-page {
+    padding-right: 27px;
+    border-right: 1px dashed var(--rule);
+}
 
-/* PUBLISHED RECORD */
-.published { background: var(--paper); }
-.published-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
-.published-copy p { margin: 0 0 25px; font-size: 15px; color: var(--muted); line-height: 1.85; }
-.publication-list { border-top: 1px solid var(--line); }
-.publication-item { padding: 22px 0; border-bottom: 1px solid var(--line); }
-.publication-item strong { display: block; margin-bottom: 5px; font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 500; }
-.publication-item span { font-size: 12px; color: var(--muted); }
+.page-num {
+    font-size: 8px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
 
-/* PRACTICE */
-.practice-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.practice-item { min-height: 235px; padding: 34px; background: var(--bone); }
-.practice-item h3 { margin: 0 0 14px; font-family: "Cormorant Garamond", serif; font-size: 32px; font-weight: 500; line-height: 1; }
-.practice-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.75; }
+.prototype-photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    margin-top: 15px;
+    overflow: hidden;
+    background: var(--panel);
+}
+
+.prototype-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prototype-photo-label {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 5px 8px;
+    background: rgba(250,248,245,.94);
+    font-size: 8px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.prototype-photo-caption {
+    margin-top: 12px;
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.prototype-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 350px;
+}
+
+.prototype-copy-heading {
+    margin: 17px 0 10px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 29px;
+    line-height: 1.1;
+    font-weight: 500;
+}
+
+.prototype-copy p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.prototype-copy .quote {
+    margin-top: 25px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--ink);
+    font-style: italic;
+}
+
+.prototype-copy-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding-top: 15px;
+    margin-top: 20px;
+    border-top: 1px solid var(--rule);
+}
+
+.prototype-copy-meta-item {
+    font-size: 8px;
+    line-height: 1.5;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.prototype-copy-meta-item strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.sequence-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 19px;
+    font-size: 8px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* FIELD STUDIES */
+
+.studies {
+    background: var(--panel);
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 30px 25px;
+}
+
+.gallery-card {
+    min-width: 0;
+}
+
+.gallery-card.featured {
+    grid-column: 1 / -1;
+}
+
+.gallery-image-wrapper {
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    background: #dcd8ce;
+    cursor: zoom-in;
+}
+
+.gallery-card.featured .gallery-image-wrapper {
+    aspect-ratio: 2.15/1;
+}
+
+.gallery-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.gallery-card:hover .gallery-image-wrapper img {
+    transform: scale(1.015);
+}
+
+.gallery-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 0 7px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 8px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.gallery-caption {
+    max-width: 650px;
+    margin: 10px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* PUBLISHED EXPERIENCE */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 85px;
+    align-items: start;
+}
+
+.experience-lead {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 43px;
+    line-height: 1.12;
+}
+
+.experience-copy p {
+    margin: 0 0 22px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+.experience-list {
+    margin-top: 30px;
+    border-top: 1px solid var(--rule);
+}
+
+.experience-item {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: baseline;
+}
+
+.experience-item strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.experience-item span {
+    font-size: 11px;
+    color: var(--muted);
+}
 
 /* COMMISSION */
-.commission-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.commission-card { padding: 38px 30px 42px; background: var(--paper); }
-.commission-card .label { margin-bottom: 28px; }
-.commission-card h3 { margin: 0 0 18px; font-family: "Cormorant Garamond", serif; font-size: 36px; line-height: 1; font-weight: 500; }
-.commission-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.75; }
-.scope-note { max-width: 700px; margin-top: 35px; font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+.commission {
+    background: var(--deep);
+    color: var(--cream);
+    border-bottom: none;
+}
+
+.commission .section-number,
+.commission .section-intro {
+    color: #b9b9ad;
+}
+
+.commission .section-title {
+    color: var(--cream);
+}
+
+.commission-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 45px;
+    margin-top: 55px;
+}
+
+.commission-item {
+    padding-top: 23px;
+    border-top: 1px solid #53615a;
+}
+
+.commission-item .label {
+    margin-bottom: 22px;
+    font-size: 8px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #b9b9ad;
+}
+
+.commission-item h3 {
+    margin: 0 0 15px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 38px;
+    line-height: 1;
+    font-weight: 500;
+}
+
+.commission-item p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.85;
+    color: #c4c5bb;
+}
+
+.scope-note {
+    max-width: 760px;
+    margin-top: 45px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #b9b9ad;
+}
 
 /* SOUTH FLORIDA */
-.florida { background: #252522; color: #eeeae1; }
-.florida .section-number, .florida .section-intro { color: #aaa79f; }
-.florida .section-title { color: #f3f0e9; }
-.florida-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
-.florida-copy p { margin: 0 0 25px; font-size: 15px; color: #bcb8af; line-height: 1.85; }
-.florida-list { border-top: 1px solid #484741; }
-.florida-item { padding: 17px 0; border-bottom: 1px solid #484741; font-family: "Cormorant Garamond", serif; font-size: 25px; }
+
+.location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.location-copy p {
+    margin: 0 0 22px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+.location-list {
+    border-top: 1px solid var(--rule);
+}
+
+.location-item {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 24px;
+}
 
 /* CTA */
-.cta { padding: 130px 0; text-align: center; }
-.cta h2 { max-width: 850px; margin: 0 auto; font-family: "Cormorant Garamond", serif; font-size: clamp(48px,6vw,76px); line-height: .98; font-weight: 500; letter-spacing: -.02em; }
-.cta p { max-width: 600px; margin: 32px auto 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
-.cta-link { display: inline-block; margin-top: 34px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+
+.cta {
+    padding: 115px 0;
+    text-align: center;
+    background: var(--panel);
+}
+
+.cta .eyebrow {
+    color: var(--muted);
+}
+
+.cta h2 {
+    max-width: 850px;
+    margin: 0 auto;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(49px,6vw,76px);
+    line-height: .98;
+    font-weight: 500;
+    letter-spacing: -.02em;
+}
+
+.cta p {
+    max-width: 620px;
+    margin: 28px auto 0;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+.cta-link {
+    display: inline-block;
+    margin-top: 30px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--ink);
+    font-size: 10px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
 
 /* FOOTER */
-footer { padding: 45px 0; border-top: 1px solid var(--line); }
-.footer-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
-.footer-brand { font-family: "Cormorant Garamond", serif; font-size: 29px; }
-.footer-meta { text-align: right; font-size: 10px; line-height: 1.8; color: var(--muted); }
-.footer-meta a:hover { color: var(--ink); }
+
+footer {
+    padding: 43px 0;
+    border-top: 1px solid var(--rule);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+}
+
+.footer-brand {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 31px;
+}
+
+.footer-meta {
+    text-align: right;
+    font-size: 9px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.footer-meta a:hover {
+    color: var(--ink);
+}
 
 /* LIGHTBOX */
+
 .image-modal {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 9999;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
+    padding: 30px;
     background: rgba(20,20,18,.94);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
     justify-content: center;
     align-items: center;
     cursor: zoom-out;
-    padding: 30px;
 }
-.modal-content { max-width: 92vw; max-height: 90vh; width: auto; height: auto; object-fit: contain; border: 1px solid rgba(255,255,255,.15); box-shadow: 0 20px 50px rgba(0,0,0,.8); cursor: default; }
-.modal-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 32px; font-weight: 300; font-family: monospace; cursor: pointer; }
+
+.modal-content {
+    max-width: 92vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: default;
+}
+
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 28px;
+    color: white;
+    font-size: 32px;
+    font-weight: 300;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 850px) {
-    .container { width: min(100% - 34px, 700px); }
-    .main-nav { display: none; }
-    .hero { padding: 80px 0 78px; }
-    .section { padding: 75px 0; }
-    .section-head { display: block; margin-bottom: 45px; }
-    .section-number { margin-bottom: 18px; }
-    .field-record-grid, .bridge-grid, .oral-grid, .published-grid, .florida-grid { grid-template-columns: 1fr; gap: 45px; }
-    .record-grid, .practice-grid, .commission-grid, .gallery-container { grid-template-columns: 1fr; }
-    .prototype-spread { grid-template-columns: 1fr; padding: 16px; }
-    .spread-page.photo-page { border-right: none; border-bottom: 1px dashed var(--line); padding-right: 0; padding-bottom: 24px; }
-    .spread-page:last-child { padding-left: 0; }
-    .gallery-card.featured { grid-column: span 1; }
-    .footer-inner { align-items: flex-start; flex-direction: column; }
-    .footer-meta { text-align: left; }
+    .container {
+        width: min(100% - 34px, 700px);
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero-content {
+        padding: 85px 0;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .section-head {
+        display: block;
+        margin-bottom: 40px;
+    }
+
+    .section-number {
+        margin-bottom: 18px;
+    }
+
+    .proposition-grid,
+    .experience-grid,
+    .location-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .publication-intro {
+        margin: -10px 0 35px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-item,
+    .process-item + .process-item {
+        padding: 26px 0;
+        border-left: none;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .process-item:last-child {
+        border-bottom: none;
+    }
+
+    .commission-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-meta {
+        text-align: left;
+    }
 }
 
-@media (max-width: 520px) {
-    .container { width: calc(100% - 28px); }
-    .header-inner { min-height: 64px; }
-    .hero h1 { font-size: 50px; }
-    .hero-lead { font-size: 25px; }
-    .section-title { font-size: 42px; }
-    .record-item { min-height: auto; padding: 28px; }
-    .pullquote { font-size: 27px; }
-    .cta { padding: 90px 0; }
-    .cta h2 { font-size: 48px; }
-    .prototype-card { padding: 18px; }
-    .prototype-title { font-size: 30px; }
-    .prototype-copy-meta { grid-template-columns: 1fr; }
-    .gallery-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .hero-lead {
+        font-size: 27px;
+    }
+
+    .section-title {
+        font-size: 43px;
+    }
+
+    .prototype-card {
+        padding: 16px;
+    }
+
+    .prototype-title {
+        font-size: 29px;
+    }
+
+    .prototype-spread {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .spread-page {
+        min-height: auto;
+    }
+
+    .spread-page.photo-page {
+        padding-right: 0;
+        padding-bottom: 22px;
+        border-right: none;
+        border-bottom: 1px dashed var(--rule);
+    }
+
+    .prototype-copy {
+        min-height: 330px;
+    }
+
+    .prototype-copy-meta {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-card.featured {
+        grid-column: auto;
+    }
+
+    .gallery-card.featured .gallery-image-wrapper {
+        aspect-ratio: 16/10;
+    }
+
+    .experience-item {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .cta {
+        padding: 85px 0;
+    }
 }
 </style>
 </head>
@@ -397,8 +937,7 @@ footer { padding: 45px 0; border-top: 1px solid var(--line); }
         <nav class="main-nav">
             <a href="/">P1Lab</a>
             <a href="#field-record" class="active">Field Records</a>
-            <a href="#record-form">Record as Form</a>
-            <a href="#field-studies">Field Studies</a>
+            <a href="#publication">The Publication</a>
             <a href="#commission">Commission</a>
         </nav>
     </div>
@@ -406,513 +945,866 @@ footer { padding: 45px 0; border-top: 1px solid var(--line); }
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero">
-    <div class="container">
-        <div class="eyebrow">Commissioned Field Records / P1Lab</div>
-        <h1>You own a world. We connect it to everyone else.</h1>
+    <img class="hero-image"
+         src="marine-service-recordb2.jpg"
+         alt="Marine service work in a working environment">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+        <div class="eyebrow">P1Lab / Commissioned Publishing</div>
+
+        <h1>Every enterprise has a story worth understanding.</h1>
+
         <p class="hero-lead">
-            Every specialized business has a world around it: people, tools, materials, decisions, places, history, and ways of working that make sense once you are inside—but are almost invisible from the outside.
+            We research the world behind the work and turn what we discover into a permanent publication.
         </p>
+
         <p class="hero-copy">
-            P1Lab goes there. We learn how the work works, follow the connections, and build a permanent record that lets people outside the operation see what the people inside already know.
+            The knowledge accumulated inside a specialized business is rarely visible from the outside. Its people, methods, materials, history and experience form a world of their own. P1Lab enters that world, learns how it works, and gives it a lasting published record.
         </p>
-        <div class="hero-statement">
-            <strong>For the people who do the work, it is a way to show their world. For everyone else, it is a way in.</strong>
-        </div>
     </div>
 </section>
+
+
+<!-- FIELD RECORD -->
 
 <section class="section" id="field-record">
     <div class="container">
+
         <div class="section-head">
             <div class="section-number">01 / The Field Record</div>
-            <div>
-                <h2 class="section-title">The subject comes first. The record follows.</h2>
-                <p class="section-intro">A Field Record begins with the world itself—not with a predetermined shot list or a package of deliverables.</p>
-            </div>
-        </div>
-        <div class="field-record-grid">
-            <div class="field-record-copy">
-                <p>P1Lab spends time on site. We observe the work, talk with the people who know it, follow the operation, and learn what makes the place work.</p>
-                <p>We photograph people while they work. We record tools, materials, spaces, finished objects, unfinished work, decisions, problems, solutions, and the physical traces of the operation. We listen to the language people use when they talk about what they do.</p>
-                <p>Then we build the record around what we learned.</p>
-                <p>The result may be a focused field record, a substantial company history, a hardbound master publication, an archival record, or a larger historical edition. The form follows the subject.</p>
-                <div class="pullquote">“The record follows the operation. We do not ask the work to stop being work in order to document it.”</div>
-            </div>
-            <aside class="field-record-note">
-                <div class="label">Field Method</div>
-                <h3>Go there.<br>Pay attention.<br>Learn how it works.</h3>
-                <p>Follow the connections. Ask the people who know. Record what is actually there. Build something that allows another person to enter the world.</p>
-            </aside>
-        </div>
-    </div>
-</section>
 
-<section class="section bridge">
-    <div class="container">
-        <div class="section-head">
-            <div class="section-number">02 / Building the Bridge</div>
             <div>
-                <h2 class="section-title">Experts know their worlds. P1Lab builds the way across.</h2>
-                <p class="section-intro">The people doing the work have the knowledge. Our job is to enter that knowledge from another direction and make the connections visible to someone who has never been inside.</p>
+                <h2 class="section-title">Research begins where the work happens.</h2>
+
+                <p class="section-intro">
+                    A commissioned Field Record is an original research and publishing project built around an enterprise, a specialized trade, a working environment, or a body of accumulated knowledge.
+                </p>
             </div>
         </div>
-        <div class="bridge-grid">
-            <div class="bridge-lead">A specialized world can be completely ordinary to the people who live in it—and extraordinary to everyone else.</div>
-            <div class="bridge-copy">
-                <p>A yacht restoration shop may be a place where experienced people solve difficult problems every day. A fabrication shop may simply be where work gets done. A cabinetmaker may think about grain, tooling, joinery, tolerances, and sequence without giving those things a second thought.</p>
-                <p>P1Lab enters from the outside. We learn from the people inside, then look for the larger connections that can make the world legible to someone encountering it for the first time.</p>
-                <p>The result is not a simplification of the work. It is a wider view of it.</p>
-                <div class="bridge-example">
-                    <h3>One operation can open many doors.</h3>
-                    <p>A restoration can lead into materials, engineering, design, history, stewardship, patience, skilled hands, and the people who keep old knowledge alive. A fabrication shop can lead into metallurgy, measurement, machinery, judgment, industrial history, and the long human practice of making things well.</p>
+
+        <div class="proposition-grid">
+
+            <div class="proposition-lead">
+                The people inside an operation understand things that the outside world rarely gets to see.
+            </div>
+
+            <div class="proposition-copy">
+                <p>
+                    P1Lab spends time inside the business. We observe the operation, speak with the people who know it, examine its history, and follow the connections between its people, materials, processes, decisions and finished work.
+                </p>
+
+                <p>
+                    We develop the subject through research, photography, interviews, historical investigation and editorial work. The objective is to understand the enterprise as a whole, rather than simply document its products or promote its services.
+                </p>
+
+                <p>
+                    That research becomes the foundation of a substantial publication: a considered account of what the organization does, how it came to do it, and what knowledge it has accumulated along the way.
+                </p>
+
+                <div class="proposition-note">
+                    Not a brochure. Not a collection of photographs. A researched account of a world that deserves to be understood.
                 </div>
             </div>
+
         </div>
     </div>
 </section>
 
-<section class="section" id="what-we-record">
+
+<!-- METHOD -->
+
+<section class="section process">
     <div class="container">
+
         <div class="section-head">
-            <div class="section-number">03 / What We Record</div>
+            <div class="section-number">02 / The Method</div>
+
             <div>
-                <h2 class="section-title">The world around the work.</h2>
-                <p class="section-intro">Every operation is different. These are not a checklist but the places we look when learning how a world works.</p>
+                <h2 class="section-title">Understand the subject. Develop the record. Publish the result.</h2>
+
+                <p class="section-intro">
+                    Each commission follows the subject rather than a predetermined production package.
+                </p>
             </div>
         </div>
-        <div class="record-grid">
-            <article class="record-item"><div class="num">01 / People</div><h3>The People</h3><p>The owners, founders, technicians, craftspeople, apprentices, specialists, and others whose knowledge gives the operation its character.</p></article>
-            <article class="record-item"><div class="num">02 / Work</div><h3>The Work</h3><p>What actually happens: the sequence, movement, repetition, concentration, interruption, adjustment, inspection, and completion.</p></article>
-            <article class="record-item"><div class="num">03 / Place</div><h3>The Place</h3><p>The building, yard, shop, vessel, landscape, storage, machinery, light, weather, and physical conditions that make the work possible.</p></article>
-            <article class="record-item"><div class="num">04 / Materials</div><h3>The Materials</h3><p>Wood, metal, stone, fabric, paint, composites, machinery, components, ingredients, and the physical behavior that the work must understand.</p></article>
-            <article class="record-item"><div class="num">05 / Decisions</div><h3>The Decisions</h3><p>Judgment, adaptation, problem-solving, experience, and the small choices that separate simply completing a task from knowing how to do it well.</p></article>
-            <article class="record-item"><div class="num">06 / History</div><h3>The History</h3><p>Where the enterprise came from, who built it, what changed, what endured, and what knowledge is being carried forward.</p></article>
+
+        <div class="process-grid">
+
+            <article class="process-item">
+                <div class="process-number">01 / Research</div>
+                <h3>Enter the world.</h3>
+                <p>
+                    On-site observation, conversations, photography, historical research and examination of the operation establish what matters and how its different parts connect.
+                </p>
+            </article>
+
+            <article class="process-item">
+                <div class="process-number">02 / Editorial Development</div>
+                <h3>Find the story.</h3>
+                <p>
+                    Research is organized into a coherent account. The editorial structure, narrative, images, historical material and supporting evidence are developed around the subject.
+                </p>
+            </article>
+
+            <article class="process-item">
+                <div class="process-number">03 / Publishing</div>
+                <h3>Make it permanent.</h3>
+                <p>
+                    The finished work becomes a designed physical publication, supported by an organized documentary archive and the research material developed during the project.
+                </p>
+            </article>
+
         </div>
     </div>
 </section>
 
-<section class="section" id="record-form">
+
+<!-- THE PUBLICATION -->
+
+<section class="section" id="publication">
     <div class="container">
+
         <div class="section-head">
-            <div class="section-number">04 / The Record, as a Form</div>
+            <div class="section-number">03 / The Publication</div>
+
             <div>
-                <h2 class="section-title">A world becomes a physical record.</h2>
-                <p class="section-intro">Illustrative production spreads showing how field photography, interviews, research, and editorial work are assembled into a permanent documentary record.</p>
+                <h2 class="section-title">The research becomes a book.</h2>
+
+                <p class="section-intro">
+                    The finished publication is designed around the subject: its people, history, working environment, processes, materials and knowledge.
+                </p>
             </div>
         </div>
+
+        <p class="publication-intro">
+            These illustrative production spreads demonstrate how field research, documentary photography, interviews and editorial development can come together in a commissioned publication. They are examples of possible treatments, not representations of completed client commissions.
+        </p>
 
         <div class="prototype-container">
 
-            <div class="prototype-card">
+            <!-- MARINE SERVICE -->
+
+            <article class="prototype-card">
+
                 <div class="prototype-header">
                     <div class="prototype-title">A Marine Service Record</div>
                     <span class="prototype-tag">Illustrative Production Mockup</span>
                 </div>
+
                 <div class="prototype-spread">
+
                     <div class="spread-page photo-page">
                         <div>
-                            <span class="page-num">Field Observation · Marine Service</span>
-                            <div class="prototype-photo-frame" style="margin-top:1rem;">
-                                <img src="marine-service-recordb2.jpg" alt="Illustrative production mockup of documentary photography made during active marine service work">
-                                <div class="prototype-photo-label">Illustrative / Not a Client Commission</div>
-                            </div>
-                            <p class="prototype-photo-caption">Active marine service documented in the field: vessel, technician, tooling, working environment, and physical intervention recorded as one operation.</p>
-                        </div>
-                        <span class="page-num" style="text-align:right; margin-top:1rem;">[ Field Record · 01 ]</span>
-                    </div>
-                    <div class="spread-page">
-                        <div class="prototype-copy">
-                            <div>
-                                <span class="page-num">Chapter 02 · The Yard</span>
-                                <div class="prototype-copy-block">
-                                    <h4 class="prototype-copy-heading">The work as it happens.</h4>
-                                    <p>Field photography follows the operation rather than a predetermined shot list—recording the people, vessel, tools, sequence, decisions, and physical conditions that define the work.</p>
-                                </div>
-                                <div class="prototype-copy-block"><p class="quote">“The record follows the operation. We do not ask the work to stop being work in order to photograph it.”</p></div>
-                                <div class="prototype-copy-meta">
-                                    <div class="prototype-copy-meta-item"><strong>Observed</strong>People / Vessel / Yard</div>
-                                    <div class="prototype-copy-meta-item"><strong>Recorded</strong>Process / Tooling / Sequence</div>
-                                    <div class="prototype-copy-meta-item"><strong>Context</strong>Owner / History / Site</div>
-                                    <div class="prototype-copy-meta-item"><strong>Result</strong>Permanent Field Record</div>
-                                </div>
-                            </div>
-                            <span class="page-num" style="text-align:right;">[ Folio 42 ]</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="sequence-bar">
-                    <span class="sequence-step">01 / Owner &amp; History</span>
-                    <span class="sequence-step">02 / The Yard</span>
-                    <span class="sequence-step">03 / Tooling &amp; Systems</span>
-                    <span class="sequence-step">04 / Vessel Process</span>
-                    <span class="sequence-step">05 / Completion</span>
-                </div>
-            </div>
+                            <span class="page-num">Field Observation / Marine Service</span>
 
-            <div class="prototype-card">
+                            <div class="prototype-photo-frame">
+                                <img src="marine-service-recordb2.jpg"
+                                     alt="Marine service documentary production example">
+
+                                <div class="prototype-photo-label">
+                                    Illustrative / Not a Client Commission
+                                </div>
+                            </div>
+
+                            <p class="prototype-photo-caption">
+                                The vessel, technician, tooling and working environment considered as parts of one operation.
+                            </p>
+                        </div>
+
+                        <span class="page-num">Field Record / 01</span>
+                    </div>
+
+                    <div class="prototype-copy">
+                        <div>
+                            <span class="page-num">Chapter 02 / The Yard</span>
+
+                            <h3 class="prototype-copy-heading">The work as it happens.</h3>
+
+                            <p>
+                                Field research follows the operation: the people, vessel, tools, sequence, decisions and physical conditions that define the work.
+                            </p>
+
+                            <p class="quote">
+                                “The record follows the operation. We do not ask the work to stop being work in order to document it.”
+                            </p>
+
+                            <div class="prototype-copy-meta">
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Subject</strong>
+                                    People / Vessel / Yard
+                                </div>
+
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Research</strong>
+                                    Process / Tooling / Sequence
+                                </div>
+
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Context</strong>
+                                    Owner / History / Site
+                                </div>
+
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Publication</strong>
+                                    Permanent Field Record
+                                </div>
+                            </div>
+                        </div>
+
+                        <span class="page-num">Folio 42</span>
+                    </div>
+
+                </div>
+
+                <div class="sequence-bar">
+                    <span>Owner &amp; History</span>
+                    <span>The Yard</span>
+                    <span>Tooling &amp; Systems</span>
+                    <span>Vessel Process</span>
+                    <span>Completion</span>
+                </div>
+
+            </article>
+
+
+            <!-- FABRICATION -->
+
+            <article class="prototype-card">
+
                 <div class="prototype-header">
                     <div class="prototype-title">A Fabrication Shop Record</div>
                     <span class="prototype-tag">Illustrative Production Mockup</span>
                 </div>
+
                 <div class="prototype-spread">
+
                     <div class="spread-page photo-page">
                         <div>
-                            <span class="page-num">Field Observation · Fabrication</span>
-                            <div class="prototype-photo-frame" style="margin-top:1rem;">
-                                <img src="fabrication-shop-record.jpg" alt="Illustrative production mockup of documentary photography made during active fabrication work">
-                                <div class="prototype-photo-label">Illustrative / Not a Client Commission</div>
-                            </div>
-                            <p class="prototype-photo-caption">Hands, tooling, material, measurement, partially completed work, and the shop environment treated as one documentary field.</p>
-                        </div>
-                        <span class="page-num" style="text-align:right; margin-top:1rem;">[ Field Record · 02 ]</span>
-                    </div>
-                    <div class="spread-page">
-                        <div class="prototype-copy">
-                            <div>
-                                <span class="page-num">Case Record · The Shop</span>
-                                <div class="prototype-copy-block">
-                                    <h4 class="prototype-copy-heading">Material becomes evidence.</h4>
-                                    <p>The record follows the movement from stock to finished object: measurement, setup, tool control, hand position, adjustment, fabrication, inspection, and completion.</p>
-                                </div>
-                                <div class="prototype-copy-block"><p class="quote">“A finished object tells only part of the story. The shop, the tools, and the decisions behind it complete the record.”</p></div>
-                                <div class="prototype-copy-meta">
-                                    <div class="prototype-copy-meta-item"><strong>Observed</strong>Material / Tool / Hand</div>
-                                    <div class="prototype-copy-meta-item"><strong>Recorded</strong>Sequence / Technique / Detail</div>
-                                    <div class="prototype-copy-meta-item"><strong>Context</strong>Shop / People / Practice</div>
-                                    <div class="prototype-copy-meta-item"><strong>Result</strong>Permanent Shop Record</div>
-                                </div>
-                            </div>
-                            <span class="page-num" style="text-align:right;">[ Folio 18 ]</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="sequence-bar">
-                    <span class="sequence-step">01 / Material</span>
-                    <span class="sequence-step">02 / Tool</span>
-                    <span class="sequence-step">03 / Hand &amp; Gesture</span>
-                    <span class="sequence-step">04 / Process</span>
-                    <span class="sequence-step">05 / Object</span>
-                </div>
-            </div>
+                            <span class="page-num">Field Observation / Fabrication</span>
 
-            <div class="prototype-card">
+                            <div class="prototype-photo-frame">
+                                <img src="fabrication-shop-record.jpg"
+                                     alt="Fabrication shop documentary production example">
+
+                                <div class="prototype-photo-label">
+                                    Illustrative / Not a Client Commission
+                                </div>
+                            </div>
+
+                            <p class="prototype-photo-caption">
+                                Material, tooling, measurement, partially completed work and the shop environment.
+                            </p>
+                        </div>
+
+                        <span class="page-num">Field Record / 02</span>
+                    </div>
+
+                    <div class="prototype-copy">
+                        <div>
+                            <span class="page-num">Case Record / The Shop</span>
+
+                            <h3 class="prototype-copy-heading">Material becomes evidence.</h3>
+
+                            <p>
+                                The research follows the movement from raw material to finished object: measurement, setup, tool control, adjustment, fabrication, inspection and completion.
+                            </p>
+
+                            <p class="quote">
+                                “A finished object tells only part of the story. The shop, the tools and the decisions behind it complete the record.”
+                            </p>
+
+                            <div class="prototype-copy-meta">
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Subject</strong>
+                                    Material / Tool / Hand
+                                </div>
+
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Research</strong>
+                                    Sequence / Technique / Detail
+                                </div>
+
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Context</strong>
+                                    Shop / People / Practice
+                                </div>
+
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Publication</strong>
+                                    Permanent Shop Record
+                                </div>
+                            </div>
+                        </div>
+
+                        <span class="page-num">Folio 18</span>
+                    </div>
+
+                </div>
+
+                <div class="sequence-bar">
+                    <span>Material</span>
+                    <span>Tool</span>
+                    <span>Hand &amp; Gesture</span>
+                    <span>Process</span>
+                    <span>Object</span>
+                </div>
+
+            </article>
+
+
+            <!-- RESTORATION -->
+
+            <article class="prototype-card">
+
                 <div class="prototype-header">
                     <div class="prototype-title">A Restoration Record</div>
                     <span class="prototype-tag">Illustrative Production Mockup</span>
                 </div>
+
                 <div class="prototype-spread">
+
                     <div class="spread-page photo-page">
                         <div>
-                            <span class="page-num">Field Observation · Restoration</span>
-                            <div class="prototype-photo-frame" style="margin-top:1rem;">
-                                <img src="restoration-record.jpg" alt="Illustrative production mockup of documentary photography made during an active restoration process">
-                                <div class="prototype-photo-label">Illustrative / Not a Client Commission</div>
-                            </div>
-                            <p class="prototype-photo-caption">An object in process: condition, tools, disassembly, material evidence, craftsmanship, and return toward completed form.</p>
-                        </div>
-                        <span class="page-num" style="text-align:right; margin-top:1rem;">[ Field Record · 03 ]</span>
-                    </div>
-                    <div class="spread-page">
-                        <div class="prototype-copy">
-                            <div>
-                                <span class="page-num">Archival Record · Restoration</span>
-                                <div class="prototype-copy-block">
-                                    <h4 class="prototype-copy-heading">The history remains inside the object.</h4>
-                                    <p>Restoration fieldwork documents not only the returned object, but the condition, provenance, materials, interventions, and knowledge encountered along the way.</p>
-                                </div>
-                                <div class="prototype-copy-block"><p class="quote">“The finished restoration is the final state. The record preserves everything that had to be understood to reach it.”</p></div>
-                                <div class="prototype-copy-meta">
-                                    <div class="prototype-copy-meta-item"><strong>Observed</strong>Object / Condition / Craft</div>
-                                    <div class="prototype-copy-meta-item"><strong>Recorded</strong>Detail / Sequence / Change</div>
-                                    <div class="prototype-copy-meta-item"><strong>Context</strong>Provenance / People / Place</div>
-                                    <div class="prototype-copy-meta-item"><strong>Result</strong>Permanent Restoration Record</div>
+                            <span class="page-num">Field Observation / Restoration</span>
+
+                            <div class="prototype-photo-frame">
+                                <img src="restoration-record.jpg"
+                                     alt="Restoration documentary production example">
+
+                                <div class="prototype-photo-label">
+                                    Illustrative / Not a Client Commission
                                 </div>
                             </div>
-                            <span class="page-num" style="text-align:right;">[ Folio 64 ]</span>
+
+                            <p class="prototype-photo-caption">
+                                Condition, provenance, tools, disassembly, material evidence and the return toward completed form.
+                            </p>
                         </div>
+
+                        <span class="page-num">Field Record / 03</span>
                     </div>
+
+                    <div class="prototype-copy">
+                        <div>
+                            <span class="page-num">Archival Record / Restoration</span>
+
+                            <h3 class="prototype-copy-heading">The history remains inside the object.</h3>
+
+                            <p>
+                                Restoration research examines not only the finished object, but the condition, provenance, materials, interventions and accumulated knowledge encountered along the way.
+                            </p>
+
+                            <p class="quote">
+                                “The finished restoration is the final state. The record preserves everything that had to be understood to reach it.”
+                            </p>
+
+                            <div class="prototype-copy-meta">
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Subject</strong>
+                                    Object / Condition / Craft
+                                </div>
+
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Research</strong>
+                                    Detail / Sequence / Change
+                                </div>
+
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Context</strong>
+                                    Provenance / People / Place
+                                </div>
+
+                                <div class="prototype-copy-meta-item">
+                                    <strong>Publication</strong>
+                                    Permanent Restoration Record
+                                </div>
+                            </div>
+                        </div>
+
+                        <span class="page-num">Folio 64</span>
+                    </div>
+
                 </div>
+
                 <div class="sequence-bar">
-                    <span class="sequence-step">01 / Condition</span>
-                    <span class="sequence-step">02 / Provenance</span>
-                    <span class="sequence-step">03 / Disassembly</span>
-                    <span class="sequence-step">04 / Craft</span>
-                    <span class="sequence-step">05 / Return</span>
+                    <span>Condition</span>
+                    <span>Provenance</span>
+                    <span>Disassembly</span>
+                    <span>Craft</span>
+                    <span>Return</span>
                 </div>
-            </div>
+
+            </article>
 
         </div>
     </div>
 </section>
 
+
+<!-- FIELD STUDIES -->
+
 <section class="section studies" id="field-studies">
     <div class="container">
+
         <div class="section-head">
-            <div class="section-number">05 / Field Studies</div>
+            <div class="section-number">04 / Field Studies</div>
+
             <div>
-                <h2 class="section-title">Learning the world begins with looking closely.</h2>
-                <p class="section-intro">Selected independent studies demonstrate the observational and editorial methods applied to commissioned Field Records. Client commissions are published only with permission.</p>
+                <h2 class="section-title">A practice of looking closely.</h2>
+
+                <p class="section-intro">
+                    Research and publishing depend on the ability to recognize what matters in a subject. These independent and commissioned studies demonstrate P1Lab's documentary approach across working environments, material culture, history and place.
+                </p>
             </div>
         </div>
 
         <div class="gallery-container">
 
-            <div class="gallery-card featured">
-                <div class="gallery-image-wrapper js-lightbox" data-full="farmbuilder-smaller.jpg" title="Click to inspect composition">
-                    <img src="farmbuilder-smaller.jpg" alt="Pacific Northwest water surface fluid dynamics action" style="object-position:top;">
+            <article class="gallery-card featured">
+                <div class="gallery-image-wrapper js-lightbox" data-full="farmbuilder-smaller.jpg">
+                    <img src="farmbuilder-smaller.jpg"
+                         alt="Field study">
                 </div>
-                <div class="gallery-meta"><span>Process / Transformation</span><span>Industrial Floor</span></div>
-                <p class="gallery-caption">Commissioned Field Records: Converting Active Operations into Permanent Archives.</p>
-            </div>
 
-            <div class="gallery-card">
-                <div class="gallery-image-wrapper js-lightbox" data-full="gallery-07a.jpg" title="Click to inspect composition">
-                    <img src="gallery-07a.jpg" alt="Observational study of working gesture under harsh glare">
+                <div class="gallery-meta">
+                    <span>Process / Transformation</span>
+                    <span>Field Study</span>
                 </div>
-                <div class="gallery-meta"><span>Geographical Anchor / Territorial Context</span><span>Coastal Reserve</span></div>
-                <p class="gallery-caption">The marshland perimeter and regulatory signage establish the remote ecological boundary where local trade and shoreline operations take place. Capturing these outlying markers frames the physical territory before operations begin, anchoring the documentary record to its specific geography.</p>
-            </div>
 
-            <div class="gallery-card">
-                <div class="gallery-image-wrapper js-lightbox" data-full="NS_Fish.jpg" title="Click to inspect composition">
-                    <img src="NS_Fish.jpg" alt="Documentary study of vernacular typography and spatial context">
-                </div>
-                <div class="gallery-meta"><span>Environment / Vernacular Spaces</span><span>Field Observation</span></div>
-                <p class="gallery-caption">A custom forged trade sign hangs above the harbor, capturing the material heritage and localized identity of maritime commerce. Such handmade objects and specialized markers anchor the historical record before modern standardization erases them. Processed via proprietary deterministic signal-conditioning pipeline prior to RIP routing.</p>
-            </div>
+                <p class="gallery-caption">
+                    A study of work, material and transformation. Documentary observation begins with the operation itself.
+                </p>
+            </article>
 
-            <div class="gallery-card">
-                <div class="gallery-image-wrapper js-lightbox" data-full="DSCF1993.jpg" title="Click to inspect composition">
-                    <img src="DSCF1993.jpg" alt="Study of metallic form and surface patina">
-                </div>
-                <div class="gallery-meta"><span>Material / Surface Patina</span><span>Fishing Museum</span></div>
-                <p class="gallery-caption">Material surface, form, and age recorded as physical evidence. Traditional woven wickerwork eel basket trap.</p>
-            </div>
 
-            <div class="gallery-card">
-                <div class="gallery-image-wrapper js-lightbox" data-full="gallery05.jpg" title="Click to inspect composition">
-                    <img src="gallery05.jpg" alt="Observational study of human posture and hand gesture">
+            <article class="gallery-card">
+                <div class="gallery-image-wrapper js-lightbox" data-full="gallery-07a.jpg">
+                    <img src="gallery-07a.jpg" alt="Coastal field study">
                 </div>
-                <div class="gallery-meta"><span>Gesture / Hand &amp; Tool</span><span>Field Observation</span></div>
-                <p class="gallery-caption">Unscripted human posture and manual technique captured during active work. The pit master tends the grill line during peak service, preserving the unscripted rhythm and sensory environment of traditional trade work. Such ephemeral operations disappear entirely without a permanent documentary record.</p>
-            </div>
 
-            <div class="gallery-card">
-                <div class="gallery-image-wrapper js-lightbox" data-full="gallery-03.jpg" title="Click to inspect composition">
-                    <img src="gallery-03.jpg" alt="High-contrast study of precision movement" style="object-position:top;">
+                <div class="gallery-meta">
+                    <span>Geography / Environment</span>
+                    <span>Field Observation</span>
                 </div>
-                <div class="gallery-meta"><span>Optical Capture / Tonal Resolution</span><span>Intracoastal</span></div>
-                <p class="gallery-caption">Avian silhouette. This high-contrast field study demonstrates rigorous visual editorial capability, utilizing custom signal processing to optimize dynamic range for print. It captures the natural indicators of the working perimeter, transforming fleeting wildlife moments into a disciplined documentary record.</p>
-            </div>
 
-            <div class="gallery-card">
-                <div class="gallery-image-wrapper js-lightbox" data-full="Quebec3.jpg" title="Click to inspect composition">
-                    <img src="Quebec3.jpg" alt="Structural study of tension geometry and line">
-                </div>
-                <div class="gallery-meta"><span>Structure / Geometry</span><span>Quebec City</span></div>
-                <p class="gallery-caption">Line, tension, and structural geometry recorded under direct light. Field records of disappearing trades, industrial environments, and active workshops.</p>
-            </div>
+                <p class="gallery-caption">
+                    Landscape and geographical context as part of the documentary subject.
+                </p>
+            </article>
 
-            <div class="gallery-card">
-                <div class="gallery-image-wrapper js-lightbox" data-full="NBDSCF1968.jpg" title="Click to inspect composition">
-                    <img src="NBDSCF1968.jpg" alt="Surface study of weathered timber and exposed hardware">
-                </div>
-                <div class="gallery-meta"><span>Material / Wear &amp; Environment</span><span>Museum Collection</span></div>
-                <p class="gallery-caption">A “Make-and-Break” marine gasoline engine, specifically an Acadia or Atlantic engine, which played a monumental role in the maritime and industrial history of Atlantic Canada. Commissioned Museum Collection Photo.</p>
-            </div>
 
-            <div class="gallery-card">
-                <div class="gallery-image-wrapper js-lightbox" data-full="BDSCF1984.jpg" title="Click to inspect composition">
-                    <img src="BDSCF1984.jpg" alt="Environmental context study across coastal landscape">
+            <article class="gallery-card">
+                <div class="gallery-image-wrapper js-lightbox" data-full="NS_Fish.jpg">
+                    <img src="NS_Fish.jpg" alt="Maritime material culture study">
                 </div>
-                <div class="gallery-meta"><span>Environment / Atmosphere</span><span>Nova Scotia</span></div>
-                <p class="gallery-caption">Living History Museum. Physical Object. Natural Lighting. Vintage canvas life jacket. Commissioned Museum Collection Photo.</p>
-            </div>
 
-            <div class="gallery-card featured">
-                <div class="gallery-image-wrapper js-lightbox" data-full="water_dog_print_test.jpg" title="Click to inspect composition">
-                    <img src="water_dog_print_test.jpg" alt="Panoramic operational survey of site layout and facility space" style="object-position:center;">
+                <div class="gallery-meta">
+                    <span>Material Culture / Maritime History</span>
+                    <span>Field Observation</span>
                 </div>
-                <div class="gallery-meta"><span>Action</span><span>Coastal Shoreline</span></div>
-                <p class="gallery-caption">Raw field study capturing fleeting physical mechanics and active environments that ordinarily vanish without a permanent record. By integrating high-speed observation with rigorous documentary craft, we transform unscripted, dynamic field operations into enduring published monographs.</p>
-            </div>
+
+                <p class="gallery-caption">
+                    Vernacular objects, working environments and the material evidence of regional history.
+                </p>
+            </article>
+
+
+            <article class="gallery-card">
+                <div class="gallery-image-wrapper js-lightbox" data-full="DSCF1993.jpg">
+                    <img src="DSCF1993.jpg" alt="Historic material object">
+                </div>
+
+                <div class="gallery-meta">
+                    <span>Material / Craft</span>
+                    <span>Museum Collection</span>
+                </div>
+
+                <p class="gallery-caption">
+                    Traditional woven wickerwork eel basket trap. An object recorded as part of material and working history.
+                </p>
+            </article>
+
+
+            <article class="gallery-card">
+                <div class="gallery-image-wrapper js-lightbox" data-full="gallery05.jpg">
+                    <img src="gallery05.jpg" alt="Working gesture and technique">
+                </div>
+
+                <div class="gallery-meta">
+                    <span>People / Gesture</span>
+                    <span>Field Observation</span>
+                </div>
+
+                <p class="gallery-caption">
+                    The gestures and rhythms of skilled work, observed in the working environment.
+                </p>
+            </article>
+
+
+            <article class="gallery-card">
+                <div class="gallery-image-wrapper js-lightbox" data-full="gallery-03.jpg">
+                    <img src="gallery-03.jpg" alt="Avian field study">
+                </div>
+
+                <div class="gallery-meta">
+                    <span>Natural History</span>
+                    <span>Intracoastal</span>
+                </div>
+
+                <p class="gallery-caption">
+                    A natural-history field study documenting wildlife and the physical character of a working coastal environment.
+                </p>
+            </article>
+
+
+            <article class="gallery-card">
+                <div class="gallery-image-wrapper js-lightbox" data-full="Quebec3.jpg">
+                    <img src="Quebec3.jpg" alt="Architectural and structural study">
+                </div>
+
+                <div class="gallery-meta">
+                    <span>Structure / Geometry</span>
+                    <span>Quebec City</span>
+                </div>
+
+                <p class="gallery-caption">
+                    Architectural structure, line and geometry recorded as elements of place.
+                </p>
+            </article>
+
+
+            <article class="gallery-card">
+                <div class="gallery-image-wrapper js-lightbox" data-full="NBDSCF1968.jpg">
+                    <img src="NBDSCF1968.jpg" alt="Historic marine engine">
+                </div>
+
+                <div class="gallery-meta">
+                    <span>Industrial History / Machinery</span>
+                    <span>Museum Collection</span>
+                </div>
+
+                <p class="gallery-caption">
+                    An Acadia or Atlantic make-and-break marine gasoline engine, documented as part of Atlantic Canada's maritime and industrial history. Commissioned museum collection photography.
+                </p>
+            </article>
+
+
+            <article class="gallery-card">
+                <div class="gallery-image-wrapper js-lightbox" data-full="BDSCF1984.jpg">
+                    <img src="BDSCF1984.jpg" alt="Historic maritime object">
+                </div>
+
+                <div class="gallery-meta">
+                    <span>Material History</span>
+                    <span>Nova Scotia</span>
+                </div>
+
+                <p class="gallery-caption">
+                    Vintage canvas life jacket. Commissioned museum collection photography.
+                </p>
+            </article>
+
+
+            <article class="gallery-card featured">
+                <div class="gallery-image-wrapper js-lightbox" data-full="water_dog_print_test.jpg">
+                    <img src="water_dog_print_test.jpg" alt="Coastal field study">
+                </div>
+
+                <div class="gallery-meta">
+                    <span>Natural History / Field Observation</span>
+                    <span>Coastal Shoreline</span>
+                </div>
+
+                <p class="gallery-caption">
+                    An independent field study exploring movement, environment and the fleeting details of the natural world.
+                </p>
+            </article>
 
         </div>
     </div>
 </section>
+
+
+<!-- EXPERIENCE -->
 
 <section class="section">
     <div class="container">
+
         <div class="section-head">
-            <div class="section-number">06 / Oral History</div>
+            <div class="section-number">05 / Publishing Experience</div>
+
             <div>
-                <h2 class="section-title">Let the people inside explain their world.</h2>
-                <p class="section-intro">Photographs can show what happened. The people doing the work can tell us why.</p>
+                <h2 class="section-title">Research is only half the work. Publishing completes it.</h2>
+
+                <p class="section-intro">
+                    P1Lab brings research, documentary practice and the full production of a published work together.
+                </p>
             </div>
         </div>
-        <div class="oral-grid">
-            <div class="oral-title">The language of the work belongs in the record.</div>
-            <div class="oral-copy">
-                <p>During field work, P1Lab conducts structured conversations with founders, owners, technicians, craftspeople, specialists, and others whose experience gives the operation its depth.</p>
-                <p>These conversations may cover company history, trade vocabulary, difficult jobs, important decisions, materials, tools, mistakes, discoveries, people who taught the work, and changes that shaped the enterprise.</p>
-                <p>The purpose is not to turn specialists into spokespeople. It is to let the people who actually know the work explain it in their own language.</p>
-                <div class="oral-highlight">The record becomes stronger when the people who live in the world can speak from inside it.</div>
+
+        <div class="experience-grid">
+
+            <div class="experience-lead">
+                The objective is not simply to preserve information. It is to make that information worth reading, keeping and returning to.
             </div>
+
+            <div class="experience-copy">
+                <p>
+                    P1Lab has published more than 31 titles across documentary, cultural, technical and subject-specific fields.
+                </p>
+
+                <p>
+                    The work encompasses research, writing, editorial development, photography, illustration, page design, production and print publishing.
+                </p>
+
+                <p>
+                    This publishing experience allows a commissioned subject to be developed as a coherent editorial work rather than a collection of disconnected deliverables.
+                </p>
+
+                <div class="experience-list">
+
+                    <div class="experience-item">
+                        <strong>Research &amp; Writing</strong>
+                        <span>Subject development and original editorial work</span>
+                    </div>
+
+                    <div class="experience-item">
+                        <strong>Documentary</strong>
+                        <span>Photography, interviews and historical material</span>
+                    </div>
+
+                    <div class="experience-item">
+                        <strong>Design &amp; Production</strong>
+                        <span>Editorial design and print preparation</span>
+                    </div>
+
+                    <div class="experience-item">
+                        <strong>Publishing</strong>
+                        <span>Physical editions and organized archives</span>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
 
-<section class="section published">
-    <div class="container">
-        <div class="section-head">
-            <div class="section-number">07 / The Published Record</div>
-            <div>
-                <h2 class="section-title">Give the world somewhere to live.</h2>
-                <p class="section-intro">A Field Record can become a physical object that remains after the assignment, the project, and the people involved have moved on.</p>
-            </div>
-        </div>
-        <div class="published-grid">
-            <div class="published-copy">
-                <p>P1Lab brings field observation, photography, research, oral history, editorial work, design, and publishing together in a single practice.</p>
-                <p>The result may include a master documentary archive, organized digital assets, source material, interviews, research files, and a custom physical publication.</p>
-                <p>The physical book gives the enterprise a durable way to say: this is what this place is, this is how this work is done, and these are the people who know it.</p>
-                <p>It can sit in an owner's office, a boardroom, a reception area, a family library, an institutional archive, or with the people who will inherit the work.</p>
-            </div>
-            <div class="publication-list">
-                <div class="publication-item"><strong>Master Field Record</strong><span>Complete documentary record of the commissioned field work.</span></div>
-                <div class="publication-item"><strong>Hardbound Publication</strong><span>Designed physical edition built around the subject and its history.</span></div>
-                <div class="publication-item"><strong>Commercial Archive</strong><span>Organized photographic, documentary, interview, and source assets.</span></div>
-                <div class="publication-item"><strong>Historical Edition</strong><span>Expanded record intended to remain useful beyond the present generation.</span></div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<section class="section">
-    <div class="container">
-        <div class="section-head">
-            <div class="section-number">08 / Practice</div>
-            <div>
-                <h2 class="section-title">The field record is part of a larger practice.</h2>
-                <p class="section-intro">P1Lab has spent more than three decades moving between documentary photography, publishing, research, systems development, and the physical record.</p>
-            </div>
-        </div>
-        <div class="practice-grid">
-            <article class="practice-item"><h3>Documentary Film</h3><p><em>National Guitar</em> — documentary production concerning the making of guitars, with worldwide distribution.</p></article>
-            <article class="practice-item"><h3>Research &amp; Publishing</h3><p>Independent monographic publishing, technical research, oral history, editorial production, and long-form documentary work.</p></article>
-            <article class="practice-item"><h3>Cultural Documentation</h3><p>Field work across museums, historical subjects, natural history, food, material culture, places, and working environments.</p></article>
-            <article class="practice-item"><h3>Books in Print</h3><p>More than 31 books published across documentary, research, cultural, technical, and subject-specific projects.</p></article>
-        </div>
-    </div>
-</section>
+<!-- COMMISSION -->
 
-<section class="section" id="commission">
+<section class="section commission" id="commission">
     <div class="container">
+
         <div class="section-head">
-            <div class="section-number">09 / Commission Structure</div>
+            <div class="section-number">06 / Commissioning</div>
+
             <div>
-                <h2 class="section-title">The depth of the record follows the depth of the subject.</h2>
-                <p class="section-intro">Every commission begins with the subject itself. Scope is established after P1Lab understands the operation, the people involved, the history, and what the finished record needs to accomplish.</p>
+                <h2 class="section-title">The depth of the publication follows the depth of the subject.</h2>
+
+                <p class="section-intro">
+                    Every commission begins with a conversation about the enterprise, its history, the knowledge it holds and the publication that would best represent it.
+                </p>
             </div>
         </div>
+
         <div class="commission-grid">
-            <article class="commission-card"><div class="label">Focused Scope</div><h3>Field Record</h3><p>A focused record of one distinctive operation, process, facility, restoration, build, or working environment.</p></article>
-            <article class="commission-card"><div class="label">Full Enterprise</div><h3>Company Record</h3><p>A comprehensive record of the enterprise—its people, place, work, history, processes, objects, and finished output.</p></article>
-            <article class="commission-card"><div class="label">Historical Edition</div><h3>Definitive Record</h3><p>A substantial historical record intended to preserve the enterprise, its knowledge, and its way of working beyond the present generation.</p></article>
+
+            <article class="commission-item">
+                <div class="label">Focused Project</div>
+                <h3>Field Record</h3>
+                <p>
+                    A focused research and publication project built around one distinctive operation, process, facility, restoration, craft or working environment.
+                </p>
+            </article>
+
+            <article class="commission-item">
+                <div class="label">Full Enterprise</div>
+                <h3>Company Record</h3>
+                <p>
+                    A substantial account of an organization: its people, place, work, history, knowledge, processes and contribution.
+                </p>
+            </article>
+
+            <article class="commission-item">
+                <div class="label">Long-Term Record</div>
+                <h3>Historical Edition</h3>
+                <p>
+                    An expanded historical publication intended to preserve an enterprise, its accumulated knowledge and its place in a larger history.
+                </p>
+            </article>
+
         </div>
-        <p class="scope-note">Field work may range from a concentrated assignment to a multi-phase historical project. The final publication, archive, and delivery structure are developed around the actual subject rather than a fixed package.</p>
+
+        <p class="scope-note">
+            Projects are individually researched and scoped. Fieldwork, editorial development, photography, interviews, publication design, print production and archival delivery are brought together according to the requirements of the subject. A focused assignment may develop into a larger publishing project.
+        </p>
+
     </div>
 </section>
 
-<section class="section florida">
+
+<!-- LOCATION -->
+
+<section class="section">
     <div class="container">
+
         <div class="section-head">
-            <div class="section-number">10 / South Florida Field Desk</div>
+            <div class="section-number">07 / South Florida</div>
+
             <div>
-                <h2 class="section-title">Specialized worlds are everywhere.</h2>
-                <p class="section-intro">P1Lab's South Florida field desk is based in Based in West Palm Beach, Florida, with particular interest in owner-led operations where specialized knowledge, skilled work, physical environments, and long experience intersect.</p>
+                <h2 class="section-title">A field desk in a region built around specialized work.</h2>
+
+                <p class="section-intro">
+                    Based in Jupiter, Florida, P1Lab works with distinctive businesses, institutions and working environments throughout South Florida.
+                </p>
             </div>
         </div>
-        <div class="florida-grid">
-            <div class="florida-copy">
-                <p>South Florida contains an unusually dense concentration of marine, fabrication, restoration, construction, mechanical, aviation, architectural, horticultural, and specialty trades.</p>
-                <p>These are working worlds. P1Lab goes into them, learns how they operate, and builds records that can be understood by people who may never otherwise cross the threshold.</p>
-                <p>The field desk operates from Jupiter and works within practical reach of the specialized businesses, yards, workshops, restoration facilities, working waterfronts, and other operations of the region.</p>
+
+        <div class="location-grid">
+
+            <div class="location-copy">
+                <p>
+                    South Florida contains a remarkable concentration of marine, fabrication, restoration, construction, mechanical, aviation, architectural and specialty trades.
+                </p>
+
+                <p>
+                    These are working worlds with their own histories, accumulated knowledge, specialized practices and people whose experience is rarely recorded in a substantial way.
+                </p>
+
+                <p>
+                    P1Lab is particularly interested in owner-led enterprises and established organizations where skilled work, distinctive knowledge and long experience intersect.
+                </p>
             </div>
-            <div class="florida-list">
-                <div class="florida-item">Yacht Construction, Refit &amp; Service</div>
-                <div class="florida-item">Precision Fabrication &amp; Machining</div>
-                <div class="florida-item">Custom Millwork &amp; Fine Joinery</div>
-                <div class="florida-item">Architectural Metal, Stone &amp; Glass</div>
-                <div class="florida-item">Aviation &amp; Specialty Mechanical</div>
-                <div class="florida-item">Restoration &amp; Heritage Craft</div>
-                <div class="florida-item">Working Waterfronts &amp; Yards</div>
-                <div class="florida-item">Distinctive Facilities &amp; Estates</div>
+
+            <div class="location-list">
+                <div class="location-item">Yacht Construction, Refit &amp; Service</div>
+                <div class="location-item">Precision Fabrication &amp; Machining</div>
+                <div class="location-item">Custom Millwork &amp; Fine Joinery</div>
+                <div class="location-item">Architectural Metal, Stone &amp; Glass</div>
+                <div class="location-item">Aviation &amp; Specialty Mechanical</div>
+                <div class="location-item">Restoration &amp; Heritage Craft</div>
+                <div class="location-item">Working Waterfronts &amp; Yards</div>
+                <div class="location-item">Distinctive Facilities &amp; Estates</div>
             </div>
+
         </div>
     </div>
 </section>
+
+
+<!-- CONTACT -->
 
 <section class="cta">
     <div class="container">
-        <div class="eyebrow">Commission a Field Record</div>
-        <h2>Give people a way into your world.</h2>
-        <p>P1Lab is accepting a limited number of commissioned Field Records in South Florida. If your business, workshop, facility, restoration, trade, or operation has a world worth understanding, write to the field desk.</p>
-        <a class="cta-link" href="mailto:principal.p1.lab@proton.me?subject=Commissioned%20Field%20Record%20Inquiry">Contact the Field Desk</a>
+
+        <div class="eyebrow">Commissioned Publishing / P1Lab</div>
+
+        <h2>There is a world behind your work. Let's make it visible.</h2>
+
+        <p>
+            P1Lab is interested in organizations with a distinctive story, a body of specialized knowledge, or a history worth preserving. Tell us about the enterprise and the publication you have in mind.
+        </p>
+
+        <a class="cta-link"
+           href="mailto:principal.p1.lab@proton.me?subject=Commissioned%20Publishing%20Inquiry">
+            Discuss a Publishing Project
+        </a>
+
     </div>
 </section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
     <div class="container footer-inner">
-        <div><div class="footer-brand">P1Lab</div></div>
+
+        <div>
+            <div class="footer-brand">P1Lab</div>
+        </div>
+
         <div class="footer-meta">
             <div>Independent Research &amp; Publishing</div>
-            <div>West Palm Beach, Florida</div>
-            <div><a href="mailto:principal.p1.lab@proton.me">principal.p1.lab@proton.me</a></div>
-            <div><a href="https://p1-lab.github.io">p1-lab.github.io</a></div>
+            <div>Jupiter, Florida</div>
+            <div>
+                <a href="mailto:principal.p1.lab@proton.me">
+                    principal.p1.lab@proton.me
+                </a>
+            </div>
+            <div>
+                <a href="https://p1-lab.github.io">
+                    p1-lab.github.io
+                </a>
+            </div>
             <div>&copy; 2026 P1Lab</div>
         </div>
+
     </div>
 </footer>
 
+
+<!-- LIGHTBOX -->
+
 <div id="image-modal" class="image-modal" onclick="closeModal()">
     <span class="modal-close">&times;</span>
-    <img id="modal-img" class="modal-content" src="" alt="Full Resolution Preview">
+    <img id="modal-img" class="modal-content" src="" alt="Full resolution preview">
 </div>
+
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
 
     if (modalImg) {
-        modalImg.addEventListener('click', (e) => e.stopPropagation());
+        modalImg.addEventListener('click', event => {
+            event.stopPropagation();
+        });
     }
 
     document.querySelectorAll('.js-lightbox').forEach(item => {
+
         item.addEventListener('click', () => {
+
             const fullSrc = item.getAttribute('data-full');
+
             if (!fullSrc || !modal || !modalImg) return;
+
             modalImg.src = fullSrc;
             modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
+
         });
+
     });
+
 });
 
 function closeModal() {
+
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
+
     if (modal) modal.style.display = 'none';
     if (modalImg) modalImg.src = '';
+
     document.body.style.overflow = '';
+
 }
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+document.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape') closeModal();
+
 });
 </script>
 
